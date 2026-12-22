@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rascunho: três aberturas</title>
+<!-- RASCUNHO DESCARTÁVEL: serve para escolher a direção visual, não é o site. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Familjen+Grotesk:wght@400;500;600&family=League+Gothic&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#4a0710}
+body{font:500 18px/1.45 "Familjen Grotesk",system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.cena{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.cena.on{visibility:visible}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1{font-weight:400;text-wrap:balance}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+.b{border:0;padding:15px 26px;font-weight:600}
+.troca{position:fixed;z-index:9;left:50%;bottom:18px;translate:-50% 0;display:flex;padding:5px;border-radius:99px;background:#fff;box-shadow:0 6px 30px #0006}
+.troca button{border:0;background:none;color:#222;padding:10px 18px;border-radius:99px;font-size:16px}
+.troca [aria-pressed=true]{background:#222;color:#fff}
+
+/* 1. Cortina */
+#cortina{background:#ffb3cf;color:#ffe3b0}
+#cortina canvas{pointer-events:none}
+#cortina .texto{position:absolute;inset:0 0 70px;display:grid;place-content:center;justify-items:center;text-align:center;gap:24px;padding:24px;transition:opacity .5s,translate .9s cubic-bezier(.2,.8,.2,1)}
+#cortina h1{font:400 clamp(76px,min(15vw,23vh),230px)/.84 "League Gothic",Impact,sans-serif;max-width:9.5em;text-shadow:0 5px 26px #2b0006b0}
+#cortina p{max-width:35em;text-shadow:0 1px 10px #2b0006}
+#cortina .b{background:#ffd37a;color:#4a0710;border-radius:4px}
+#cortina.aberta .texto{opacity:0;translate:0 -50px;visibility:hidden;transition:opacity .4s,translate .6s,visibility 0s .4s}
+#fechar{position:absolute;top:22px;right:22px;z-index:3;background:#4a0710;color:#ffe3b0;border-radius:4px;opacity:0;visibility:hidden}
+.on.aberta #fechar{opacity:1;visibility:visible;transition:opacity .4s 1.1s}
+.palco{position:absolute;inset:0;color:#5b1200;display:grid;justify-items:center;align-content:center;padding-bottom:70px;background:radial-gradient(circle at 50% 55%,#ffe0ec,#ff9fc4 70%)}
+.palco strong{font:400 clamp(90px,min(19vw,25vh),290px)/.8 "League Gothic",Impact,sans-serif;color:#e8175d}
+.pudim{width:min(40vw,56vh,460px);margin-top:1.5vw;transform-origin:50% 100%}
+.aberta .pudim{animation:treme 1.5s .8s cubic-bezier(.3,.6,.3,1) both}
+@keyframes treme{0%{transform:scale(1.12,.8)}22%{transform:scale(.92,1.12) skewX(3deg)}42%{transform:scale(1.06,.94) skewX(-3deg)}62%{transform:scale(.97,1.03) skewX(2deg)}82%{transform:scale(1.01,.99)}100%{transform:none}}
+
+/* 2. Xilogravura */
+#xilo{background:#ffbf1f;color:#1a0d08}
+#xilo .texto{position:relative;display:grid;justify-items:center;text-align:center;gap:20px;padding:clamp(34px,6vh,70px) 22px 0}
+#xilo h1{font:400 clamp(44px,8.3vw,132px)/.94 "Alfa Slab One",Rockwell,serif;max-width:9em;letter-spacing:-.02em}
+#xilo p{max-width:34em}
+#xilo .acoes{justify-content:center}
+#xilo .b{background:#1a0d08;color:#ffbf1f;border-radius:0}
+#xilo .b+.b{background:#d9281e;color:#fff}
+
+/* 3. Flor */
+#flor{background:#0a4a3f;color:#ffe9f1}
+#flor .texto{position:absolute;left:clamp(22px,6vw,100px);top:0;bottom:70px;width:min(45vw,650px);display:grid;align-content:center;gap:26px}
+#flor h1{font:500 clamp(46px,6vw,100px)/.95 "Familjen Grotesk",sans-serif;letter-spacing:-.05em}
+#flor p{max-width:27em}
+#flor .b{background:#ff7fae;color:#3c0420;border-radius:30px 30px 30px 4px}
+#flor .b+.b{background:#ffe9f1}
+@media(max-width:720px){
+ body{font-size:17px}
+ #flor .texto{width:auto;right:22px;align-content:end;padding-bottom:26px;gap:18px}
+ #flor h1{font-size:47px}
+ .pudim{width:72vw;margin-top:10px}
+ .troca button{padding:10px 13px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<section class="cena on" id="cortina">
+ <div class="palco" aria-hidden="true"><strong>Casa Calda</strong>
+  <svg class="pudim" viewBox="0 0 400 260"><ellipse cx="200" cy="232" rx="194" ry="24" fill="#fff"/><path d="M92 62 48 214q0 24 152 24t152-24L308 62Z" fill="#ffc64d"/><path d="M308 62 352 214q0 18-70 22L262 70Z" fill="#f09a24" opacity=".55"/><path d="M92 62q0-34 108-34t108 34l13 45q-8 20-22 2t-28 8q-8 54-26 16-10-24-30-8-16 46-34 2-12-18-28 2-12 28-28-4-14-18-38-22Z" fill="#8a2b06"/><ellipse cx="200" cy="58" rx="98" ry="21" fill="#b8430c"/><path d="M128 55q30-15 74-13" stroke="#ffc58a" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+ </div>
+ <canvas></canvas>
+ <div class="texto"><h1>Todo site merece uma grande entrada</h1><p>Prompts que ajudam a sua IA a criar sites que as pessoas ainda lembram depois de fechar a página.</p><button class="b" id="abrir">Abrir a cortina</button></div>
+ <button class="b" id="fechar">Fechar a cortina</button>
+</section>
+
+<section class="cena" id="xilo"><canvas></canvas>
+ <div class="texto"><h1>Sites que deixam marca</h1><p>Uma coleção de prompts com desenho de verdade, para você criar com a IA que já usa.</p><div class="acoes"><button class="b">Ver a coleção</button><button class="b">Testar um prompt grátis</button></div></div>
+</section>
+
+<section class="cena" id="flor"><canvas></canvas>
+ <div class="texto"><h1>Plante um prompt e veja o site abrir</h1><p>Cada prompt da coleção vira um site completo na sua IA, com imagens, movimento e um roteiro para deixar tudo com a sua marca.</p><div class="acoes"><button class="b">Ver a coleção</button><button class="b">Testar um prompt grátis</button></div></div>
+</section>
+
+<div class="troca" role="group" aria-label="Direção visual"><button data-c="cortina" aria-pressed="true">Cortina</button><button data-c="xilo" aria-pressed="false">Xilogravura</button><button data-c="flor" aria-pressed="false">Flor</button></div>
+
+<script>
+const $=s=>document.querySelector(s),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const m={x:.5,y:.45,tx:.5,ty:.45};let ativa='cortina',inicio=performance.now(),alvo=0,abre=0;
+addEventListener('pointermove',e=>{m.tx=e.clientX/innerWidth;m.ty=e.clientY/innerHeight});
+const DPR=()=>Math.min(devicePixelRatio||1,1.5);
+function medir(c){const w=Math.round(innerWidth*DPR()),h=Math.round(innerHeight*DPR());if(c.width!==w||c.height!==h){c.width=w;c.height=h}return[w,h]}
+
+const BASE=`precision highp float;uniform vec2 R,M;uniform float T,O;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+`;
+function shader(c,frag){
+ const g=c.getContext('webgl',{premultipliedAlpha:true});if(!g)return null;
+ const p=g.createProgram();
+ for(const[t,s]of[[g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'],[g.FRAGMENT_SHADER,BASE+frag]]){const k=g.createShader(t);g.shaderSource(k,s);g.compileShader(k);if(!g.getShaderParameter(k,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(k));g.attachShader(p,k)}
+ g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(p,0,'a');const l=g.getAttribLocation(p,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+ const u=Object.fromEntries(['R','M','T','O'].map(k=>[k,g.getUniformLocation(p,k)]));
+ return(t,o)=>{const[w,h]=medir(c);g.viewport(0,0,w,h);g.uniform2f(u.R,w,h);g.uniform2f(u.M,m.x,1-m.y);g.uniform1f(u.T,t);g.uniform1f(u.O,o);g.drawArrays(g.TRIANGLES,0,3)}
+}
+
+const cortina=shader($('#cortina canvas'),`
+void main(){
+ vec2 u=gl_FragCoord.xy/R;float asp=R.x/R.y;
+ float lado=step(.5,u.x);float x=lado>.5?1.-u.x:u.x;
+ float puxa=O*(.36+.10*sin(clamp(u.y,0.,1.)*2.6+.2));
+ float fresta=.0008+.0022*smoothstep(.35,0.,abs(M.x-.5))*(1.-O);
+ float borda=.5-fresta*(1.-u.y*.8)-puxa+.005*sin(u.y*9.+T*.9+lado*2.)*O;
+ float s=x/borda;
+ float vento=.10*sin(u.y*3.2+T*.7+lado)+.12*n(vec2(s*5.,u.y*2.-T*.12));
+ float perto=exp(-pow((u.x-M.x)*asp*2.6,2.));
+ float dobras=max(5.,asp*7.);
+ float f=s*dobras+vento*(1.+perto*1.6)+.35*sin(s*11.);
+ float onda=sin(f*6.2832);float lado2=cos(f*6.2832);
+ float luz=.5+.5*onda;luz=pow(luz,1.5);
+ vec3 fundo=vec3(.13,.0,.025),meio=vec3(.56,.02,.07),claro=vec3(.98,.16,.17);
+ vec3 c=mix(fundo,meio,smoothstep(0.,.62,luz));c=mix(c,claro,smoothstep(.62,1.,luz+.16*lado2)*.72);
+ float foco=exp(-dot((u-M)*vec2(asp,1.),(u-M)*vec2(asp,1.))*2.6);
+ c*=.50+.62*foco+.10*u.y;c*=1.-(1.-O)*.42*exp(-pow((u.x-.5)*2.1,4.)-pow((u.y-.52)*3.,4.));
+ c+=vec3(.32,.10,.03)*foco*pow(luz,3.)*.55;
+ c*=.94+.12*n(gl_FragCoord.xy*vec2(.9,.16));
+ c*=.90+.10*smoothstep(1.,.93,s);
+ c=mix(c,vec3(.98,.67,.25)*(.35+.75*luz),smoothstep(.016,.008,(borda-x)*asp));
+ float barra=.035+.006*onda;float fr=step(u.y,barra);
+ c=mix(c,vec3(.95,.64,.22)*(.35+.65*luz)*(.65+.35*step(.45,fract(gl_FragCoord.x/5.))),fr);
+ float a=step(x,borda)*step(.012+.006*onda,u.y);
+ float sombra=(1.-a)*.38*exp(-max(x-borda,0.)*asp*26.);
+ float bw=u.x*max(4.,floor(asp*4.));float arco=1.-.115-.055*sin(fract(bw)*3.1416);
+ float vf=.5+.5*sin(fract(bw)*37.+(1.-u.y)*25.*(fract(bw)-.5));
+ vec3 vc=mix(vec3(.20,0.,.03),vec3(.78,.05,.10),vf)*(.6+.7*foco);
+ vc=mix(vc,vec3(1.,.72,.3)*(.5+.5*vf),smoothstep(arco+.016,arco+.012,u.y));
+ float va=step(arco,u.y);
+ c*=1.-.5*exp(-max(arco-u.y,0.)*24.)*(1.-va);
+ vec4 o=vec4(c*a,max(a,sombra));o=mix(o,vec4(vc,1.),va);gl_FragColor=o;
+}`);
+
+const flor=shader($('#flor canvas'),`
+vec3 pal(float t){return .5+.5*cos(6.2832*(t+vec3(.02,.34,.22)));}
+void main(){
+ vec2 u=gl_FragCoord.xy/R;float asp=R.x/R.y;
+ vec2 centro=asp>1.?vec2(.78,.53):vec2(.54,.79);
+ float esc=asp>1.?mix(1.95,1.5,smoothstep(1.3,1.9,asp)):3.0;
+ vec2 p=(u-centro)*vec2(asp,1.)*esc;vec2 mm=(M-centro)*vec2(asp,1.);mm=clamp(mm,-1.,1.);
+ vec3 c=mix(vec3(.01,.15,.14),vec3(.03,.36,.28),smoothstep(1.4,.1,length(p-vec2(.1,.1))));
+ float fol=sin(atan(p.y+1.1,p.x)*34.+n(p*2.)*3.);c+=vec3(.0,.07,.045)*fol*smoothstep(.2,1.2,length(p));
+ for(int i=0;i<11;i++){
+  float k=float(i)/10.;
+  float ab=smoothstep(k*.35,.55+k*.45,O);
+  float Rr=mix(.80,.13,pow(k,.82))*mix(.16,1.,ab);
+  vec2 q=p-mm*k*.13;float r=length(q);
+  float a=atan(q.y,q.x)+float(i)*2.4+.10*sin(T*.35+float(i))+(1.-ab)*2.2+r*.55;
+  float N=floor(mix(8.,5.,k));
+  float sct=a*N/6.2832;float v=fract(sct)-.5;float id=floor(sct);id=mod(id,N);
+  float forma=pow(max(cos(v*3.1416),0.),.42);
+  float ond=.022*sin(v*26.+id*4.+T*.8)*smoothstep(.3,1.,r/Rr);
+  float lim=Rr*(.40+.60*forma)*(1.+.10*sin(id*7.+float(i)))+ond*Rr*2.;
+  float d=r-lim;
+  c*=1.-.62*smoothstep(.10,-.02,d-.015)*step(0.,d);
+  float al=clamp(r/lim,0.,1.);
+  float nerv=.5+.5*sin(v*92.+al*3.);
+  float luz=.52+.48*sin(v*5.2+1.1+mm.x*1.4)+.22*al+.18*mm.y;
+  vec3 pt=mix(vec3(.60,.0,.28),vec3(1.,.30,.36),al);
+  pt=mix(pt,vec3(1.,.72,.42),smoothstep(.62,1.,al)*(.35+.65*k));
+  vec3 iri=pal(al*.75+v*.55+k*.6+mm.x*.35+T*.03);
+  pt=mix(pt,pt*.45+iri*.75,.42);
+  pt*=.34+.88*luz*smoothstep(.0,.72,al);
+  pt*=.91+.09*nerv;
+  pt+=vec3(1.,.86,.80)*pow(clamp(luz-.35,0.,1.),5.)*.55;
+  pt+=vec3(1.,.70,.72)*smoothstep(.022,.0,abs(d))*.42;
+  c=mix(c,pt,smoothstep(.0035,-.0035,d));
+ }
+ vec2 q=p-mm*.15;
+ for(int i=0;i<26;i++){float f=float(i);float rr=.012+.070*sqrt(f/26.)*O;vec2 s=rr*vec2(cos(f*2.4+T*.12),sin(f*2.4+T*.12));float d=length(q-s);
+  c*=1.-.35*smoothstep(.018,.0,length(q-s+vec2(-.004,.006)));
+  c=mix(c,mix(vec3(1.,.55,.05),vec3(1.,.96,.6),smoothstep(.009,.0,length(q-s-vec2(-.003,.004)))),smoothstep(.0105,.0085,d));}
+ c+=(h(gl_FragCoord.xy+fract(T))-.5)*.05;
+ gl_FragColor=vec4(c,1.);
+}`);
+
+// Xilogravura: goivas (cunhas) em anéis ao redor do sol; engrossam perto do cursor.
+const cx=$('#xilo canvas').getContext('2d'),TINTA='#1a0d08',VERM='#d9281e',AM='#ffbf1f';
+const rnd=i=>{const s=Math.sin(i*91.7)*43758.5;return s-Math.floor(s)};
+function cunha(x,y,a,l,g){const c=Math.cos(a),s=Math.sin(a);cx.moveTo(x-s*g*.25,y+c*g*.25);cx.quadraticCurveTo(x+c*l*.6-s*g,y+s*l*.6+c*g,x+c*l,y+s*l);cx.quadraticCurveTo(x+c*l*.6+s*g,y+s*l*.6-c*g,x+s*g*.25,y-c*g*.25)}
+function olho(x,y,w,px,py){
+ cx.fillStyle=TINTA;cx.beginPath();cx.moveTo(x-w*1.2,y);cx.quadraticCurveTo(x,y-w*1.25,x+w*1.2,y);cx.quadraticCurveTo(x,y+w*.95,x-w*1.2,y);cx.fill();
+ cx.fillStyle='#fff3cf';cx.beginPath();cx.moveTo(x-w,y);cx.quadraticCurveTo(x,y-w*.95,x+w,y);cx.quadraticCurveTo(x,y+w*.72,x-w,y);cx.fill();
+ cx.save();cx.clip();const ix=x+px*w*.42,iy=y+py*w*.2;cx.fillStyle=TINTA;cx.beginPath();cx.arc(ix,iy,w*.40,0,7);cx.fill();
+ cx.fillStyle=AM;cx.beginPath();for(let i=0;i<18;i++){const a=i/18*6.283;cunha(ix+Math.cos(a)*w*.2,iy+Math.sin(a)*w*.2,a,w*.16,w*.026)}cx.fill();cx.restore();
+}
+function cacto(x,y,s,e){cx.save();cx.translate(x,y);cx.scale(s*e,s);cx.lineCap='round';cx.lineJoin='round';
+ const tr=()=>{cx.beginPath();cx.moveTo(0,30);cx.lineTo(0,-250);cx.moveTo(0,-70);cx.lineTo(62,-70);cx.quadraticCurveTo(82,-70,82,-92);cx.lineTo(82,-178);cx.moveTo(0,-112);cx.lineTo(-52,-112);cx.quadraticCurveTo(-72,-112,-72,-134);cx.lineTo(-72,-205)};
+ cx.strokeStyle=TINTA;cx.lineWidth=46;tr();cx.stroke();cx.strokeStyle=AM;cx.lineWidth=3.5;cx.setLineDash([13,11]);
+ for(const o of[-10,0,10]){cx.save();cx.translate(o,0);tr();cx.stroke();cx.restore()}cx.setLineDash([]);
+ cx.fillStyle=VERM;for(const[a,b]of[[0,-280],[82,-208],[-72,-235]]){cx.beginPath();for(let i=0;i<7;i++)cunha(a,b+8,-Math.PI+i*Math.PI/6,26,7);cx.fill()}cx.restore()}
+function xilo(t){
+ const[W,H]=medir($('#xilo canvas')),d=DPR(),w=W/d,h=H/d;cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);
+ const topo=$('#xilo .acoes').getBoundingClientRect().bottom+24,X=w/2,base=h+10,est=w<721,R=Math.min(w*(est?.44:.29),(h-topo)*.72),Y=est?h-85:base-R*.3;
+ const mx=m.x*w,my=m.y*h;
+ cx.fillStyle=TINTA;cx.beginPath();
+ for(let k=0;k<34;k++){const r=R*1.13+k*R*.135,N=76+k*7;for(let i=0;i<N;i++){
+  const a=-Math.PI-.15+(i+(k%2)/2+rnd(k*200+i)*.3)/N*(Math.PI+.3),x=X+Math.cos(a)*r,y=Y+Math.sin(a)*r;
+  if(x<-40||x>w+40||y<topo+(!est&&Math.abs(x-X)>w*.36?-h*.34:0)||y>h+30)continue;
+  const p=Math.exp(-((x-mx)**2+(y-my)**2)/(R*R*.22)),on=.5+.5*Math.sin(t*1.1-k*.75+Math.sin(a*8));
+  cunha(x,y,a+p*.45,R*(.085+.045*on),R*(.007+.008*on+.017*p)*(1-k*.012))}}
+ cx.fill();
+ cx.fillStyle=TINTA;cx.beginPath();for(let i=0;i<44;i++){const a=-Math.PI+i/43*Math.PI;cunha(X+Math.cos(a)*R*.95,Y+Math.sin(a)*R*.95,a,R*(i%2?.17:.27),R*.03)}cx.fill();
+ cx.beginPath();cx.arc(X,Y,R*1.02,0,7);cx.fill();cx.fillStyle=VERM;cx.beginPath();cx.arc(X,Y,R*.965,0,7);cx.fill();
+ cx.fillStyle=TINTA;cx.beginPath();
+ for(let k=0;k<4;k++)for(let i=0;i<58;i++){const a=-Math.PI+i/57*Math.PI,r=R*(.92-k*.062);cunha(X+Math.cos(a)*r,Y+Math.sin(a)*r,a+Math.PI,R*(.055+.02*rnd(i+k*60)),R*.0085)}cx.fill();
+ const px=Math.max(-1,Math.min(1,(mx-X)/(w*.4))),py=Math.max(-1,Math.min(1,(my-Y+R*.4)/(h*.4)));
+ for(const e of[-1,1]){olho(X+e*R*.31,Y-R*.36,R*.21,px,py);cx.fillStyle=TINTA;cx.beginPath();for(let i=0;i<9;i++)cunha(X+e*R*(.11+i*.05),Y-R*(.535+.055*Math.sin(i/8*3.14)),-1.57+e*(i-4)*.16,R*.085,R*.012);cx.fill()}
+ cx.beginPath();cx.moveTo(X-R*.035,Y-R*.4);cx.quadraticCurveTo(X-R*.05,Y-R*.2,X-R*.12,Y-R*.10);cx.quadraticCurveTo(X,Y-R*.01,X+R*.12,Y-R*.10);cx.quadraticCurveTo(X+R*.05,Y-R*.2,X+R*.035,Y-R*.4);cx.fill();
+ if(est)return;const s=Math.min(h/900,w/900);cacto(w*.09,h,s*1.25,1);cacto(w*.915,h,s*.98,-1);
+}
+function quadro(agora){
+ const t=calmo?2:(agora-inicio)/1000,e=calmo?1:.07;m.x+=(m.tx-m.x)*e;m.y+=(m.ty-m.y)*e;abre+=(alvo-abre)*(calmo?1:.035);
+ if(ativa==='cortina')cortina?.(t,abre);
+ if(ativa==='xilo')xilo(t);
+ if(ativa==='flor')flor?.(t,calmo?1:1-Math.pow(1-Math.min(t/3.2,1),3));
+ requestAnimationFrame(quadro)}
+requestAnimationFrame(quadro);
+function cortinar(v){alvo=v;$('#cortina').classList.toggle('aberta',!!v);(v?$('#fechar'):$('#abrir')).focus({preventScroll:true})}
+$('#abrir').onclick=()=>cortinar(1);$('#fechar').onclick=()=>cortinar(0);
+function trocar(c){ativa=c;inicio=performance.now();document.querySelectorAll('.cena').forEach(s=>s.classList.toggle('on',s.id===c));document.querySelectorAll('.troca button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));history.replaceState(null,'','#'+c)}
+document.querySelectorAll('.troca button').forEach(b=>b.onclick=()=>trocar(b.dataset.c));
+if($('#'+(location.hash.slice(1)||'x')+'.cena'))trocar(location.hash.slice(1));
+</script></body></html>
