@@ -79,7 +79,7 @@ Login, banco de dados, assinatura, limite de cópias, cursos, área de afiliados
 
 ## O que vem em cada prompt
 
-- `prompt.md`: pronto para colar no Claude Code, no Codex e em ferramentas parecidas.
+- `prompt.md`: pronto para colar no Claude Code. Gera um site em HTML, CSS e JavaScript, num arquivo só. Outras IAs e uma versão em React ficam para depois, se os compradores pedirem.
 - `imagens/`: arquivos próprios ou com licença que permita redistribuir.
 - `adaptar.md`: roteiro para trocar a marca a partir do Instagram do cliente.
 - `checklist.md`: ajustes finais, celular, acessibilidade e publicação.

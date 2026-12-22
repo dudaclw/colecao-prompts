@@ -6,7 +6,7 @@
 
 **Architecture:** O prompt pede um único `index.html`, sem instalação nem imagens externas. Um script roda o prompt numa pasta vazia, com o Claude Code limpo, e um teste confere o resultado. O que a IA gerar vira a demonstração, sem retoque.
 
-**Tech Stack:** HTML, CSS e JavaScript puros; Node 22 (`node:test`); Claude Code e Codex pela linha de comando.
+**Tech Stack:** HTML, CSS e JavaScript puros; Node 22 (`node:test`); Claude Code pela linha de comando.
 
 **Spec:** `docs/projeto-primeira-versao.md`
 
@@ -67,7 +67,7 @@ Uma ponta de fio fica solta no canto. Quem puxa **desmancha a peça ponto por po
 ### Task 1: Gerador e conferência
 
 **Interfaces:**
-- Produces: `testes/gerar.sh <item> <claude|codex>` escreve em `resultados/<item>/<ia>-<AAAAMMDD-HHMMSS>/` e imprime esse caminho na última linha.
+- Produces: `testes/gerar.sh <item>` escreve em `resultados/<item>/<AAAAMMDD-HHMMSS>/` e imprime esse caminho na última linha.
 - Produces: `ALVO=<caminho do html> node --test testes/conferir.test.mjs`.
 
 - [ ] **Step 1:** `git init -b main` e `.gitignore` com `resultados/` e `.DS_Store`.
@@ -103,7 +103,7 @@ test('sem marca real', () => assert.doesNotMatch(html, /mia's|fio de prosa/i));
 claude -p --safe-mode --no-session-persistence --permission-mode acceptEdits --tools "Read,Write,Edit"
 ```
 
-  Para o Codex, consultar `codex exec --help` e usar a opção que limita a escrita à pasta atual. O script termina com erro se `index.html` não existir.
+  O script termina com erro se `index.html` não existir.
 - [ ] **Step 5:** Testar com um item temporário cujo prompt pede um `index.html` com "olá". Esperado: última linha com um caminho que contém o arquivo. Apagar o item.
 - [ ] **Step 6:** Commit: `gerador e conferência dos prompts`.
 
@@ -123,7 +123,7 @@ claude -p --safe-mode --no-session-persistence --permission-mode acceptEdits --t
   - A alça é um botão com o nome acessível `Puxar o fio`. As setas mudam 5% por toque, e Esc refaz a peça.
   - `touch-action: none` só na alça; o resto da abertura rola normalmente.
   - O canvas se redesenha ao mudar o tamanho, com densidade máxima de 2, e pausa fora da tela.
-- [ ] **Step 3:** Rodar `testes/gerar.sh atelie-croche claude` e a conferência no resultado. Esperado: 6 testes aprovados.
+- [ ] **Step 3:** Rodar `testes/gerar.sh atelie-croche` e a conferência no resultado. Esperado: 6 testes aprovados.
 - [ ] **Step 4:** Commit: `prompt do ateliê de crochê`.
 
 ### Task 3: Aprovação visual
@@ -146,13 +146,13 @@ claude -p --safe-mode --no-session-persistence --permission-mode acceptEdits --t
 - [ ] **Step 4:** Mostrar as duas à Eduarda. **Parar até ela aprovar.** A pergunta é: "Você pagaria por este?"
 - [ ] **Step 5:** Copiar a aprovada para `demos/atelie-croche/index.html` e confirmar com `cmp` que é idêntica ao resultado. Commit: `demonstração do ateliê aprovada`.
 
-### Task 4: Codex e material de apoio
+### Task 4: Material de apoio
 
 **Interfaces:**
 - Consumes: `prompt.md` aprovado.
 - Produces: pacote completo do item.
 
-- [ ] **Step 1:** Rodar `testes/gerar.sh atelie-croche codex`, a conferência e a lista da Task 3. Se falhar, registrar que o item foi aprovado só no Claude Code.
+- [ ] **Step 1:** Registrar no item que ele foi testado no Claude Code. Outras IAs ficam para depois (decisão da Eduarda, 22/12/2026).
 - [ ] **Step 2:** Escrever `adaptar.md`: o que observar no Instagram do cliente (nome, cores, tom, produtos, prova social), um formulário curto para preencher e o pedido pronto que aplica essas respostas ao site. Incluir o aviso de pedir autorização para usar fotos e depoimentos.
 - [ ] **Step 3:** Escrever `checklist.md`: trocar o WhatsApp, os preços e os textos; testar no celular; publicar; conferir a prévia do link.
 - [ ] **Step 4:** Testar `adaptar.md` com uma segunda marca fictícia, `Nó Cego`, em outras cores. Esperado: site funcionando, sem nenhuma ocorrência de "Ponto Alto".
