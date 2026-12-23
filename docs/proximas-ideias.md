@@ -1,6 +1,6 @@
 # Próximas ideias
 
-Escrito em 22/12/2026. Já feitos: Elo, Vão e Personalizar antes de copiar. Em andamento: Cimo, com cena e prompt escritos. O restante são propostas. Cada ideia traz o que a pessoa vê, como fazer e como saber que ficou pronto.
+Escrito em 22/12/2026. Já feitos: Elo, Vão, Personalizar antes de copiar e Comparador. Em andamento: Cimo e Véu, com cena e prompt escritos. O restante são propostas. Cada ideia traz o que a pessoa vê, como fazer e como saber que ficou pronto.
 
 ## Ordem sugerida
 

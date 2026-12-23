@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from 'node:fs'
+import Comparador from '@/components/Comparador'
+import { emTexto } from '@/components/personalizar.mjs'
 import Aviso from '@/components/Aviso'
 import Cena from '@/components/Cena'
 import Fluido from '@/components/Fluido'
@@ -7,6 +10,7 @@ import { PECAS } from '@/components/Pecas'
 import { ABERTURAS, SITES, TEXTURAS, type Bloco, type Site } from '@/components/dados'
 
 
+const pedido = (n: string) => emTexto(readFileSync(`../prompts/${n}/prompt.md`, 'utf8').trim().split('\n')[0], {})
 const falta = (n: string) => `O prompt de ${n} ainda não está pronto.`
 const Coroa = () => <svg viewBox="0 0 16 16" width="13" height="13" role="img" aria-label="Incluído na coleção"><path fill="#e6c792" d="M1.500 4.500 5 7l3-4.500L11 7l3.500-2.500L13.300 13H2.700Z" /></svg>
 const Meta = ({ nome, tipo, gratis }: { nome: string; tipo: string; gratis?: boolean }) => <div className="meta"><div><h3>{nome}</h3><p>{tipo}</p></div><div className="acoes">{gratis ? <span className="gratis">Grátis</span> : <Coroa />}<button aria-label={`Copiar o prompt de ${nome}`} data-aviso={falta(nome)}><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.400" aria-hidden><rect x="5.500" y="5.500" width="8" height="8" rx="2" /><path d="M10.500 5.500v-1a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1" /></svg></button></div></div>
@@ -28,6 +32,7 @@ export default function Pagina() {
 
       <section id="sites"><Topo t="Sites e landing pages" link="Ver o preço" href="#planos" /><div className="grade">{SITES.slice(0, 8).map(x => <Cartao key={x.nome} x={x} />)}</div>
         <div className="espia"><div className="grade">{SITES.slice(8).map(x => <Cartao key={x.nome} x={x} />)}</div></div></section>
+      {existsSync('public/demos/comum.jpg') && <Comparador comum={pedido('festival-comum')} nosso={pedido('totalidade')} />}
       <section id="componentes"><Topo t="Componentes" link="Ver o preço" href="#planos" /><div className="grade">{PECAS.map(p => <article className="cartao" key={p.nome}><div className="tela alta" aria-hidden>{p.el}</div><Meta nome={p.nome} tipo={`Componente · ${p.tipo}`} /></article>)}</div></section>
       <section id="aberturas"><Topo t="Aberturas" link="Ver o preço" href="#planos" /><div className="dupla">{ABERTURAS.map(x => <Grande key={x.nome} x={x} />)}</div></section>
       <section id="texturas"><Topo t="Texturas" link="Ver o preço" href="#planos" /><div className="mosaico">{TEXTURAS.map(x => <Grande key={x.nome} x={x} />)}</div></section>
