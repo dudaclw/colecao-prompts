@@ -126,3 +126,15 @@ Nos 30 dias após o lançamento, 10 vendas para pessoas que a Eduarda não conhe
 ## Em aberto
 
 - Nome da marca e domínio.
+
+## Atualização de 22/12/2026: proposta navegável do site
+
+A pasta `proposta/` tem um protótipo do site que guarda a coleção. Esta lista substitui a lista de lançamento anterior.
+
+- **Futuristas:** Metal Líquido, Voz, Cidade Viva, Raio-X, Órbita, Gravidade Zero.
+- **Ilustradas:** Ponto Alto (grátis), Sua Alteza, Banquete, Casa Calda (grátis), Jardim Aberto, Sol de Cordel.
+- **Próximas:** Museu do Corte, Retrato Vivo, Janela do Trem, Gabinete de Curiosidades.
+
+As cenas são interativas de verdade. Só o Ponto Alto tem prompt escrito, e ele ainda não foi testado gerando um site.
+
+Em aberto: nome (Coxia é uma sugestão, sem checagem de marca ou domínio), preço de R$ 97, garantia, licença, WhatsApp e loja.

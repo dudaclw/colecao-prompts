@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coxia</title>
+<meta name="claude:search" content="Protótipo de um site que guarda e vende prompts de sites com cenas interativas. Uma cortina de teatro abre e revela doze cenas que reagem ao cursor, como metal líquido, planeta, cidade e crochê. Tem biblioteca com filtros, página de cada cena, inventor de cenas, preço e perguntas.">
+<meta name="description" content="Prompts de sites com cenas interativas, para criar com o Claude Code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffb3cf'/%3E%3Cpath d='M0 0h15Q14 18 5 32H0ZM32 0H17q1 18 10 32h5Z' fill='%23a30d24'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=League+Gothic&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--vinho:#3d0510;--veludo:#a30d24;--ouro:#ffd37a;--rosa:#ffb3cf;--claro:#fff3e0;--lado:clamp(18px,4vw,56px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--rosa);color:var(--vinho);font:500 18px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.t{font:400 1em/.9 "League Gothic",Impact,"Arial Narrow",sans-serif;text-wrap:balance}
+h2{font-size:clamp(58px,9vw,136px)}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+canvas{display:block;width:100%;height:100%}
+.pular{position:fixed;left:12px;top:-80px;z-index:30;background:var(--ouro);padding:12px 18px}.pular:focus{top:12px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:0;border-radius:4px;background:var(--ouro);color:var(--vinho);font-weight:700;text-decoration:none;text-align:center;transition:background .2s}
+.b:hover{background:#ffe5ad}.b.v{background:var(--vinho);color:var(--claro)}.b.v:hover{background:#64091c}
+.b.n{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.b.n:hover{background:#ffffff24}
+nav{position:sticky;top:0;z-index:20;height:64px;padding:0 var(--lado);display:flex;align-items:center;gap:28px;background:var(--vinho);color:var(--claro)}
+nav .t{font-size:38px;text-decoration:none;margin-right:auto;color:var(--ouro)}
+nav a:not(.t){text-decoration:none;padding:10px 0}nav a:not(.t):hover{text-decoration:underline;text-underline-offset:5px}
+
+.teatro{position:relative;height:calc(100svh - 64px);min-height:560px;overflow:hidden;background:var(--veludo);color:var(--claro)}
+.teatro canvas{position:absolute;inset:0}.teatro #palco{cursor:crosshair;touch-action:pan-y;height:calc(100% - var(--leg,0px))}#cortina{pointer-events:none}
+.sem #cortina{display:none}
+.frase{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:clamp(16px,3vh,28px);padding:60px 20px 20px;transition:opacity .45s,translate .8s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.frase h1{font-size:clamp(74px,min(15vw,24vh),236px);line-height:.84;max-width:9.5em;color:#ffe3b0;text-shadow:0 5px 26px #2b0006c0}
+.frase p{max-width:33em;font-size:clamp(17px,1.5vw,21px);text-shadow:0 1px 12px #2b0006,0 0 3px #2b0006}
+.aberta .frase{opacity:0;translate:0 -60px;visibility:hidden;transition:opacity .35s,translate .6s,visibility 0s .4s}
+.legenda{position:absolute;inset:auto 0 0;padding:16px var(--lado);display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap;background:var(--vinho);translate:0 101%;visibility:hidden;transition:translate .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
+.aberta .legenda{translate:0 0;visibility:visible;transition:translate .7s .5s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.legenda div{flex:1 1 320px}.legenda strong{font-size:44px;display:block;color:var(--ouro)}.legenda span{font-size:17px}
+
+.topo{padding:clamp(70px,10vw,140px) var(--lado) 34px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 60px;align-items:end}
+.topo p{max-width:32em}
+.filtros{padding:0 var(--lado) 22px;display:flex;flex-wrap:wrap;gap:8px}
+.filtros button{min-height:46px;padding:8px 20px;border:0;border-radius:4px;background:#ffffff70}.filtros [aria-pressed=true]{background:var(--vinho);color:var(--claro)}
+.mural{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(250px,25vw,430px);grid-auto-flow:dense}
+.q{position:relative;overflow:hidden;color:#fff;text-decoration:none;content-visibility:auto;contain-intrinsic-size:auto none auto 300px}
+.q canvas{position:absolute;inset:0}
+.q div{position:absolute;inset:auto auto 0 0;max-width:100%;padding:10px 16px 11px;background:var(--vinho);color:var(--claro);font-size:16px;line-height:1.3}
+.q .t{font-size:32px;display:block;color:var(--ouro)}.q em{position:absolute;right:12px;top:12px;font-style:normal;font-weight:700;font-size:15px;padding:5px 12px;border-radius:4px;background:var(--ouro);color:var(--vinho)}
+.q:focus-visible{outline:5px solid var(--vinho);outline-offset:-5px;z-index:1}
+.mural.f{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.mural.f .q{grid-area:auto!important}
+.fila{padding:44px var(--lado) clamp(70px,9vw,130px)}.fila h3{font-size:46px;margin-bottom:18px}
+.fila ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 34px}.fila b{display:block;font-size:20px}.fila small{font-size:16px;display:block;margin-bottom:6px}
+
+.inventor{background:#2a1cff;color:#fff;padding:clamp(70px,9vw,130px) var(--lado)}
+.inventor>p{max-width:36em;margin:18px 0 38px}
+.receita{font:400 clamp(40px,6.3vw,100px)/1.12 "League Gothic",Impact,sans-serif;max-width:16em}
+.receita button{border:0;padding:0 .16em;margin:.04em 0;border-radius:4px;line-height:1.02;text-align:left;color:#1a0d5c;background:#ffe14d;transition:background .2s}.receita button:nth-of-type(2){background:#ff8fc0}.receita button:nth-of-type(3){background:#5ff0d0}.receita button:nth-of-type(4){background:#fff}.receita button:hover{filter:brightness(1.12)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+.como{background:var(--ouro);padding:clamp(70px,9vw,130px) var(--lado)}
+.como ol{list-style:none;padding:0;margin-top:46px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.como li{border-top:6px solid var(--veludo);padding-top:18px}.como h3{font-size:46px;margin-bottom:10px}
+
+.preco{background:var(--veludo);color:var(--claro);padding:clamp(70px,9vw,130px) var(--lado);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px 70px;align-items:center}
+.preco>div>p{margin-top:20px;max-width:30em}
+.ingresso{display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--claro);color:var(--vinho);filter:drop-shadow(0 18px 0 #6d0616);-webkit-mask:radial-gradient(circle 15px at 0 50%,#0000 98%,#000) 0 0/51% 48px repeat-y,radial-gradient(circle 15px at 100% 50%,#0000 98%,#000) 100% 0/51% 48px repeat-y;mask:radial-gradient(circle 15px at 0 50%,#0000 98%,#000) 0 0/51% 48px repeat-y,radial-gradient(circle 15px at 100% 50%,#0000 98%,#000) 100% 0/51% 48px repeat-y}
+.ingresso>div{padding:38px 34px 38px 42px}.ingresso .t{font-size:clamp(90px,10vw,150px);color:var(--veludo);display:block}
+.ingresso ul{padding-left:1.1em;margin:14px 0 24px}.ingresso li{margin:5px 0}.ingresso .b{width:100%}
+.canhoto{display:grid;place-items:center;padding:0 42px 0 24px!important;border-left:3px dashed var(--vinho)}.canhoto span{writing-mode:vertical-rl;font:400 58px/1 "League Gothic",Impact,sans-serif}
+
+.duvidas{padding:clamp(70px,9vw,130px) var(--lado);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px 70px}
+details{border-bottom:2px solid var(--vinho)}summary{list-style:none;padding:20px 0;font-size:21px;font-weight:700;cursor:pointer;display:flex;gap:14px}summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:400 32px/1 "League Gothic",sans-serif;width:20px;flex:none}[open]>summary::before{content:"–"}details p{padding:0 0 24px 34px;max-width:38em}
+footer{background:var(--vinho);color:var(--claro);padding:clamp(60px,8vw,110px) var(--lado) 30px}
+footer h2{color:var(--ouro);max-width:9em}footer p{margin:18px 0 28px;max-width:34em}footer small{display:block;font-size:15px;margin-top:60px;border-top:1px solid #ffffff40;padding-top:18px}
+
+#cena{background:var(--vinho);color:var(--claro)}
+.tela{height:calc(100svh - 64px - 110px);min-height:420px;touch-action:pan-y;cursor:crosshair}
+.ficha{padding:clamp(34px,5vw,70px) var(--lado) 80px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px 70px}
+.ficha h1{font-size:clamp(76px,12vw,190px);color:var(--ouro)}.ficha h1+p{font-size:clamp(20px,2vw,26px);line-height:1.4;margin:20px 0 26px;max-width:30em}
+.ficha h2{font-size:40px;margin:0 0 8px}.ficha section{margin-bottom:28px}.ficha ul{padding-left:1.1em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 16px/1.55 "Familjen Grotesk",system-ui,sans-serif;max-height:420px;overflow:auto;background:#24020a;padding:22px;margin:0 0 16px}
+.vizinhas{display:grid;grid-template-columns:1fr 1fr}.vizinhas a{padding:26px var(--lado);font:400 clamp(34px,4.6vw,68px)/1 "League Gothic",sans-serif;text-decoration:none;background:var(--veludo)}.vizinhas a+a{text-align:right;background:var(--ouro);color:var(--vinho)}
+#aviso{position:fixed;left:50%;bottom:22px;translate:-50% 150px;z-index:40;width:max-content;max-width:calc(100vw - 32px);background:var(--claro);color:var(--vinho);padding:16px 22px;border-radius:4px;box-shadow:0 8px 40px #0007;transition:translate .35s,visibility 0s .35s;visibility:hidden}#aviso.on{translate:-50% 0;visibility:visible;transition:translate .35s}
+[hidden]{display:none!important}
+@media(max-width:900px){.mural,.mural.f{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:52vw}.fila ul{grid-template-columns:1fr 1fr}.topo,.preco,.duvidas,.ficha{grid-template-columns:minmax(0,1fr)}.como ol{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav{gap:18px;font-size:16px}nav .t{font-size:32px}.so{display:none}.mural,.mural.f{grid-template-columns:minmax(0,1fr);grid-auto-rows:78vw}.q{grid-area:auto!important}.fila ul{grid-template-columns:minmax(0,1fr)}.legenda{gap:10px}.legenda .b{flex:1 1 auto;padding:10px 12px;font-size:16px}.ingresso{grid-template-columns:minmax(0,1fr)}.canhoto{display:none}.ingresso>div{padding:34px}.tela{height:62svh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<a class="pular" href="#colecao">Pular para a coleção</a>
+<nav aria-label="Principal"><a class="t" href="#inicio">Coxia</a><a href="#colecao">Coleção</a><a class="so" href="#inventor">Inventar uma cena</a><a href="#preco">Preço</a></nav>
+
+<main id="casa">
+<section class="teatro" id="inicio" aria-label="Abertura">
+  <canvas id="palco" role="img" aria-label="Cena interativa da coleção"></canvas><canvas id="cortina" aria-hidden="true"></canvas>
+  <div class="frase"><h1>Todo site merece uma grande entrada</h1><p>Prompts que criam sites com cenas vivas, que reagem a quem chega. Você cola no Claude Code e troca pela sua marca.</p><button class="b" id="abrir">Abrir a cortina</button></div>
+  <div class="legenda"><div aria-live="polite"><strong class="t" id="ln"></strong><span id="lg"></span></div><button class="b" id="trocar">Trocar de cena</button><a class="b n" id="ver">Ver detalhes</a><button class="b n" id="fechar">Fechar</button></div>
+</section>
+
+<section id="colecao">
+  <div class="topo"><h2>Doze cenas para mexer agora</h2><p>Nenhuma delas é vídeo. Passe o cursor, arraste ou segure o dedo: cada cena responde do próprio jeito e pode virar a abertura de um site de verdade.</p></div>
+  <div class="filtros" role="group" aria-label="Filtrar cenas"></div>
+  <div class="mural"></div>
+  <div class="fila"><h3>As próximas a entrar em cena</h3><ul></ul></div>
+</section>
+
+<section class="inventor" id="inventor"><h2>Invente uma cena</h2><p>Toque nas partes coloridas para trocar uma por uma, ou sorteie tudo. Quando gostar da combinação, copie o pedido e cole na sua IA.</p>
+  <p class="receita" style="margin:0" id="receita"></p>
+  <div class="acoes"><button class="b" id="sortear">Sortear outra</button><button class="b n" id="copiarCena">Copiar o pedido</button></div></section>
+
+<section class="como"><h2>Da cena ao seu site</h2><ol><li><h3>Escolha a cena</h3><p>Experimente cada uma aqui no site, no computador ou no celular, até achar a que combina com o negócio.</p></li><li><h3>Cole o prompt</h3><p>O Claude Code cria um arquivo HTML completo. Você abre no navegador, sem precisar instalar mais nada.</p></li><li><h3>Troque a marca</h3><p>O roteiro que acompanha a cena ajuda a adaptar nome, cores, textos e contatos, mesmo para quem não programa.</p></li></ol></section>
+
+<section class="preco" id="preco"><div><h2>Um ingresso para a coleção inteira</h2><p>Você paga uma vez e usa quantas vezes quiser, em projetos seus e de clientes. Duas cenas são gratuitas, para você testar antes de comprar.</p></div>
+  <div class="ingresso"><div><span class="t">R$ 97</span><p>Pagamento único, com garantia de 7 dias.</p><ul><li>Os prompts de todas as cenas da coleção</li><li>Roteiro para adaptar cada site a outra marca</li><li>Lista de conferência antes de publicar</li><li>Licença para usar em projetos de clientes</li></ul><button class="b v" id="comprar">Comprar a coleção</button></div><div class="canhoto" aria-hidden="true"><span>Entrada única</span></div></div></section>
+
+<section class="duvidas"><h2>Antes de entrar</h2><div>
+  <details><summary>Preciso saber programar?</summary><p>Não. Você cola o prompt, espera o Claude Code criar a página e pede ajustes em português. O roteiro mostra o que trocar e em que ordem.</p></details>
+  <details><summary>Em quais IAs os prompts funcionam?</summary><p>A coleção está sendo preparada para o Claude Code. Outras ferramentas só vão aparecer aqui depois de passarem pelos mesmos testes.</p></details>
+  <details><summary>Posso vender os sites que eu criar?</summary><p>Pode. A licença vale para projetos seus e de clientes. Só não é permitido revender ou redistribuir os prompts.</p></details>
+  <details><summary>As cenas funcionam no celular?</summary><p>Sim. Elas respondem ao toque e se ajustam ao tamanho da tela. Para quem prefere menos movimento, a animação automática fica desligada.</p></details>
+</div></section>
+<footer><h2>Prefere que eu faça para você?</h2><p>Conte como é o seu negócio e o que as pessoas deveriam sentir ao chegar no site. A gente cria uma cena que seja só sua.</p><button class="b" id="falar">Pedir um site sob medida</button><small>Coxia é um protótipo. As cenas funcionam, mas os prompts, a compra e o contato ainda estão em preparação.</small></footer>
+</main>
+
+<main id="cena" hidden tabindex="-1"></main>
+<div id="aviso" role="status"></div>
+
+<script src="cenas.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), calmo = matchMedia('(prefers-reduced-motion:reduce)').matches, toque = matchMedia('(hover:none)').matches;
+const F_CORTINA = `
+void main(){vec2 u=gl_FragCoord.xy/R;float asp=R.x/R.y,lado=step(.5,u.x),x=lado>.5?1.-u.x:u.x;vec2 m=M*.5+.5;
+ float bd=.5-.0015*(1.-O)-O*(.40+.08*sin(u.y*2.6+.2))+.005*sin(u.y*9.+T*.9+lado*2.)*O;bd=max(bd,.0005);
+ float s=x/bd,ve=.10*sin(u.y*3.2+T*.7+lado)+.12*n(vec2(s*5.,u.y*2.-T*.12)),pe=exp(-pow((u.x-m.x)*asp*2.6,2.));
+ float f=s*max(5.,asp*7.)+ve*(1.+pe*1.6)+.35*sin(s*11.),on=sin(f*6.2832),l2=cos(f*6.2832),lu=pow(.5+.5*on,1.5);
+ vec3 c=mix(vec3(.13,0.,.025),vec3(.56,.02,.07),smoothstep(0.,.62,lu));c=mix(c,vec3(.98,.16,.17),smoothstep(.62,1.,lu+.16*l2)*.72);
+ vec2 dm=(u-m)*vec2(asp,1.);float fo=exp(-dot(dm,dm)*2.6);c*=.50+.62*fo+.10*u.y;
+ float ho=smoothstep(.12,.80,exp(-dot(dm,dm)*3.4)+.16*(n(u*vec2(asp,1.)*7.+T*.25)-.5));ho=max(ho,P);
+ float cr=.5+.5*sin(f*6.2832+l2*1.4);vec3 ir=pal(f*.22+u.y*1.1-T*.07+l2*.13);vec3 foil=ir*(.16+1.0*lu)+vec3(1.)*pow(cr,9.)*.65;c=mix(c,foil*.92,ho*.88);
+ c*=1.-(1.-O)*.46*exp(-pow((u.x-.5)*2.1,4.)-pow((u.y-.47)*3.,4.));
+ c*=.95+.10*n(gl_FragCoord.xy*vec2(.9,.16));c=mix(c,vec3(.98,.67,.25)*(.35+.75*lu),smoothstep(.013,.006,(bd-x)*asp));
+ float a=step(x,bd),so=(1.-a)*.34*exp(-max(x-bd,0.)*asp*26.);
+ float bw=u.x*max(4.,floor(asp*4.)),fb=fract(bw),ar=1.-.085-.05*sin(fb*3.1416),vf=.5+.5*sin(fb*37.+(1.-u.y)*25.*(fb-.5));
+ vec3 vc=mix(vec3(.20,0.,.03),vec3(.78,.05,.10),vf)*(.6+.7*fo);vc=mix(vc,(pal(fb*.8+u.y*3.-T*.06))*(.3+.8*vf),ho*.8);vc=mix(vc,vec3(1.,.72,.3)*(.5+.5*vf),smoothstep(ar+.013,ar+.009,u.y));
+ float va=step(ar,u.y);c*=1.-.5*exp(-max(ar-u.y,0.)*24.);
+ gl_FragColor=mix(vec4(c*a,max(a,so)),vec4(vc,1.),va);}`;
+
+/* ---- telas: cada canvas tem cena, ponteiro e estado próprios ---- */
+if (toque) CENAS.forEach(x => { for (const k of ['gesto', 'texto']) x[k] = x[k].replaceAll('cursor', 'dedo').replace('Clique e segure', 'Toque e segure'); });
+const telas = [], olho = new IntersectionObserver(es => es.forEach(e => { const q = telas.find(k => k.cv === e.target); if (q) { q.vis = e.isIntersecting; if (q.vis && !q.feito) quadro(q, 3); } }), { rootMargin: '60px' });
+function tela(cv, cena, vivo) {
+  const q = { cv, c: cv.getContext('2d'), cena, s: {}, m: { x: 0, y: 0, nx: 0, ny: 0, p: 0, on: 0, tx: 0, ty: 0, tp: 0 }, vivo, t0: performance.now(), vis: false };
+  const mede = e => { const r = cv.getBoundingClientRect(); q.m.tx = (e.clientX - r.left) / r.width * 2 - 1; q.m.ty = (e.clientY - r.top) / r.height * 2 - 1; if (!q.m.on) { q.m.nx = q.m.nx || 0; q.m.on = 1; } };
+  const alvo = cv.closest('a') || cv; alvo.addEventListener('pointermove', mede); alvo.addEventListener('pointerdown', e => { mede(e); q.m.tp = 1; });
+  for (const f of ['pointerup', 'pointercancel', 'pointerleave']) alvo.addEventListener(f, () => { q.m.tp = 0; if (f !== 'pointerup') { q.m.on = 0; q.m.tx = q.m.ty = 0; } });
+  cv.addEventListener('contextmenu', e => { if (q.m.p > .2) e.preventDefault(); });
+  telas.push(q); olho.observe(cv); return q;
+}
+function quadro(q, t) {
+  const w = q.cv.clientWidth, h = q.cv.clientHeight; if (!w || !h) return; const d = Math.min(devicePixelRatio || 1, w > 900 ? 1.5 : 2), W = Math.round(w * d), H = Math.round(h * d);
+  if (q.cv.width !== W || q.cv.height !== H) { q.cv.width = W; q.cv.height = H; } const m = q.m, e = calmo ? 1 : .11; m.nx += (m.tx - m.nx) * e; m.ny += (m.ty - m.ny) * e; m.p += (m.tp - m.p) * e; m.x = (m.nx + 1) / 2 * w; m.y = (m.ny + 1) / 2 * h;
+  q.c.setTransform(d, 0, 0, d, 0, 0); q.c.globalAlpha = 1; q.c.lineCap = 'butt'; q.cena.d(q.c, w, h, t, m, q.s); q.feito = 1;
+}
+addEventListener('resize', () => telas.forEach(q => { q.feito = 0; if (q.vis) quadro(q, 3); }));
+
+/* ---- cortina ---- */
+let i = 0, abre = 0, alvo = 0, holo = 0, trocando = 0; const teatro = $('#inicio'), palco = tela($('#palco'), CENAS[0], () => abre > .01), cc = $('#cortina').getContext('2d'), mc = { x: .35, y: .1, tx: .35, ty: .1 };
+if (!GL.ok) document.body.classList.add('sem');
+teatro.addEventListener('pointermove', e => { const r = teatro.getBoundingClientRect(); mc.tx = (e.clientX - r.left) / r.width * 2 - 1; mc.ty = 1 - (e.clientY - r.top) / r.height * 2; });
+function poe(k) { i = (k + CENAS.length) % CENAS.length; const x = CENAS[i]; palco.cena = x; palco.s = {}; palco.t0 = performance.now(); $('#ln').textContent = x.nome; $('#lg').textContent = x.gesto; $('#ver').href = '#' + x.id; $('#palco').setAttribute('aria-label', 'Cena interativa: ' + x.nome + '. ' + x.texto); }
+poe(0);
+const mede = () => teatro.style.setProperty('--leg', $('.legenda').offsetHeight + 'px'); new ResizeObserver(mede).observe($('.legenda'));
+function mover(v) { alvo = v; teatro.classList.toggle('aberta', !!v); }
+$('#abrir').onclick = () => { mover(1); $('#trocar').focus({ preventScroll: true }); };
+$('#fechar').onclick = () => { mover(0); $('#abrir').focus({ preventScroll: true }); };
+$('#trocar').onclick = () => { if (trocando) return; trocando = 1; alvo = 0; setTimeout(() => { poe(i + 1); holo = i % 2; alvo = teatro.classList.contains('aberta') ? 1 : 0; trocando = 0; }, calmo ? 0 : 900); };
+let hv = 0, antes = performance.now();
+function cortina(t, dt) {
+  const cv = cc.canvas, w = cv.clientWidth, h = cv.clientHeight; if (!w) return; const d = Math.min(devicePixelRatio || 1, 1.5), W = Math.round(w * d), H = Math.round(h * d); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const e = calmo ? 1 : 1 - Math.exp(-dt * 4.2); abre += (alvo - abre) * e; hv += (holo - hv) * e; if (!toque && !calmo || mc.x !== mc.tx) { mc.x += (mc.tx - mc.x) * e; mc.y += (mc.ty - mc.y) * e; } if (toque && !calmo) { mc.tx = Math.sin(t * .6) * .7; mc.ty = Math.cos(t * .43) * .7; }
+  cc.setTransform(1, 0, 0, 1, 0, 0); cc.clearRect(0, 0, W, H); GL.pinta(cc, F_CORTINA, W, H, t, mc.x, mc.y, hv, abre, 1500);
+}
+
+/* ---- laço único: só anima o que está na tela e em uso ---- */
+let foco = null;
+function laco(agora) {
+  const dt = Math.min(.05, (agora - antes) / 1000), t = agora / 1000; antes = agora;
+  if (!document.hidden) {
+    if (palco.vis) cortina(calmo ? 2 : t, dt);
+    if (toque) { let me = 1e9; foco = null; for (const q of telas) if (q.tile && q.vis) { const r = q.cv.getBoundingClientRect(), k = Math.abs(r.top + r.height / 2 - innerHeight / 2); if (k < me) { me = k; foco = q; } } }
+    for (const q of telas) if (q.vis && (q.tile ? q === foco : q.vivo())) quadro(q, calmo ? 3 : (agora - q.t0) / 1000 + 1);
+  }
+  requestAnimationFrame(laco);
+}
+requestAnimationFrame(laco);
+
+/* ---- mural ---- */
+const mural = $('.mural');
+mural.innerHTML = CENAS.map(x => `<a class="q" href="#${x.id}" data-id="${x.id}" style="background:${x.cor};${x.g ? `grid-area:span ${x.g.split(' / ')[0]}/span ${x.g.split(' / ')[1]}` : ''}"><canvas aria-hidden="true"></canvas>${x.gratis ? '<em>Grátis</em>' : ''}<div><span class="t">${x.nome}</span>${x.para}</div></a>`).join('');
+mural.querySelectorAll('.q').forEach((a, k) => { const q = tela(a.querySelector('canvas'), CENAS[k]); q.tile = 1; const on = () => foco = q, off = () => { if (foco === q) foco = null; }; a.addEventListener('pointerenter', on); a.addEventListener('focus', on); a.addEventListener('pointerleave', off); a.addEventListener('blur', off); });
+const FIL = [['Todas', () => 1, 0], ['Futuristas', x => x.tipo === 'futurista', 3], ['Ilustradas', x => x.tipo === 'manual', 3], ['Grátis', x => x.gratis, 2]], fil = $('.filtros');
+fil.innerHTML = FIL.map((f, k) => `<button aria-pressed="${!k}">${f[0]} (${CENAS.filter(f[1]).length})</button>`).join('');
+[...fil.children].forEach((b, k) => b.onclick = () => { [...fil.children].forEach(o => o.setAttribute('aria-pressed', o === b)); const vai = () => { mural.classList.toggle('f', !!FIL[k][2]); mural.style.setProperty('--n', FIL[k][2] || 4); [...mural.children].forEach((a, z) => a.hidden = !FIL[k][1](CENAS[z])); telas.forEach(q => { if (q.tile) { q.feito = 0; quadro(q, 3); } }); }; document.startViewTransition && !calmo ? document.startViewTransition(vai) : vai(); });
+$('.fila ul').innerHTML = PROXIMAS.map(p => `<li><b>${p[0]}</b><small>${p[1]}</small>${p[2]}</li>`).join('');
+
+/* ---- inventor ---- */
+const REC = [['uma barbearia', 'uma padaria', 'um estúdio de tatuagem', 'uma astróloga', 'uma escola de música', 'uma clínica de sono', 'uma loja de plantas', 'uma oficina de motos'],
+  ['mercúrio flutuando no ar', 'milhares de pontos de luz', 'papel dobrado', 'vidro que derrete', 'azulejos que giram', 'fumaça colorida', 'espelhos quebrados', 'fios de neon'],
+  ['move o cursor', 'segura o dedo na tela', 'rola a página', 'para de se mexer', 'arrasta de um lado para o outro', 'escreve o próprio nome'],
+  ['tudo se reorganiza em volta dela', 'a cena se parte e revela o produto', 'a noite vira dia', 'a cena respira no mesmo ritmo', 'uma cidade inteira nasce ali', 'o nome da marca se forma aos poucos']];
+const esc = [2, 0, 1, 4], rec = $('#receita');
+const pedido = () => `Crie a abertura de um site para ${REC[0][esc[0]]}. A tela inteira é feita de ${REC[1][esc[1]]}. Quando a pessoa ${REC[2][esc[2]]}, ${REC[3][esc[3]]}.`;
+rec.innerHTML = 'Crie a abertura de um site para <button></button>. A tela inteira é feita de <button></button>. Quando a pessoa <button></button>, <button></button>.';
+const bs = [...rec.querySelectorAll('button')], mostra = () => bs.forEach((b, k) => b.textContent = REC[k][esc[k]]); mostra();
+bs.forEach((b, k) => b.onclick = () => { esc[k] = (esc[k] + 1) % REC[k].length; mostra(); });
+$('#sortear').onclick = () => { let n = calmo ? 1 : 9; const gira = () => { REC.forEach((r, k) => esc[k] = (esc[k] + 1 + Math.floor(Math.random() * (r.length - 1))) % r.length); mostra(); if (--n) setTimeout(gira, 60 + (9 - n) * 14); }; gira(); };
+let ta; const avisa = x => { const a = $('#aviso'); a.textContent = x; a.classList.add('on'); clearTimeout(ta); ta = setTimeout(() => a.classList.remove('on'), 5000); };
+const copia = async (x, ok) => { try { await navigator.clipboard.writeText(x); avisa(ok); } catch { avisa('Não consegui copiar. Selecione o texto e copie manualmente.'); } };
+$('#copiarCena').onclick = () => copia(pedido() + ' Entregue um único arquivo HTML, com CSS e JavaScript dentro dele, que funcione no computador, no celular e pelo teclado, e que respeite quem prefere menos movimento.', 'Pedido copiado. Agora é só colar na sua IA.');
+const loja = () => avisa('A loja ainda não abriu. Neste protótipo, a compra é só uma demonstração.'); $('#comprar').onclick = loja; $('#falar').onclick = () => avisa('O contato ainda vai ser ligado. Aqui vai entrar o seu WhatsApp.');
+
+/* ---- página da cena ---- */
+const pag = $('#cena'); let atual = null, volta = 0;
+async function abreCena(x) {
+  if (atual) { olho.unobserve(atual.cv); telas.splice(telas.indexOf(atual), 1); atual = null; }
+  if ($('#casa').hidden === false) volta = scrollY; const k = CENAS.indexOf(x), a = CENAS[(k + 11) % 12], b = CENAS[(k + 1) % 12];
+  pag.innerHTML = `<div class="tela"><canvas role="img" aria-label="Cena interativa: ${x.nome}. ${x.texto}"></canvas></div><div class="ficha"><div><h1>${x.nome}</h1><p>${x.texto}</p>${x.prompt ? '<section><h2>O prompt</h2><pre tabindex="0" id="txt">Carregando o prompt.</pre><button class="b" id="cp">Copiar o prompt</button></section>' : ''}</div><div><section><h2>Como mexer</h2><p>${x.gesto}</p></section><section><h2>Combina com</h2><p>${x.para}</p></section><section><h2>O que vem junto</h2><ul><li>Prompt completo para o Claude Code</li><li>Roteiro para trocar a marca</li><li>Lista de conferência</li></ul></section><section><h2>Situação</h2><p>${x.prompt ? 'O prompt está escrito e ainda passa por testes.' : 'A cena está pronta para experimentar. O prompt dela ainda vai ser escrito.'}</p></section>${x.prompt ? '' : x.gratis ? '<button class="b" id="av">Quero este grátis</button>' : '<a class="b" href="#preco">Ver o preço da coleção</a>'}</div></div><div class="vizinhas"><a href="#${a.id}">${a.nome}</a><a href="#${b.id}">${b.nome}</a></div>`;
+  $('#casa').hidden = true; pag.hidden = false; scrollTo({ top: 0, behavior: 'instant' }); document.title = x.nome + ' | Coxia'; atual = tela(pag.querySelector('canvas'), x, () => 1); pag.focus({ preventScroll: true });
+  if ($('#av')) $('#av').onclick = () => avisa('Este prompt gratuito ainda está sendo escrito.');
+  if (x.prompt) { try { const r = await fetch(x.prompt); if (!r.ok) throw 0; const tx = await r.text(); if (!$('#txt')) return; $('#txt').textContent = tx; $('#cp').onclick = () => copia(tx, 'Prompt copiado. Cole no Claude Code, numa pasta vazia.'); } catch { if ($('#txt')) $('#txt').textContent = 'Não consegui carregar o prompt. Recarregue a página para tentar de novo.'; } }
+}
+function rota() {
+  const h = location.hash.slice(1), x = CENAS.find(c => c.id === h); if (x) return void abreCena(x);
+  if (!pag.hidden) { const q = atual?.cena.id; pag.hidden = true; $('#casa').hidden = false; pag.innerHTML = ''; if (atual) { olho.unobserve(atual.cv); telas.splice(telas.indexOf(atual), 1); atual = null; } document.title = 'Coxia'; const s = h && document.getElementById(h); if (s) s.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: volta, behavior: 'instant' }); if (!h) mural.querySelector(`[data-id="${q}"]`)?.focus({ preventScroll: true }); }
+}
+addEventListener('hashchange', rota); rota();
+}
+</script></body></html>
