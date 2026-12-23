@@ -45,6 +45,7 @@ site/                      a loja
 prompts/                   os prompts, que são o produto
 testes/                    gerar um site a partir de um prompt e conferir
 docs/identidade-visual.md  medidas, letras, formas e cores
+docs/proximas-ideias.md    próximos passos, com instruções para fazer
 docs/projeto-primeira-versao.md   projeto original, em parte superado
 ```
 
