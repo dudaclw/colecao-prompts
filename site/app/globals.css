@@ -1,3 +1,4 @@
+@import '../components/personalizar.css';
 :root{color-scheme:dark;--bg:#06070a;--s1:#0b0c10;--s2:#111218;--t1:#eef0f6;--t2:#a4a9b8;--t3:#7f8495;--l1:#cfe6de13;--l2:#cfe6de24;--l3:#cfe6de38;--rosa:#e6c792;--anil:#5fb5a2;--gelo:#f0ead2;--lado:clamp(16px,2.2vw,32px);--mono:var(--font-geist-mono),ui-monospace,monospace;--ease:cubic-bezier(.23,1,.32,1)}
 @property --giro{syntax:"<angle>";inherits:false;initial-value:210deg}
 *{box-sizing:border-box;margin:0;min-width:0}
@@ -89,3 +90,4 @@ footer{padding:72px calc(var(--lado) + clamp(0px,2.4vw,32px)) 24px;display:grid;
 .texto pre{max-height:560px;overflow:auto;padding:4px 24px 28px;font:13.5px/1.7 var(--mono);color:var(--t2);white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:760px){.ficha{grid-template-columns:1fr}.pegar{justify-items:start}}
 @media(max-width:640px){.barra .pilulas{display:none}.heroi::after{background:radial-gradient(95% 62% at 50% 48%,#031412e0 30%,#03141200)}}
+.texto .resto{padding:0 24px 24px;color:var(--t1)}

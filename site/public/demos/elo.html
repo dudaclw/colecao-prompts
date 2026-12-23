@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elo, anéis de prata feitos em par</title>
+<meta name="description" content="Anéis de prata 950 feitos em par, à mão, um par por vez, no ateliê da Elo em Tiradentes, Minas Gerais. Envio para todo o Brasil.">
+<meta name="theme-color" content="#e4e5e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&amp;display=swap">
+<style>
+:root{
+  --gelo:#e4e5e8;--nevoa:#f1f1f3;--grafite:#15161a;--chumbo:#565962;--linha:rgba(21,22,26,.16);
+  --m:clamp(20px,4vw,64px);--esp:clamp(96px,13vw,200px);
+  --fonte:"Hanken Grotesk",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+[hidden]{display:none !important}
+html{background:var(--gelo);color:var(--grafite);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font-family:var(--fonte);font-weight:400;font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+@media (min-width:1280px){body{font-size:18px}}
+h1,h2{font-weight:300;letter-spacing:-.045em;line-height:1}
+h3{font-weight:300}
+p{max-width:58ch}
+a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--grafite);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* botões */
+.botao{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 30px;border:0;border-radius:999px;background:var(--grafite);color:var(--nevoa);font-size:17px;font-weight:500;letter-spacing:-.005em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s ease}
+.botao:hover{background:#2b2d34}
+
+/* palco */
+.palco{position:relative;height:520vh;height:520svh}
+.quadro{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--gelo)}
+.tela{position:absolute;inset:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tela canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y;opacity:1}
+.tela canvas.pega{cursor:grab}
+.tela canvas.arrastando{cursor:grabbing}
+.desbota{position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(rgba(228,229,232,0),var(--gelo));pointer-events:none}
+.reserva{position:absolute;left:50%;top:calc(50% - .25 * min(100vw,100svh));width:calc(.66 * min(100vw,100svh));height:auto;transform:translate(-50%,-50%);pointer-events:none}
+
+.menu{position:absolute;z-index:4;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--m)}
+.marca{display:inline-flex;align-items:center;min-height:44px;font-size:22px;font-weight:500;letter-spacing:-.035em;text-decoration:none}
+.menu ul{display:flex;list-style:none;padding:0;gap:2px}
+.menu nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:16px;text-decoration:none}
+.menu nav li:last-child a{margin-right:-12px}
+.menu nav a:hover,.marca:hover{text-decoration:underline}
+@media (max-width:640px){.so-largo{display:none}}
+
+.girar{position:absolute;z-index:3;top:68px;right:var(--m);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0;border:1px solid var(--linha);border-radius:999px;background:rgba(241,241,243,.35);color:var(--grafite);font-size:15px;cursor:pointer;transition:border-color .2s ease}
+.girar:hover{border-color:rgba(21,22,26,.4)}
+.girar svg{flex:none}
+.girar span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.cenas{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:max(20px,env(safe-area-inset-bottom));max-width:560px;display:grid;pointer-events:none}
+.cena{grid-area:1/1;align-self:end;min-width:0;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.cena.ativa{opacity:1;pointer-events:auto}
+.cena h1{font-size:clamp(88px,17vw,280px);line-height:.95;margin:0 0 clamp(10px,1.6vw,28px) -.04em}
+.frase-cena{font-size:clamp(21px,1.9vw,30px);font-weight:300;letter-spacing:-.02em;line-height:1.25;max-width:18em}
+.apoio{color:var(--chumbo)}
+.cena .apoio{margin-top:10px}
+.cena .botao{margin-top:20px}
+.cena h2{font-size:clamp(32px,3.6vw,56px);margin-bottom:20px}
+
+.opcoes{border:0;padding:0;margin:0;min-width:0}
+.opcao{display:grid;grid-template-columns:20px minmax(0,1fr) auto;grid-template-areas:"r n p" ". d d";column-gap:16px;row-gap:2px;align-items:center;min-height:56px;padding:14px 0;border-top:1px solid var(--linha);cursor:pointer}
+.opcao:last-of-type{border-bottom:1px solid var(--linha)}
+.opcao input{grid-area:r;-webkit-appearance:none;appearance:none;width:20px;height:20px;margin:0;border:1px solid var(--grafite);border-radius:50%;background:transparent;cursor:pointer;transition:background-color .2s ease,box-shadow .2s ease}
+.opcao input:checked{background:var(--grafite);box-shadow:inset 0 0 0 4px var(--gelo)}
+.opcao .nome{grid-area:n;font-size:20px;letter-spacing:-.015em;line-height:1.3}
+.opcao .preco{grid-area:p;font-variant-numeric:tabular-nums;white-space:nowrap}
+.opcao .desc{grid-area:d;color:var(--chumbo)}
+
+.campo{display:grid;gap:6px}
+.campo label{font-size:15px;line-height:1.3;color:var(--chumbo)}
+.campo input,.campo select{width:100%;height:56px;padding:0 18px;border:1px solid var(--linha);border-radius:14px;background:transparent;font-size:19px;-webkit-appearance:none;appearance:none;transition:border-color .2s ease}
+.campo input:hover,.campo select:hover{border-color:rgba(21,22,26,.4)}
+.campo input:focus-visible,.campo select:focus-visible{border-color:var(--grafite);outline-offset:2px}
+.escolha{position:relative}
+.escolha select{padding-right:48px;cursor:pointer}
+.escolha svg{position:absolute;right:18px;top:50%;transform:translateY(-50%);pointer-events:none}
+.ini{letter-spacing:.04em}
+.cena .campo input{height:52px;font-size:22px;max-width:320px}
+.resumo{margin-top:8px;font-variant-numeric:tabular-nums}
+
+@media (max-height:700px){
+  .cena h2{font-size:30px;margin-bottom:14px}
+  .opcao{padding:10px 0;min-height:48px}
+  .cena .botao{margin-top:16px;height:52px}
+}
+
+/* telas largas: texto à esquerda, anéis à direita */
+@media (min-width:900px) and (min-aspect-ratio:13/10){
+  .cenas{right:auto;top:0;bottom:0;width:min(460px,36vw);max-width:none;padding:80px 0 72px}
+  .cena{align-self:center}
+  .cena .apoio{margin-top:14px}
+  .cena .botao{margin-top:32px}
+  .cena h2{margin-bottom:28px}
+  .girar{top:auto;bottom:28px;width:auto;padding:0 20px 0 16px;color:var(--chumbo)}
+  .girar span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+  .reserva{left:calc(50% + .21 * min(100vw,100svh));top:calc(50% - .05 * min(100vw,100svh));width:calc(.78 * min(100vw,100svh))}
+}
+
+/* resto da página */
+.secao{max-width:1560px;margin:0 auto;padding:var(--esp) var(--m) 0}
+.secao h2{font-size:clamp(40px,5.4vw,80px)}
+.secao .rotulo{font-size:inherit;font-weight:400;letter-spacing:0;line-height:1.55;color:var(--chumbo);margin-bottom:24px}
+.frase{font-size:clamp(30px,4.2vw,60px);font-weight:300;letter-spacing:-.035em;line-height:1.1;max-width:20em}
+.etapas{list-style:none;padding:0;margin-top:clamp(56px,7vw,112px);border-top:1px solid var(--linha)}
+.etapas li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:6px 32px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--linha)}
+.etapas h3{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.03em;line-height:1}
+.dur{color:var(--chumbo)}
+@media (max-width:720px){
+  .etapas li{grid-template-columns:minmax(0,1fr) auto;padding:24px 0}
+  .etapas li p{grid-column:1/-1;margin-top:6px}
+}
+
+.medidas{display:grid;gap:56px;align-items:center}
+.medidas h2{margin-bottom:24px}
+.controle{margin-top:40px;max-width:520px}
+.controle label{display:block;font-size:15px;color:var(--chumbo);margin-bottom:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--grafite)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-13.5px;border:0;border-radius:50%;background:var(--grafite)}
+input[type=range]::-moz-range-track{height:1px;background:var(--grafite)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--grafite)}
+.leitura{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:20px}
+.leitura output{font-size:clamp(48px,5vw,72px);font-weight:300;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.leitura span{color:var(--chumbo)}
+.medidas .apoio{margin-top:24px}
+.amostra{display:grid;place-items:center;width:100%;max-width:560px;aspect-ratio:1/1;background:var(--nevoa);border-radius:2px;justify-self:end}
+.aro{width:30mm;height:30mm;overflow:visible}
+@media (min-width:900px){.medidas{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+@media (max-width:899px){.amostra{justify-self:stretch;max-width:none;aspect-ratio:4/3}}
+
+.pedido{display:grid;gap:48px}
+.pedido h2{margin-bottom:24px}
+.pedido .apoio{margin-top:16px}
+.formulario{display:grid;gap:24px;max-width:640px;width:100%}
+.dupla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:480px){.dupla{grid-template-columns:minmax(0,1fr)}}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:20px;border-top:1px solid var(--linha)}
+.total strong{font-size:clamp(24px,2.4vw,32px);font-weight:300;letter-spacing:-.03em;white-space:nowrap}
+.formulario .botao{justify-self:start}
+@media (min-width:900px){.pedido{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}}
+
+.perguntas{max-width:880px}
+.lista-perguntas{margin-top:40px;border-top:1px solid var(--linha)}
+details{border-bottom:1px solid var(--linha)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:64px;padding:16px 0;font-size:clamp(19px,1.7vw,24px);letter-spacing:-.015em;line-height:1.3;list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.mais{position:relative;flex:none;width:14px;height:14px}
+.mais::before,.mais::after{content:"";position:absolute;left:0;top:50%;width:14px;height:1px;background:currentColor;transition:transform .3s ease}
+.mais::after{transform:rotate(90deg)}
+details[open] .mais::after{transform:rotate(0)}
+details p{padding:0 0 28px}
+
+.rodape{max-width:1560px;margin:0 auto;padding:var(--esp) var(--m) 32px;color:var(--chumbo)}
+.rodape p{max-width:none;padding-top:12px;border-top:1px solid var(--linha)}
+.rodape a{display:inline-flex;align-items:center;min-height:44px}
+
+/* movimento reduzido: três blocos comuns */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important}
+  .palco{height:auto}
+  .quadro{position:relative;height:auto;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"menu" "tela" "c0" "c1" "c2";padding:0 var(--m)}
+  .menu{position:relative;grid-area:menu;padding:0}
+  .tela{position:relative;inset:auto;grid-area:tela;height:min(62svh,560px);margin:0 calc(-1 * var(--m))}
+  .cenas{display:contents}
+  .cena{opacity:1;pointer-events:auto;align-self:start}
+  #encontro{grid-area:c0;padding-top:24px}
+  #modelos{grid-area:c1;padding-top:var(--esp);max-width:560px}
+  #gravacao{grid-area:c2;padding-top:var(--esp);max-width:560px}
+  .girar{top:auto;bottom:16px;right:var(--m)}
+  .reserva{left:50%;top:50%;width:min(80%,520px)}
+}
+@media (prefers-reduced-motion:reduce) and (min-width:900px) and (min-aspect-ratio:13/10){
+  .quadro{grid-template-columns:minmax(0,460px) minmax(0,1fr);grid-template-areas:"menu menu" "c0 tela" "c1 ." "c2 .";column-gap:48px}
+  .tela{height:min(80svh,760px);margin:0 calc(-1 * var(--m)) 0 0}
+  #encontro{align-self:center;padding-top:0}
+  .girar{bottom:24px}
+}
+</style>
+<noscript><style>.reserva[hidden]{display:block !important}</style></noscript>
+</head>
+<body>
+<main>
+  <section class="palco" id="palco" aria-label="Os anéis">
+    <div class="quadro">
+      <header class="menu">
+        <a class="marca" href="#palco" aria-label="Elo, início">Elo</a>
+        <nav aria-label="Principal">
+          <ul>
+            <li class="so-largo"><a href="#modelos" data-ir="1">Modelos</a></li>
+            <li class="so-largo"><a href="#gravacao" data-ir="2">Gravação</a></li>
+            <li><a href="#pedido">Pedido</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <div class="tela">
+        <canvas id="cv" aria-hidden="true"></canvas>
+        <svg class="reserva" hidden viewBox="0 0 400 260" aria-hidden="true" focusable="false">
+          <ellipse cx="200" cy="236" rx="150" ry="10" fill="rgba(21,22,26,.07)"/>
+          <g fill="none">
+            <path d="M160 130 A90 34 0 0 1 340 130" stroke="#8f9198" stroke-width="15"/>
+            <path d="M160 130 A90 34 0 0 1 340 130" stroke="#dcdde1" stroke-width="3" transform="translate(0 -3)"/>
+            <circle cx="150" cy="130" r="90" stroke="#9c9ea5" stroke-width="15"/>
+            <circle cx="150" cy="130" r="88" stroke="#eceef0" stroke-width="3"/>
+            <path d="M340 130 A90 34 0 0 1 160 130" stroke="#a3a5ac" stroke-width="15"/>
+            <path d="M340 130 A90 34 0 0 1 160 130" stroke="#eceef0" stroke-width="3" transform="translate(0 -3)"/>
+          </g>
+        </svg>
+        <div class="desbota"></div>
+        <button class="girar" type="button" aria-label="Girar os anéis" aria-describedby="dica-girar">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M17.5 3.5v4h-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Girar os anéis</span>
+        </button>
+        <span class="sr" id="dica-girar">Cada toque gira 45 graus. Com o foco aqui, as setas do teclado também giram.</span>
+      </div>
+
+      <div class="cenas">
+        <div class="cena ativa" id="encontro">
+          <h1>Elo</h1>
+          <p class="frase-cena">Dois anéis de prata, feitos um para o outro.</p>
+          <p class="apoio">Role devagar e veja como eles se encontram.</p>
+          <a class="botao" href="#modelos" data-ir="1" data-foco="modelo">Escolher o par</a>
+        </div>
+
+        <div class="cena" id="modelos" inert>
+          <h2 tabindex="-1">Três jeitos de ser par</h2>
+          <fieldset class="opcoes">
+            <legend class="sr">Modelo do par</legend>
+            <label class="opcao"><input type="radio" name="modelo" value="fio"><span class="nome">Fio</span><span class="preco">R$&nbsp;780 o par</span><span class="desc">Fino, quase não pesa.</span></label>
+            <label class="opcao"><input type="radio" name="modelo" value="meialua" checked><span class="nome">Meia-lua</span><span class="preco">R$&nbsp;1.140 o par</span><span class="desc">Redondo por fora, liso por dentro.</span></label>
+            <label class="opcao"><input type="radio" name="modelo" value="bruto"><span class="nome">Bruto</span><span class="preco">R$&nbsp;1.460 o par</span><span class="desc">Largo, com as marcas do martelo.</span></label>
+          </fieldset>
+        </div>
+
+        <div class="cena" id="gravacao" inert>
+          <h2 tabindex="-1">Escreva as iniciais</h2>
+          <div class="campo">
+            <label for="ini-cena">Suas iniciais</label>
+            <input class="ini" id="ini-cena" type="text" maxlength="7" value="A &amp; M" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="dica-ini">
+          </div>
+          <p class="apoio">A gravação é feita à mão, do lado de fora, com meio milímetro de profundidade.</p>
+          <p class="resumo"><span class="sr">Seu pedido: </span><span class="resumo-texto">Meia-lua, A &amp; M, R$&nbsp;1.140 o par</span></p>
+          <a class="botao" href="#pedido">Continuar o pedido</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <span class="sr" id="dica-ini">Até 7 caracteres: letras, espaço, &amp;, + e ponto.</span>
+
+  <section class="secao" id="feitos" aria-labelledby="t-feitos">
+    <h2 class="rotulo" id="t-feitos">Como são feitos</h2>
+    <p class="frase">Cada par sai da mesma barra de prata. Por isso os dois envelhecem com a mesma cor.</p>
+    <ol class="etapas">
+      <li><h3>Fundir</h3><span class="dur">1 dia</span><p>A prata 950 é derretida e vertida numa só barra, que vai dar os dois anéis.</p></li>
+      <li><h3>Forjar</h3><span class="dur">3 dias</span><p>A barra é dividida ao meio, e cada metade é batida a martelo até virar aro.</p></li>
+      <li><h3>Ajustar</h3><span class="dur">1 dia</span><p>Os aros são fechados no número de cada pessoa, soldados e acertados à mão.</p></li>
+      <li><h3>Gravar</h3><span class="dur">1 dia</span><p>As iniciais são abertas a buril, e o par recebe o polimento final junto.</p></li>
+    </ol>
+  </section>
+
+  <section class="secao" id="medidas" aria-labelledby="t-medidas">
+    <div class="medidas">
+      <div>
+        <h2 id="t-medidas">Qual é o seu número</h2>
+        <p>Na medida brasileira, o número do anel somado a 40 dá a volta interna em milímetros. Arraste e veja o tamanho por dentro do aro.</p>
+        <div class="controle">
+          <label for="medida">Número do anel</label>
+          <input type="range" id="medida" min="10" max="30" step="1" value="18" aria-valuetext="Número 18, diâmetro interno de 18,5 milímetros">
+          <p class="leitura"><output id="m-num" for="medida">18</output><span id="m-mm">diâmetro interno de 18,5&nbsp;mm</span></p>
+        </div>
+        <p class="apoio">O desenho é uma referência, porque o tamanho na tela varia de um aparelho para outro. Para ter certeza, o ateliê envia um medidor de papel sem custo.</p>
+      </div>
+      <figure class="amostra">
+        <svg class="aro" viewBox="-15 -15 30 30" role="img" aria-labelledby="aro-t">
+          <title id="aro-t">Círculo com o diâmetro interno do anel número 18</title>
+          <circle id="aro-banda" cx="0" cy="0" r="10.13" fill="none" stroke="rgba(21,22,26,.09)" stroke-width="1.8"/>
+          <circle id="aro-dentro" cx="0" cy="0" r="9.23" fill="none" stroke="#15161a" stroke-width=".3"/>
+          <line id="aro-diam" x1="-9.23" y1="0" x2="9.23" y2="0" stroke="#565962" stroke-width=".15" stroke-dasharray=".6 .5"/>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="secao" id="pedido" aria-labelledby="t-pedido">
+    <div class="pedido">
+      <div>
+        <h2 id="t-pedido">Seu par</h2>
+        <p>Confira o que escolheu e envie a mensagem pronta. A conversa continua pelo WhatsApp com o ateliê, que confirma os números, o pagamento e o endereço de envio.</p>
+        <p class="apoio">O prazo é de seis dias úteis de ateliê, mais o envio.</p>
+      </div>
+      <form class="formulario" id="form-pedido" novalidate>
+        <div class="campo">
+          <label for="p-modelo">Modelo</label>
+          <div class="escolha">
+            <select id="p-modelo">
+              <option value="fio">Fio, R$ 780 o par</option>
+              <option value="meialua" selected>Meia-lua, R$ 1.140 o par</option>
+              <option value="bruto">Bruto, R$ 1.460 o par</option>
+            </select>
+            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="p-iniciais">Iniciais</label>
+          <input class="ini" id="p-iniciais" type="text" maxlength="7" value="A &amp; M" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="dica-ini">
+        </div>
+        <div class="dupla">
+          <div class="campo">
+            <label for="p-n1">Número do primeiro anel</label>
+            <div class="escolha">
+              <select id="p-n1" class="numero"></select>
+              <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="p-n2">Número do segundo anel</label>
+            <div class="escolha">
+              <select id="p-n2" class="numero"></select>
+              <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </div>
+          </div>
+        </div>
+        <p class="total"><span>Valor do par</span><strong id="p-preco">R$&nbsp;1.140</strong></p>
+        <a class="botao" id="enviar" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      </form>
+    </div>
+  </section>
+
+  <section class="secao perguntas" id="perguntas" aria-labelledby="t-perguntas">
+    <h2 id="t-perguntas">Perguntas</h2>
+    <div class="lista-perguntas">
+      <details>
+        <summary>E se o anel não servir?<span class="mais" aria-hidden="true"></span></summary>
+        <p>Antes de começar o par, o ateliê envia sem custo um medidor de papel, para cada um descobrir o próprio número com calma. Se, depois de pronto, o anel ficar apertado ou largo, escreva pelo WhatsApp e vemos juntos o ajuste.</p>
+      </details>
+      <details>
+        <summary>A prata escurece?<span class="mais" aria-hidden="true"></span></summary>
+        <p>Escurece, aos poucos, com o ar e com a pele, mais nos cantos do que nas partes que se tocam. Muita gente gosta desse tom. Para clarear, basta uma flanela própria para prata, sem produtos abrasivos. Como os dois anéis saem da mesma barra, mudam de cor juntos.</p>
+      </details>
+      <details>
+        <summary>Posso comprar um anel só?<span class="mais" aria-hidden="true"></span></summary>
+        <p>Os anéis da Elo nascem em par, da mesma barra, e os preços são sempre do par. Se você precisa de um anel só, por exemplo para repor um que se perdeu, escreva pelo WhatsApp e conversamos.</p>
+      </details>
+      <details>
+        <summary>Posso trocar ou devolver?<span class="mais" aria-hidden="true"></span></summary>
+        <p>Compras feitas pela internet podem ser devolvidas em até 7 dias depois de recebidas. Para isso, basta falar com o ateliê pelo WhatsApp.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Elo · Tiradentes, Minas Gerais · 2027 · <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a></p>
+</footer>
+
+<script type="x-shader/x-fragment" id="fs">
+precision highp float;
+uniform vec2 R;       // tamanho do canvas em pixels
+uniform vec2 G;       // giro em radianos: x = para os lados, y = para cima
+uniform vec2 C;       // deslocamento da cena na tela
+uniform float Z;      // zoom: 1 = normal
+uniform float K;      // 0 = anéis separados, 1 = encaixados
+uniform float U;      // 1 = mostra só o anel que recebe a gravação
+uniform vec3 F;       // forma: meia espessura, meia largura, martelado (0 a 1)
+uniform float Q;      // 1 = quadro parado, com bordas suavizadas; 0 = em movimento
+uniform sampler2D L;  // iniciais em branco sobre preto, 512 x 128
+
+mat3 giro;
+float solo;
+
+float h(vec3 p){ p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+float bat(vec3 p){                       // marcas de martelo
+  vec3 i = floor(p), f = fract(p); float m = 0.;
+  for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) {
+    vec3 g = vec3(x, y, z); vec3 v = g + .2 + .6 * vec3(h(i + g), h(i + g + 7.), h(i + g + 13.)) - f; m += exp(-9. * dot(v, v)); }
+  return -log(m + .0001) / 9.;
+}
+float faixa(vec2 q){                     // corte do anel, com cantos macios
+  float c = min(F.x, F.y) * .92; vec2 a = abs(q) - F.xy + c;
+  return length(max(a, 0.)) + min(max(a.x, a.y), 0.) - c;
+}
+float anelA(vec3 p){ return faixa(vec2(length(p.xy) - 1., p.z)); }
+float anelB(vec3 p, float abre){         // anel com uma abertura voltada para o outro
+  vec2 q = vec2(-p.x, abs(p.z));
+  float an = atan(q.y, q.x);
+  float r = length(p.xz);
+  if (abre < .002 || an > abre) return faixa(vec2(r - 1., p.y));
+  vec2 e = vec2(cos(abre), sin(abre));   // ponta arredondada
+  vec3 w = vec3(dot(q, e) - 1., p.y, dot(q, vec2(-e.y, e.x)));
+  return length(vec3(max(abs(w.xy) - F.xy * .5, 0.), w.z)) - min(F.x, F.y) * .55;
+}
+float mapa(vec3 p){
+  p = giro * p;
+  float vai = smoothstep(.16, .80, K), sep = mix(3.0, 1., vai);
+  float abre = .62 * smoothstep(0., .18, K) * (1. - smoothstep(.82, 1., K));
+  float a = anelA(p + vec3(sep * .5 * (1. - solo), 0., 0.));
+  if (solo > .5) return a;
+  return min(a, anelB(p - vec3(sep * .5, 0., 0.), abre));
+}
+vec3 normal(vec3 p){ vec2 e = vec2(.0012, -.0012);
+  return normalize(e.xyy * mapa(p + e.xyy) + e.yyx * mapa(p + e.yyx) + e.yxy * mapa(p + e.yxy) + e.xxx * mapa(p + e.xxx)); }
+
+float luzbox(vec3 d, vec3 c, vec3 x, vec3 y, vec2 t, float s){ // painel de luz do estúdio
+  float k = dot(d, c); if (k <= 0.) return 0.; vec2 q = abs(vec2(dot(d, x), dot(d, y)) / k) - t;
+  return smoothstep(s, -s, max(q.x, q.y));
+}
+vec3 estudio(vec3 d){
+  vec3 c = mix(vec3(.40, .405, .425), vec3(.84, .85, .87), smoothstep(-.75, .6, d.y));
+  c = mix(c, vec3(.05, .052, .062), smoothstep(.17, .03, abs(d.y - .10 + .12 * d.x)) * .90);
+  c += vec3(1.5, 1.5, 1.48) * luzbox(d, normalize(vec3(-.5, .9, .5)), normalize(vec3(.87, .48, 0.)), normalize(vec3(-.24, .43, -.87)), vec2(.62, .34), .07);
+  c += vec3(1.15, 1.17, 1.22) * luzbox(d, normalize(vec3(.95, .15, .45)), normalize(vec3(-.43, 0., .9)), vec3(0., 1., 0.), vec2(.13, .85), .04);
+  c += vec3(.95, .90, .84) * luzbox(d, normalize(vec3(-.9, -.05, .55)), normalize(vec3(.52, 0., .85)), vec3(0., 1., 0.), vec2(.07, .9), .03);
+  return c;
+}
+float marcha(vec3 o, vec3 d, float fim, out float perto){
+  float t = 0.; perto = 9.;
+  for (int i = 0; i < 90; i++) { float m = mapa(o + d * t); perto = min(perto, m / max(t, .1)); if (m < .0007) return t; t += m * .88; if (t > fim) break; }
+  return -1.;
+}
+float grava(vec2 q){ return texture2D(L, q).r * step(0., q.x) * step(q.x, 1.) * step(0., q.y) * step(q.y, 1.); }
+
+vec3 metal(vec3 p, vec3 d){
+  vec3 n = normal(p); float corte = 0.;
+  vec3 m = giro * p;
+  if (F.z > .01) { vec3 e = vec3(.02, 0., 0.); float b = bat(m * 3.4);
+    vec3 gb = vec3(bat((m + e.xyy) * 3.4) - b, bat((m + e.yxy) * 3.4) - b, bat((m + e.yyx) * 3.4) - b) / .02; n = normalize(n + (gb * giro) * .05 * F.z); }
+  if (solo > .5) {                       // gravação na face de fora
+    float r = length(m.xy), ang = atan(m.x, -m.y);
+    if (r > 1.) { vec2 q = vec2(ang * 1. / (F.y * 6.4) + .5, m.z / (F.y * 1.6) + .5), e = vec2(1. / 256., 1. / 64.);
+      corte = grava(q); vec2 g = vec2(grava(q + vec2(e.x, 0.)) - grava(q - vec2(e.x, 0.)), grava(q + vec2(0., e.y)) - grava(q - vec2(0., e.y)));
+      vec3 tg = vec3(cos(ang), sin(ang), 0.) * giro, ax = vec3(0., 0., 1.) * giro; n = normalize(n + (tg * g.x + ax * g.y) * .55); }
+  }
+  vec3 r = reflect(d, n); float lx; float t = marcha(p + n * .012, r, 5., lx); vec3 c;
+  if (t > 0.) { vec3 p2 = p + n * .012 + r * t, n2 = normal(p2); c = estudio(reflect(r, n2)) * .74; } else c = estudio(r) * mix(.62, 1., smoothstep(0., .10, lx));
+  float f = pow(1. - max(dot(n, -d), 0.), 5.);
+  c *= mix(vec3(.90, .905, .92), vec3(1.), f);
+  return mix(c, c * .30, corte * .8);
+}
+vec3 fundo(vec2 u){ return mix(vec3(.800, .806, .822), vec3(.915, .918, .925), smoothstep(-1.1, .9, u.y + .25 * u.x)); }
+
+vec3 cor(vec2 px){
+  vec2 s = (px * 2. - R) / min(R.x, R.y), u = (s - C) / Z;
+  vec3 o = vec3(0., 0., 7.), d = normalize(vec3(u, -3.6)), c = fundo(s);
+  if (d.y < 0.) {                        // sombra suave no chão
+    float t = (-1.75 - o.y) / d.y; vec3 p = o + d * t; float sh = 2., k = .15;
+    if (abs(p.x) < 5. && abs(p.z) < 4.) for (int i = 0; i < 18; i++) { float m = mapa(p + vec3(-.12, 1., .10) * k); sh = min(sh, .5 + 1.6 * m / k); k += .19; }
+    c *= mix(.72, 1., smoothstep(.35, 1.15, sh));
+  }
+  float perto, q = dot(o, d), e = q * q - dot(o, o) + 8.5;
+  if (e > 0.) { float ini = max(-q - sqrt(e), 0.); float t = marcha(o + d * ini, d, 7., perto);
+    if (t > 0.) { vec3 m = metal(o + d * (ini + t), d); m = m / (1. + max(m - .82, 0.) * .55); c = pow(m, vec3(.88)); } }
+  return c;
+}
+
+void main(){
+  solo = U;
+  float a = G.x, b = G.y, ca = cos(a), sa = sin(a), cb = cos(b), sb = sin(b);
+  giro = mat3(ca, 0., -sa, 0., 1., 0., sa, 0., ca) * mat3(1., 0., 0., 0., cb, sb, 0., -sb, cb);
+  vec2 f = gl_FragCoord.xy; vec3 c = cor(f + vec2(-.125, -.375));
+  if (Q > .5) c = (c + cor(f + vec2(.375, -.125)) + cor(f + vec2(.125, .375)) + cor(f + vec2(-.375, .125))) * .25;
+  c += (h(vec3(f, 1.)) - .5) * .014;
+  gl_FragColor = vec4(c, 1.);
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var clamp = function (x, a, b) { return x < a ? a : x > b ? b : x; };
+  var agoraMs = function () { return performance.now(); };
+
+  var WA = 'https://wa.me/5500000000000';
+  var MODELOS = {
+    fio:     { nome: 'Fio',      desc: 'fino, quase não pesa',              preco: 'R$ 780',   F: [0.055, 0.055, 0.0] },
+    meialua: { nome: 'Meia-lua', desc: 'redondo por fora, liso por dentro', preco: 'R$ 1.140', F: [0.10, 0.17, 0.0] },
+    bruto:   { nome: 'Bruto',    desc: 'largo, com as marcas do martelo',   preco: 'R$ 1.460', F: [0.12, 0.28, 1.0] }
+  };
+  var NBSP = ' ';
+  var estado = { modelo: 'meialua', iniciais: 'A & M' };
+
+  var mqLargo = matchMedia('(min-width: 900px) and (min-aspect-ratio: 13/10)');
+  var mqCalma = matchMedia('(prefers-reduced-motion: reduce)');
+  var largo = mqLargo.matches, calma = mqCalma.matches;
+
+  var palco = $('#palco'), quadro = $('.quadro'), tela = $('.tela'), cv = $('#cv');
+  var reserva = $('.reserva'), btnGirar = $('.girar');
+  var cenas = $$('.cena');
+
+  /* ---------- estado da imagem ---------- */
+  var cur = { gx: -0.75, gy: 0.42, cx: 0.42, cy: 0.10, z: 0.62, k: 0 };
+  var tgt = { gx: -0.75, gy: 0.42, cx: 0.42, cy: 0.10, z: 0.62, k: 0 };
+  var F = MODELOS.meialua.F.slice(), Fto = F.slice(), Ftw = null;
+  var d = { x: 0, y: 0 }, v = { x: 0, y: 0 }, fixo = { x: 0, y: 0 };
+  var uCur = 0, uQuer = 0, uTimer = 0;
+  var cena = -1, progresso = 0, ultimo = 'modelo', focoPendente = null;
+  var arrasto = null, arrastou = false;
+
+  var gl = null, prog = null, loc = {}, tex = null, perdido = false;
+  var raf = 0, ultimoT = 0, ultimoMov = 0, sujo = false, visivel = true;
+  var cssW = 1, cssH = 1;
+
+  /* ---------- textura das iniciais ---------- */
+  var tc = document.createElement('canvas'); tc.width = 512; tc.height = 128;
+  var tx = tc.getContext('2d');
+  function desenhaTexto() {
+    tx.fillStyle = '#000'; tx.fillRect(0, 0, 512, 128);
+    var t = estado.iniciais, s = 92;
+    tx.textAlign = 'center'; tx.textBaseline = 'middle'; tx.fillStyle = '#fff';
+    for (;;) {
+      tx.font = '500 ' + s + 'px "Hanken Grotesk", system-ui, sans-serif';
+      if (tx.measureText(t).width <= 440 || s <= 12) break;
+      s -= 2;
+    }
+    if (t) tx.fillText(t, 256, 66);
+  }
+  function enviaIniciais() {
+    desenhaTexto();
+    if (!gl || perdido || !tex) return;
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tc);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    kick();
+  }
+
+  /* ---------- WebGL ---------- */
+  function shader(tipo, src) {
+    var s = gl.createShader(tipo);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+  }
+  function iniciaGL() {
+    try {
+      gl = gl || cv.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' })
+              || cv.getContext('experimental-webgl', { antialias: false, alpha: false });
+      if (!gl) return false;
+      var vs = shader(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
+      var fs = shader(gl.FRAGMENT_SHADER, $('#fs').textContent);
+      if (!vs || !fs) return false;
+      prog = gl.createProgram();
+      gl.attachShader(prog, vs); gl.attachShader(prog, fs);
+      gl.bindAttribLocation(prog, 0, 'p');
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+      gl.useProgram(prog);
+      var b = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      'RGCZKUFQL'.split('').forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+      tex = gl.createTexture();
+      gl.uniform1i(loc.L, 0);
+      perdido = false;
+      enviaIniciais();
+      return true;
+    } catch (e) { return false; }
+  }
+  function semGL() {
+    gl = null;
+    cv.hidden = true; reserva.hidden = false; btnGirar.hidden = true;
+  }
+  function desenha(q) {
+    if (!gl || perdido) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, q ? 2 : 1.25);
+    var w = cssW * dpr, h = cssH * dpr, m = Math.max(w, h);
+    if (m > 1800) { w *= 1800 / m; h *= 1800 / m; }
+    w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    gl.viewport(0, 0, w, h);
+    gl.uniform2f(loc.R, w, h);
+    gl.uniform2f(loc.G, cur.gx + d.x, cur.gy + d.y);
+    gl.uniform2f(loc.C, cur.cx, cur.cy);
+    gl.uniform1f(loc.Z, cur.z);
+    gl.uniform1f(loc.K, cur.k);
+    gl.uniform1f(loc.U, uCur);
+    gl.uniform3f(loc.F, F[0], F[1], F[2]);
+    gl.uniform1f(loc.Q, q ? 1 : 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  /* ---------- alvos ---------- */
+  function limitaY() { d.y = clamp(d.y, -0.6 - fixo.y, 0.6 - fixo.y); }
+  function cenaDaImagem() { return calma ? (ultimo === 'iniciais' ? 2 : 1) : Math.max(cena, 0); }
+  function alvos() {
+    var s = cenaDaImagem(), k = 1, gx, gy, z;
+    if (s === 0) {
+      var t = clamp(progresso / 0.45, 0, 1);
+      k = t; gx = -0.75 + 0.25 * t; gy = 0.42 + 0.03 * t;
+      z = largo ? 0.62 + 0.33 * t : 0.52 + 0.20 * t;
+    } else if (s === 1) { gx = -0.35; gy = 0.5; z = largo ? 0.95 : 0.72; }
+    else { gx = 0.0; gy = 1.22; z = largo ? 1.25 : 0.95; }
+    if (calma) z = s === 2 ? 1.25 : 0.95;
+    tgt.k = k; tgt.gx = gx + fixo.x; tgt.gy = gy + fixo.y; tgt.z = z;
+    if (calma) { tgt.cx = 0; tgt.cy = 0; }
+    else if (largo) { tgt.cx = 0.42; tgt.cy = 0.10; }
+    else { tgt.cx = 0.0; tgt.cy = 0.50; }
+    var mf = MODELOS[estado.modelo].F;
+    defineF([mf[0], s === 2 ? Math.max(mf[1], 0.22) : mf[1], mf[2]]);
+    defineU(s === 2 ? 1 : 0);
+  }
+  function defineF(nf) {
+    if (nf[0] === Fto[0] && nf[1] === Fto[1] && nf[2] === Fto[2]) return;
+    Fto = nf;
+    if (calma || !gl) { F = nf.slice(); Ftw = null; return; }
+    Ftw = { de: F.slice(), t0: agoraMs() };
+  }
+  function defineU(u) {
+    if (u === uQuer) return;
+    uQuer = u;
+    if (calma || !gl) { uCur = u; return; }
+    clearTimeout(uTimer);
+    cv.style.transition = 'opacity 220ms ease';
+    cv.style.opacity = '0';
+    uTimer = setTimeout(function () {
+      uTimer = 0; uCur = uQuer;
+      desenha(0); ultimoMov = agoraMs();
+      cv.style.transition = 'opacity 320ms ease';
+      cv.style.opacity = '1';
+      kick();
+    }, 220);
+  }
+
+  /* ---------- laço ---------- */
+  function passo(dt, agora) {
+    var mov = false, key;
+    if (calma) {
+      for (key in tgt) cur[key] = tgt[key];
+      d.x = d.y = v.x = v.y = 0;
+      F = Fto.slice(); Ftw = null;
+      return false;
+    }
+    var a = 1 - Math.exp(-dt * 6.5);
+    for (key in tgt) {
+      var df = tgt[key] - cur[key];
+      if (Math.abs(df) > 0.0005) { cur[key] += df * a; mov = true; } else cur[key] = tgt[key];
+    }
+    if (arrasto) {
+      if (arrastou) { mov = true; arrastou = false; }
+    } else if (d.x || d.y || v.x || v.y) {
+      var n = Math.max(1, Math.ceil(dt / 0.008)), hh = dt / n, w = 3;
+      for (var i = 0; i < n; i++) {
+        v.x += (-w * w * d.x - 2 * w * v.x) * hh;
+        v.y += (-w * w * d.y - 2 * w * v.y) * hh;
+        d.x += v.x * hh; d.y += v.y * hh;
+      }
+      limitaY();
+      if (Math.abs(d.x) < 0.0005 && Math.abs(d.y) < 0.0005 && Math.abs(v.x) < 0.005 && Math.abs(v.y) < 0.005) { d.x = d.y = v.x = v.y = 0; }
+      mov = true;
+    }
+    if (Ftw) {
+      var p = (agora - Ftw.t0) / 700;
+      if (p >= 1) { F = Fto.slice(); Ftw = null; }
+      else {
+        p = Math.max(p, 0);
+        p = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        for (var j = 0; j < 3; j++) F[j] = Ftw.de[j] + (Fto[j] - Ftw.de[j]) * p;
+      }
+      mov = true;
+    }
+    return mov;
+  }
+  function podeRodar() { return !!gl && !perdido && visivel && !document.hidden; }
+  function anima(agora) {
+    raf = 0;
+    if (!podeRodar()) return;
+    var dt = ultimoT ? Math.min((agora - ultimoT) / 1000, 0.05) : 1 / 60;
+    ultimoT = agora;
+    var mov = passo(dt, agora);
+    if (mov || sujo) {
+      sujo = false; desenha(0); ultimoMov = agora;
+      raf = requestAnimationFrame(anima);
+      return;
+    }
+    if (agora - ultimoMov >= 120) { desenha(1); ultimoT = 0; return; }
+    raf = requestAnimationFrame(anima);
+  }
+  function kick() {
+    sujo = true;
+    if (!raf && podeRodar()) { ultimoT = 0; raf = requestAnimationFrame(anima); }
+  }
+  function para() { if (raf) cancelAnimationFrame(raf); raf = 0; ultimoT = 0; }
+
+  /* ---------- cenas ---------- */
+  function aplicaCenas() {
+    cenas.forEach(function (el, i) {
+      var on = calma || i === cena;
+      el.classList.toggle('ativa', on);
+      if (on) el.removeAttribute('inert'); else el.setAttribute('inert', '');
+    });
+  }
+  function defineCena(s) {
+    if (s === cena) return;
+    cena = s;
+    fixo.x = 0; fixo.y = 0; limitaY();
+    aplicaCenas();
+    if (focoPendente && cenas[cena] && cenas[cena].contains(focoPendente)) {
+      var f = focoPendente; focoPendente = null;
+      setTimeout(function () { f.focus({ preventScroll: true }); }, 0);
+    }
+  }
+  function total() { return palco.offsetHeight - quadro.offsetHeight; }
+  function aoRolar() {
+    if (!calma) {
+      var t = total();
+      progresso = t > 0 ? clamp(-palco.getBoundingClientRect().top / t, 0, 1) : 0;
+      defineCena(progresso < 0.45 ? 0 : progresso < 0.72 ? 1 : 2);
+    }
+    alvos(); kick();
+  }
+  function alvoDeFoco(i, tipo) {
+    if (i === 1 && tipo === 'modelo') return $('input[name=modelo]:checked') || $('#modelos h2');
+    return cenas[i].querySelector('h2');
+  }
+  function irPara(i, tipo) {
+    var foco = alvoDeFoco(i, tipo);
+    if (calma) {
+      cenas[i].scrollIntoView({ block: 'start' });
+      if (foco) foco.focus({ preventScroll: true });
+      return;
+    }
+    var meio = i === 1 ? 0.585 : 0.86;
+    var y = palco.getBoundingClientRect().top + window.scrollY + total() * meio;
+    if (cena === i) { if (foco) foco.focus({ preventScroll: true }); }
+    else focoPendente = foco;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+  $$('[data-ir]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      irPara(+a.getAttribute('data-ir'), a.getAttribute('data-foco'));
+    });
+  });
+
+  /* ---------- giro: arraste, botão e teclado ---------- */
+  function gira(x, y) {
+    fixo.x += x; fixo.y = clamp(fixo.y + y, -0.6, 0.6); limitaY();
+    alvos(); kick();
+  }
+  btnGirar.addEventListener('click', function () { gira(-Math.PI / 4, 0); });
+  btnGirar.addEventListener('keydown', function (e) {
+    var p = Math.PI / 12, x = 0, y = 0;
+    switch (e.key) {
+      case 'ArrowLeft': x = p; break;
+      case 'ArrowRight': x = -p; break;
+      case 'ArrowUp': y = p; break;
+      case 'ArrowDown': y = -p; break;
+      default: return;
+    }
+    e.preventDefault(); gira(x, y);
+  });
+
+  function cursor(e) {
+    var r = cv.getBoundingClientRect(), m = Math.min(r.width, r.height);
+    var cx = r.left + r.width / 2 + cur.cx * m / 2, cy = r.top + r.height / 2 - cur.cy * m / 2;
+    var raio = (0.85 + 0.5 * (1 - cur.k)) * cur.z * m / 2;
+    cv.classList.toggle('pega', Math.hypot(e.clientX - cx, e.clientY - cy) < raio);
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    if (!gl || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    arrasto = { id: e.pointerId, x: e.clientX, y: e.clientY, t: agoraMs(), toque: e.pointerType !== 'mouse' };
+    v.x = v.y = 0;
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    cv.classList.add('arrastando');
+    if (!arrasto.toque) e.preventDefault();
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!arrasto) { if (e.pointerType === 'mouse') cursor(e); return; }
+    if (e.pointerId !== arrasto.id) return;
+    var t = agoraMs(), dt = Math.max(t - arrasto.t, 1) / 1000;
+    var mx = e.clientX - arrasto.x, my = arrasto.toque ? 0 : e.clientY - arrasto.y;
+    arrasto.x = e.clientX; arrasto.y = e.clientY; arrasto.t = t;
+    var ax = -mx * 0.009, ay = -my * 0.009;
+    if (calma) { fixo.x += ax; fixo.y = clamp(fixo.y + ay, -0.6, 0.6); alvos(); }
+    else {
+      d.x += ax; d.y += ay; limitaY();
+      v.x = v.x * 0.5 + (ax / dt) * 0.5; v.y = v.y * 0.5 + (ay / dt) * 0.5;
+    }
+    arrastou = true; kick();
+  });
+  function solta(e) {
+    if (!arrasto || e.pointerId !== arrasto.id) return;
+    if (agoraMs() - arrasto.t > 90) { v.x = v.y = 0; }
+    v.x = clamp(v.x, -9, 9); v.y = clamp(v.y, -9, 9);
+    arrasto = null; cv.classList.remove('arrastando');
+    kick();
+  }
+  cv.addEventListener('pointerup', solta);
+  cv.addEventListener('pointercancel', solta);
+  cv.addEventListener('lostpointercapture', solta);
+  cv.addEventListener('pointerleave', function (e) { if (!arrasto && e.pointerType === 'mouse') cv.classList.remove('pega'); });
+
+  /* ---------- modelo e iniciais, sincronizados ---------- */
+  var radios = $$('input[name=modelo]'), selModelo = $('#p-modelo'), iniInputs = $$('.ini');
+  var selN1 = $('#p-n1'), selN2 = $('#p-n2'), link = $('#enviar');
+  [selN1, selN2].forEach(function (s) {
+    var o = document.createElement('option'); o.value = ''; o.textContent = 'Ainda não sei'; s.appendChild(o);
+    for (var n = 10; n <= 30; n++) { o = document.createElement('option'); o.value = String(n); o.textContent = String(n); s.appendChild(o); }
+    s.addEventListener('change', atualizaPedido);
+  });
+
+  var filtro;
+  try { filtro = new RegExp('[^\\p{L}\\p{M} &+.]', 'gu'); }
+  catch (_) { filtro = /[^A-Za-zÀ-ÖØ-öø-ɏ &+.]/g; }
+  function limpa(t) { return t.replace(/\s/g, ' ').replace(filtro, '').slice(0, 7); }
+
+  function defineModelo(k, usuario) {
+    if (!MODELOS[k]) return;
+    var mudou = k !== estado.modelo;
+    estado.modelo = k;
+    radios.forEach(function (r) { r.checked = r.value === k; });
+    selModelo.value = k;
+    atualizaPedido();
+    if (usuario && mudou) {
+      ultimo = 'modelo';
+      if (!calma && gl && !arrasto && visivel) v.x -= 3;
+    }
+    alvos(); kick();
+  }
+  radios.forEach(function (r) { r.addEventListener('change', function () { if (r.checked) defineModelo(r.value, true); }); });
+  selModelo.addEventListener('change', function () { defineModelo(selModelo.value, true); });
+
+  iniInputs.forEach(function (el) {
+    el.addEventListener('input', function () {
+      var bruto = el.value, limpo = limpa(bruto);
+      if (limpo !== bruto) {
+        var pos = Math.max(0, (el.selectionStart || 0) - (bruto.length - limpo.length));
+        el.value = limpo;
+        try { el.setSelectionRange(pos, pos); } catch (_) {}
+      }
+      estado.iniciais = limpo;
+      iniInputs.forEach(function (o) { if (o !== el && o.value !== limpo) o.value = limpo; });
+      ultimo = 'iniciais';
+      atualizaPedido(); enviaIniciais(); alvos(); kick();
+    });
+  });
+
+  function atualizaPedido() {
+    var m = MODELOS[estado.modelo], ini = estado.iniciais.trim();
+    var preco = m.preco.replace(' ', NBSP);
+    $('.resumo-texto').textContent = m.nome + ', ' + (ini || 'sem gravação') + ', ' + preco + ' o par';
+    $('#p-preco').textContent = preco;
+    var n1 = selN1.value, n2 = selN2.value;
+    var num = function (n) { return n ? 'número ' + n : 'ainda não sei o número'; };
+    var linhas = [
+      'Olá. Quero encomendar um par de anéis da Elo, em prata 950.',
+      '',
+      'Modelo: ' + m.nome + ' (' + m.desc + ')',
+      'Iniciais gravadas: ' + (ini ? ini : 'sem gravação'),
+      'Primeiro anel: ' + num(n1),
+      'Segundo anel: ' + num(n2),
+      'Valor: ' + m.preco + ' o par',
+      ''
+    ];
+    if (!n1 || !n2) linhas.push('Gostaria de receber o medidor de papel para confirmar os números.');
+    linhas.push('Sei que o prazo é de seis dias úteis de ateliê, mais o envio. Fico no aguardo para combinarmos o pagamento e o endereço.');
+    link.href = WA + '?text=' + encodeURIComponent(linhas.join('\n'));
+  }
+  $('#form-pedido').addEventListener('submit', function (e) { e.preventDefault(); link.click(); });
+
+  /* ---------- medidas ---------- */
+  var medida = $('#medida');
+  function atualizaMedida() {
+    var n = +medida.value, diam = (n + 40) / 3.1416, mm = diam.toFixed(1).replace('.', ',');
+    var r = diam / 2;
+    $('#aro-dentro').setAttribute('r', r.toFixed(3));
+    $('#aro-banda').setAttribute('r', (r + 0.9).toFixed(3));
+    $('#aro-diam').setAttribute('x1', (-r).toFixed(3));
+    $('#aro-diam').setAttribute('x2', r.toFixed(3));
+    $('#aro-t').textContent = 'Círculo com o diâmetro interno do anel número ' + n;
+    $('#m-num').textContent = String(n);
+    $('#m-mm').textContent = 'diâmetro interno de ' + mm + NBSP + 'mm';
+    medida.setAttribute('aria-valuetext', 'Número ' + n + ', diâmetro interno de ' + mm + ' milímetros');
+  }
+  medida.addEventListener('input', atualizaMedida);
+
+  /* ---------- tamanho, visibilidade, preferências ---------- */
+  function medir() { cssW = cv.clientWidth || 1; cssH = cv.clientHeight || 1; }
+  function redimensiona() {
+    medir();
+    if (gl) { desenha(0); ultimoMov = agoraMs(); }
+    largo = mqLargo.matches;
+    aoRolar();
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(redimensiona).observe(cv);
+  window.addEventListener('resize', redimensiona);
+  window.addEventListener('scroll', aoRolar, { passive: true });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visivel = es[es.length - 1].isIntersecting;
+      if (visivel) kick(); else para();
+    }).observe(tela);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) para(); else kick(); });
+
+  function ouve(mq, fn) { if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); }
+  ouve(mqLargo, function () { largo = mqLargo.matches; aoRolar(); });
+  ouve(mqCalma, function () {
+    calma = mqCalma.matches;
+    clearTimeout(uTimer); uTimer = 0;
+    cv.style.transition = ''; cv.style.opacity = '';
+    cena = -1; fixo.x = fixo.y = 0; d.x = d.y = v.x = v.y = 0;
+    if (calma) aplicaCenas();
+    aoRolar();
+    uCur = uQuer;
+    kick();
+  });
+
+  cv.addEventListener('webglcontextlost', function (e) {
+    e.preventDefault(); perdido = true; para();
+    cv.style.visibility = 'hidden'; reserva.hidden = false;
+  });
+  cv.addEventListener('webglcontextrestored', function () {
+    if (iniciaGL()) { cv.style.visibility = ''; reserva.hidden = true; desenha(0); kick(); }
+  });
+
+  /* ---------- letra carregada: redesenha as iniciais ---------- */
+  if (document.fonts) {
+    var carrega = function () {
+      document.fonts.load('500 92px "Hanken Grotesk"', estado.iniciais || 'A').then(enviaIniciais, function () {});
+    };
+    carrega();
+    if (document.fonts.ready) document.fonts.ready.then(enviaIniciais, function () {});
+    if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', enviaIniciais);
+    window.addEventListener('load', carrega);
+  }
+
+  /* ---------- início ---------- */
+  medir();
+  if (!iniciaGL()) semGL();
+  atualizaPedido();
+  atualizaMedida();
+  if (calma) aplicaCenas();
+  aoRolar();
+  for (var key in tgt) cur[key] = tgt[key];
+  F = Fto.slice(); Ftw = null;
+  clearTimeout(uTimer); uTimer = 0; uCur = uQuer;
+  cv.style.transition = ''; cv.style.opacity = '';
+  if (gl) { desenha(0); ultimoMov = agoraMs(); kick(); }
+})();
+</script>
+</body>
+</html>

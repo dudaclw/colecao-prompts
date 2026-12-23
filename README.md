@@ -9,8 +9,11 @@ O nome na tela, **Acervo Prompts**, é provisório. Ele fica em um lugar só: `M
 | Parte | Situação |
 |---|---|
 | Página inicial da loja | Pronta, no computador e no celular |
-| Item Totalidade (festival e eclipse) | Pronto: prompt, site gerado e página com botão de copiar |
-| Outros 11 sites, 4 componentes, 4 aberturas e 5 texturas | Só a miniatura. Os prompts ainda não foram escritos |
+| Totalidade (festival e eclipse), grátis | Pronto: prompt, site gerado e página com formulário e botão de copiar |
+| Elo (joalheria) e Vão (arquitetura), pagos | Prontos: prompt, site gerado e página que mostra só o começo do prompt |
+| Cimo (roupa de frio) | Cena e prompt escritos. O site gerado ainda não foi conferido e não está na loja |
+| Personalizar antes de copiar | Pronto: na página do item grátis e no arquivo entregue ao comprador |
+| Outros 8 sites, 4 componentes, 4 aberturas e 5 texturas | Só a miniatura. Os prompts ainda não foram escritos |
 | Pagamento e login | Não existem. "Quero a coleção" só mostra um aviso |
 | Publicação | O site ainda não está no ar |
 
@@ -38,11 +41,15 @@ site/                      a loja
   app/globals.css          todo o visual
   components/dados.ts      nome da marca, sites, aberturas e texturas
   components/itens.ts      resumo e dicas de troca de cada item pronto
+  components/personalizar.mjs  troca os dados da marca no prompt (loja, pacote e testes)
+  components/Personalizar.tsx  formulário da página do item grátis
   components/Fluido.tsx    textura animada do topo, que reage ao mouse
   components/cenas.ts      texturas paradas das miniaturas
   components/Cena.tsx      desenha uma textura parada na tela
   public/demos/            sites gerados e suas imagens de capa
-prompts/                   os prompts, que são o produto
+prompts/                   os prompts, que são o produto, e o código de cada cena (.glsl)
+  preparar.mjs             mostra um prompt já preenchido
+  pacote.mjs               monta o arquivo que o comprador recebe
 testes/                    gerar um site a partir de um prompt e conferir
 docs/identidade-visual.md  medidas, letras, formas e cores
 docs/proximas-ideias.md    próximos passos, com instruções para fazer
@@ -85,11 +92,30 @@ O que já foi descartado: ilustração chapada, blocos de cor berrante e letra c
    ```
 4. Abra no navegador e olhe em 360, 768, 1100 e 1440 px. Se algo falhar, corrija o prompt e gere de novo, sem retocar o site à mão.
 5. Copie o `index.html` para `site/public/demos/<item>.html` e uma captura de tela para `<item>.jpg`.
-6. Em `dados.ts`, marque o site com `pronto: '<item>'`. Em `itens.ts`, escreva o resumo e as dicas de troca.
+6. Em `dados.ts`, marque o site com `pronto: '<item>'` e, se for grátis, `gratis: true`. Em `itens.ts`, escreva o resumo e as dicas de troca.
+7. Compile a loja e rode as conferências:
+   ```bash
+   node --test testes/personalizar.test.mjs
+   ```
+   ```bash
+   bash testes/vazamento.sh
+   ```
+
+## Personalização
+
+No `prompt.md`, os trechos trocáveis são marcados com o valor padrão, como `{{nome|Elo}}` ou `{{cor:Destaque|#ff6a2b}}`. O formulário nasce dessas marcações, e campo vazio usa o padrão. Os dados digitados ficam no navegador.
+
+Para montar o arquivo do comprador, que abre sem internet e sai em `pacotes/` (fora do Git):
+
+```bash
+node prompts/pacote.mjs elo
+```
+
+Quando a marca é de outro ramo, o site pode vir com trechos entre colchetes, como preços e horários. A pessoa completa antes de publicar.
 
 ## Cuidado com os prompts pagos
 
-A página de item coloca o prompt inteiro no HTML, e qualquer visitante consegue ler. Isso só serve para item grátis, como o Totalidade. Prompt pago precisa ser entregue por um servidor, depois de conferir a compra.
+Só o item grátis tem o prompt inteiro no HTML da loja. A página de item pago mostra apenas o começo, e `testes/vazamento.sh` falha se o restante aparecer no site compilado. Rode esse teste depois de cada compilação e antes de publicar.
 
 Pelo mesmo motivo, este repositório deve continuar **privado**.
 
@@ -97,7 +123,7 @@ Pelo mesmo motivo, este repositório deve continuar **privado**.
 
 - [ ] Confirmar nome da marca e preço (R$ 97 é um valor de trabalho)
 - [ ] Pôr o WhatsApp de verdade no rodapé
-- [ ] Escrever, gerar e conferir os outros prompts (sugestão para o próximo: Elo, joalheria)
+- [ ] Escrever, gerar e conferir os outros prompts (em andamento: Cimo; depois, Véu)
 - [ ] Trocar as miniaturas pelos sites gerados
 - [ ] Escolher a forma de pagamento e criar login e entrega dos prompts
 - [ ] Publicar o site

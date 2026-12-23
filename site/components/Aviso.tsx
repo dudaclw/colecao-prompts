@@ -9,6 +9,8 @@ export default function Aviso() {
     const clique = (e: MouseEvent) => {
       const c = (e.target as Element).closest<HTMLElement>('[data-copia]')
       if (c) {
+        const f = document.querySelector<HTMLFormElement>('#meus-dados')
+        if (f && !f.checkValidity()) { f.querySelector<HTMLElement>(':invalid:not(fieldset)')!.focus(); return avisar('Confira o WhatsApp antes de copiar.') }
         const texto = document.querySelector(c.dataset.copia!)!.textContent!
         return void Promise.resolve().then(() => navigator.clipboard.writeText(texto)).then(() => avisar('Prompt copiado. Agora é só colar no Claude Code.'), () => avisar('Não consegui copiar. Abra o prompt completo e copie o texto.'))
       }

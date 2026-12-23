@@ -18,7 +18,7 @@ test('só endereços permitidos', () => {
   const hosts = [...html.matchAll(/https?:\/\/([^\/"'\s)]+)/g)].map(m => m[1]);
   assert.deepEqual(hosts.filter(h => !ok.includes(h)), []);
 });
-test('WhatsApp de exemplo', () => assert.ok(html.includes('https://wa.me/5500000000000')));
+test('WhatsApp certo', () => assert.ok(html.includes('https://wa.me/' + (process.env.ZAP ?? '5500000000000'))));
 test('menos movimento, toque e celular', () => {
   assert.match(html, /prefers-reduced-motion/);
   assert.match(html, /touch-action/);

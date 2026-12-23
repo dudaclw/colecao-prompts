@@ -2,10 +2,25 @@ export const ITENS: Record<string, { resumo: string; trocas: [string, string][] 
   totalidade: {
     resumo: 'Um site de festival em que a própria pessoa provoca o eclipse: ela rola a página, a lua cobre o sol e o programa aparece no escuro.',
     trocas: [
-      ['A marca', 'Nome, datas e lugar ficam na parte “A marca”. O eclipse também serve para lançamento de produto, exposição ou filme.'],
+      ['A marca', 'Nome, datas, lugar e WhatsApp entram pelo formulário abaixo. O eclipse também serve para lançamento de produto, exposição ou filme.'],
       ['O programa', 'Troque os nomes e horários na parte “O resto da página”.'],
-      ['As cores', 'Mude os cinco tons da lista. As cores do sol e da coroa ficam no código da imagem, no fim do prompt.'],
-      ['O WhatsApp', 'Substitua o número de exemplo pelo seu, com código do país e DDD.'],
+      ['As cores', 'Textos e destaque mudam pelo formulário. As cores do sol e da coroa ficam no código da imagem, no fim do prompt.'],
+    ],
+  },
+  elo: {
+    resumo: 'Uma joalheria em que os anéis se encontram: a pessoa rola a página, um anel se abre, recebe o outro e se fecha. Depois ela escolhe o modelo e grava as iniciais no metal.',
+    trocas: [
+      ['A marca', 'Nome, cidade, WhatsApp e cores entram por um formulário que vem com o prompt. Serve para alianças, pulseiras e joias em geral.'],
+      ['Modelos e preços', 'Mude nomes, descrições e valores na “Cena 2”. Os três números de F definem a espessura, a largura e o martelado.'],
+      ['Os prazos', 'As etapas do ateliê e o prazo de envio ficam em “O resto da página”.'],
+    ],
+  },
+  vao: {
+    resumo: 'Um escritório de arquitetura em que a pessoa escolhe a hora do dia: o sol atravessa uma galeria de arcos, as sombras andam pelo chão e a página escurece junto com a tarde.',
+    trocas: [
+      ['A marca', 'Nome, cidade, WhatsApp e cores entram por um formulário que vem com o prompt. Serve também para construtora, pousada, imobiliária e museu.'],
+      ['As casas', 'Troque nomes, lugares, áreas e horários em “Quatro casas”. A hora de cada uma muda a luz da imagem.'],
+      ['A planta', 'Descreva os cômodos do seu projeto na parte “Planta”. O desenho sai do que você escrever.'],
     ],
   },
 }

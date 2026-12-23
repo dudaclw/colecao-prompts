@@ -1,6 +1,6 @@
 # Próximas ideias
 
-Escrito em 22/12/2026. São propostas: nada aqui está feito. Cada ideia traz o que a pessoa vê, como fazer e como saber que ficou pronto.
+Escrito em 22/12/2026. Já feitos: Elo, Vão e Personalizar antes de copiar. Em andamento: Cimo, com cena e prompt escritos. O restante são propostas. Cada ideia traz o que a pessoa vê, como fazer e como saber que ficou pronto.
 
 ## Ordem sugerida
 
@@ -14,7 +14,7 @@ Escrito em 22/12/2026. São propostas: nada aqui está feito. Cada ideia traz o 
 | 6 | Publicar | Pequeno | Coloca a loja no ar, junto com a venda |
 | 7 | Restante da coleção | Grande | Um item por vez, depois das primeiras vendas |
 
-A loja hoje mostra 25 itens e só um existe. Antes de abrir, retire da página o que não estiver pronto ou marque como "em breve". Ninguém deve pagar achando que recebe tudo.
+A loja hoje mostra 25 itens e só três existem. Antes de abrir, retire da página o que não estiver pronto ou marque como "em breve". Ninguém deve pagar achando que recebe tudo.
 
 ---
 

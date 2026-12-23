@@ -10,20 +10,20 @@ A imagem já está programada no fim deste pedido. Use o código exatamente como
 
 # A marca
 
-- Nome: Totalidade
-- O que é: três noites de música ao ar livre, sem luz de palco até o eclipse acabar
-- Quando: 12, 13 e 14 de novembro de 2027, sexta a domingo
-- Onde: Fazenda Lume, Serra do Espinhaço, Minas Gerais
+- Nome: {{nome|Totalidade}}
+- O que é: {{faz|três noites de música ao ar livre, sem luz de palco até o eclipse acabar}}
+- Quando: {{quando|12, 13 e 14 de novembro de 2027, sexta a domingo}}
+- Onde: {{onde|Fazenda Lume, Serra do Espinhaço, Minas Gerais}}
 - Tom: calmo e preciso, como quem fala baixo. Frases completas, sem exclamação
-- WhatsApp de exemplo: https://wa.me/5500000000000
+- WhatsApp de exemplo: https://wa.me/{{whatsapp|5500000000000}}
 
 # Cores e letras
 
 - Noite `#07050a`: fundo de tudo depois da abertura
 - Carvão `#110d14`: superfícies, usado pouco
-- Osso `#f6ece2`: textos principais
-- Cinza quente `#b3a49b`: textos de apoio
-- Brasa `#ff7a3c`: um único destaque por tela, no máximo
+- Osso `{{cor:Textos|#f6ece2}}`: textos principais
+- Cinza quente `{{cor:Textos de apoio|#b3a49b}}`: textos de apoio
+- Brasa `{{cor:Destaque|#ff7a3c}}`: um único destaque por tela, no máximo
 - Contornos: osso com 14% de opacidade, 1 px
 
 Letras do Google Fonts: `Unbounded` (300 e 400) nos títulos e `Instrument Sans` (400 e 500) nos textos, com reserva `system-ui, sans-serif`. Títulos com espaço entre letras de -0,05em e entrelinha entre 1 e 1,1. Textos com 17 px ou mais, entrelinha 1,55 e linhas de até 60 caracteres.
@@ -36,7 +36,7 @@ Uma seção com 260svh de altura e, dentro dela, um quadro fixo (`position: stic
 
 - **Progresso:** `K` vai de 0,42 a 1 conforme a rolagem percorre os primeiros 75% da seção. O restante segura a totalidade na tela. Ao carregar, `K` sobe de 0 a 0,42 em 2,4 segundos, com desaceleração suave. Se a pessoa já rolar antes disso, a rolagem manda. Suavize o valor a cada quadro para não dar trancos.
 - **Posição do sol (`C`):** em telas largas, `vec2(0.62, 0.04)`, à direita. Em telas mais altas que largas, `vec2(0.0, 0.62)`, no alto.
-- **Texto:** no canto inferior esquerdo, com margem de `clamp(20px, 4vw, 64px)`. O título `h1` "Totalidade" em `Unbounded` 300, `clamp(44px, 8.6vw, 150px)`. Embaixo dele, a frase "Três noites de música no escuro. O sol volta só no fim." e a data com o lugar. O título não pode ser cortado em nenhuma largura.
+- **Texto:** no canto inferior esquerdo, com margem de `clamp(20px, 4vw, 64px)`. O título `h1` "{{nome|Totalidade}}" em `Unbounded` 300, `clamp(44px, 8.6vw, 150px)`. Embaixo dele, a frase "Três noites de música no escuro. O sol volta só no fim." e a data com o lugar. O título não pode ser cortado em nenhuma largura.
 - **Legibilidade:** entre o canvas e o texto, use um escurecimento muito suave vindo do canto inferior esquerdo, invisível como efeito.
 - **Botão:** "Garantir ingresso", em pílula cor de osso com texto cor de noite, 56 px de altura, leva à seção de ingressos.
 - **Troca de frase:** quando `K` passa de 0,97, a frase dá lugar a "Agora está escuro o bastante." com uma transição de opacidade de 600 ms. As duas ficam no mesmo lugar, sem mover o resto. Só a primeira é lida por leitores de tela.
@@ -54,7 +54,7 @@ Tudo sobre Noite, com seções separadas por espaço (`clamp(96px, 13vw, 200px)`
 3. **Lugar.** Título "Uma clareira sem luz elétrica". Texto curto sobre a Fazenda Lume e três fatos em lista simples: 90 km de Belo Horizonte, ônibus saindo da rodoviária às 14h, noites de 11 graus.
 4. **Ingressos.** Três linhas largas, sem cartões: "Uma noite" R$ 180, "As três noites" R$ 420, "Três noites com barraca" R$ 610. Cada linha tem nome, uma frase do que inclui, preço e o botão "Escolher", que abre o WhatsApp com a mensagem já preenchida com o nome do ingresso.
 5. **Perguntas.** Quatro perguntas com `<details>`: óculos para o eclipse, chuva, crianças e comida. Sobre os óculos, diga que o festival entrega um por pessoa, com filtro ISO 12312-2, e que só se olha sem proteção durante os minutos de cobertura total.
-6. **Rodapé.** A palavra "Totalidade" atravessando a largura da tela, em Carvão, e embaixo dela uma linha com o ano e o WhatsApp.
+6. **Rodapé.** A palavra "{{nome|Totalidade}}" atravessando a largura da tela, em Carvão, e embaixo dela uma linha com o ano e o WhatsApp.
 
 # Como ligar o código da imagem
 
