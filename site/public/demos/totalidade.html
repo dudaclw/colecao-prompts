@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Totalidade · Três noites de música no escuro</title>
+<meta name="description" content="Totalidade é um festival de três noites de música ao ar livre, sem luz de palco até o eclipse acabar. De 12 a 14 de novembro de 2027, na Fazenda Lume, Serra do Espinhaço, Minas Gerais.">
+<meta name="theme-color" content="#07050a">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Unbounded:wght@300;400&display=swap">
+<style>
+:root{
+  --noite:#07050a;
+  --carvao:#110d14;
+  --osso:#f6ece2;
+  --cinza:#b3a49b;
+  --brasa:#ff7a3c;
+  --linha:rgba(246,236,226,.14);
+  --m:clamp(20px,4vw,64px);
+  --sec:clamp(96px,13vw,200px);
+  --titulo:"Unbounded",system-ui,sans-serif;
+  --texto:"Instrument Sans",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--noite);color:var(--osso);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:24px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;overflow-x:clip;font-family:var(--texto);font-size:clamp(17px,.35vw + 15.6px,19px);line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--osso);color:var(--noite)}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--osso);outline-offset:4px;border-radius:6px}
+.oculto{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* títulos */
+h1,h2,h3,.dia,.titulo{font-family:var(--titulo);font-weight:300;letter-spacing:-.05em;line-height:1.05}
+h2{font-size:clamp(36px,5.6vw,96px);max-width:12em;text-wrap:balance}
+h2,h3{scroll-margin-top:32px}
+.texto{max-width:29em}
+.apoio{color:var(--cinza)}
+
+/* pular */
+.pular{position:absolute;z-index:10;left:var(--m);top:12px;transform:translateY(-200%);background:var(--osso);color:var(--noite);min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;font-weight:500}
+.pular:focus-visible{transform:none}
+
+/* abertura */
+.abertura{position:relative;height:260vh;height:260svh}
+.quadro{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--noite);touch-action:pan-y}
+#ceu{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.eclipse-css{display:none;position:absolute;left:var(--x,62%);top:var(--y,48%);width:var(--d,60vmin);height:var(--d,60vmin);transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle closest-side,#07050a 0 49.2%,#f6ece2 50%,rgba(255,206,170,.62) 51.6%,rgba(255,150,90,.26) 57%,rgba(255,122,60,.09) 70%,rgba(255,122,60,.025) 86%,rgba(255,122,60,0) 100%)}
+.sem-gl #ceu{display:none}
+.sem-gl .eclipse-css{display:block}
+.veu{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 0% 100%,rgba(7,5,10,.58) 0%,rgba(7,5,10,.34) 32%,rgba(7,5,10,.1) 58%,rgba(7,5,10,0) 78%)}
+
+.menu{position:absolute;z-index:3;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(10px,1.6vw,24px) var(--m)}
+.menu a{display:inline-flex;align-items:center;min-height:44px}
+.menu .nome{font-family:var(--titulo);font-weight:400;font-size:18px;letter-spacing:-.05em}
+.menu ul{display:flex;gap:clamp(20px,2.8vw,44px)}
+.menu ul a{font-weight:500;font-size:17px}
+.menu ul a:hover{color:var(--cinza)}
+@media (max-width:640px){.menu .opc{display:none}}
+
+.chamada{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:var(--m)}
+h1{font-size:clamp(44px,8.6vw,150px);line-height:1;white-space:nowrap;margin-left:-.045em}
+.frases{display:grid;margin-top:clamp(16px,2vw,28px);max-width:27em}
+.frases p{grid-area:1/1;transition:opacity .6s ease}
+.frases .depois{opacity:0}
+.escuro .frases .antes{opacity:0}
+.escuro .frases .depois{opacity:1}
+.data{margin-top:6px;color:var(--cinza);max-width:27em}
+.botao{margin-top:clamp(22px,3vw,40px);display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;border-radius:999px;background:var(--osso);color:var(--noite);font-weight:500;font-size:17px;transition:background-color .25s ease}
+.botao:hover{background:#fffaf4}
+@media (max-height:480px) and (orientation:landscape){
+  .frases{max-width:none;margin-top:10px}
+  .data{max-width:none;margin-top:2px}
+  .botao{margin-top:16px}
+}
+
+/* corpo */
+main{display:block}
+.faixa{padding-inline:var(--m);max-width:1920px;margin-inline:auto}
+main>section{padding-top:var(--sec)}
+main>section:last-child{padding-bottom:var(--sec)}
+
+/* programa */
+.cabeca{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px var(--m);align-items:end;margin-bottom:clamp(48px,6vw,96px)}
+.noites{border-bottom:1px solid var(--linha)}
+.noite{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px var(--m);padding-block:clamp(32px,4vw,60px);border-top:1px solid var(--linha)}
+.dia{font-size:clamp(36px,5vw,84px);line-height:1}
+.nota{margin-top:14px;color:var(--cinza)}
+.nota em{font-style:normal;color:var(--brasa)}
+.artistas li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;min-height:44px;padding:9px 0;border-radius:4px;transition:opacity .3s ease,color .3s ease;cursor:default}
+.artistas .artista{min-width:0;font-size:clamp(28px,2.5vw,40px);line-height:1.12;letter-spacing:-.02em}
+.artistas .hora{flex:none;color:var(--cinza);font-variant-numeric:tabular-nums;transition:color .3s ease}
+.artistas li:hover,.artistas li:focus{color:var(--osso)}
+.artistas li:hover .hora,.artistas li:focus .hora{color:var(--osso)}
+.artistas:has(li:hover,li:focus) li:not(:hover):not(:focus){opacity:.45}
+
+/* hora do escuro */
+.escuridao{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(48px,6vw,96px) var(--m);align-items:end}
+.frase{font-family:var(--titulo);font-weight:300;letter-spacing:-.05em;line-height:1.1;font-size:clamp(30px,4.1vw,60px);max-width:17em;text-wrap:pretty}
+.relogio{max-width:420px}
+.disco{display:block;width:clamp(168px,15vw,224px);height:auto;margin-bottom:28px;overflow:visible}
+.disco .coroa,.disco .halo{opacity:0;transition:opacity .4s ease}
+.disco.total .coroa{opacity:1}
+.disco.total .halo{opacity:1}
+.relogio label{display:block;color:var(--cinza)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:8px 0 0;background:transparent;cursor:pointer;border-radius:0}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--linha);border:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-10.5px;border:0;border-radius:50%;background:var(--brasa)}
+input[type=range]::-moz-range-track{height:1px;background:var(--linha);border:0}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--brasa)}
+input[type=range]:focus-visible{outline-offset:2px}
+.limites{display:flex;justify-content:space-between;color:var(--cinza);font-variant-numeric:tabular-nums}
+.leitura{margin-top:24px;padding-top:20px;border-top:1px solid var(--linha);min-height:7.2em}
+.leitura output{display:block;font-family:var(--titulo);font-weight:300;letter-spacing:-.05em;line-height:1;font-size:clamp(30px,2.6vw,40px);font-variant-numeric:tabular-nums}
+.leitura span{display:block;margin-top:10px;color:var(--cinza)}
+
+/* lugar */
+.lugar{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px var(--m)}
+.lugar .texto{margin-top:clamp(28px,3vw,44px)}
+.fatos{align-self:end;border-bottom:1px solid var(--linha)}
+.fatos li{display:grid;grid-template-columns:clamp(104px,10vw,176px) minmax(0,1fr);gap:16px;align-items:baseline;padding-block:24px;border-top:1px solid var(--linha)}
+.fatos .valor{font-family:var(--titulo);font-weight:300;letter-spacing:-.05em;line-height:1;font-size:clamp(28px,2.8vw,44px);white-space:nowrap}
+.fatos p{color:var(--cinza)}
+.fatos strong{font-weight:500;color:var(--osso)}
+
+/* ingressos */
+.lista-ingressos{border-bottom:1px solid var(--linha)}
+.ingresso{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,2fr) auto;grid-template-areas:"nome desc preco acao";gap:16px var(--m);align-items:center;padding-block:clamp(28px,3.4vw,52px);border-top:1px solid var(--linha)}
+.ingresso h3{grid-area:nome;font-size:clamp(24px,2.5vw,40px)}
+.ingresso p{grid-area:desc;color:var(--cinza);max-width:29em}
+.ingresso .preco{grid-area:preco;justify-self:end;font-family:var(--titulo);font-weight:300;letter-spacing:-.05em;line-height:1;font-size:clamp(24px,2.5vw,40px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ingresso .escolher{grid-area:acao;justify-self:end}
+.escolher{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border:1px solid var(--osso);border-radius:999px;font-weight:500;font-size:17px;transition:background-color .25s ease,color .25s ease}
+.escolher:hover{background:var(--osso);color:var(--noite)}
+@media (max-width:900px){
+  .ingresso{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nome preco" "desc desc" "acao acao";align-items:baseline}
+  .ingresso .escolher{justify-self:start;margin-top:8px}
+}
+
+/* perguntas */
+.perguntas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px var(--m)}
+.duvidas{border-bottom:1px solid var(--linha)}
+details{border-top:1px solid var(--linha)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:44px;padding-block:24px;cursor:pointer;list-style:none;font-size:clamp(20px,1.7vw,26px);line-height:1.3;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary:hover .sinal::before,summary:hover .sinal::after{background:var(--osso)}
+.sinal{position:relative;flex:none;width:18px;height:18px}
+.sinal::before,.sinal::after{content:"";position:absolute;left:0;top:50%;width:18px;height:1px;background:var(--cinza);transition:transform .3s ease,background-color .3s ease}
+.sinal::after{transform:rotate(90deg)}
+details[open] .sinal::after{transform:rotate(0deg)}
+.resposta{padding-bottom:30px;color:var(--cinza);max-width:29em}
+
+/* rodapé */
+footer{padding-top:var(--sec)}
+.marca{overflow:hidden;color:var(--carvao);font-family:var(--titulo);font-weight:300;letter-spacing:-.05em;line-height:1;white-space:nowrap;text-align:center}
+.marca span{display:inline-block;font-size:17vw}
+.base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:20px var(--m) clamp(20px,3vw,40px);color:var(--cinza)}
+.base a{display:inline-flex;align-items:center;min-height:44px;color:var(--osso)}
+.base a:hover{color:var(--cinza)}
+
+@media (max-width:860px){
+  .cabeca,.noite,.escuridao,.lugar,.perguntas{grid-template-columns:minmax(0,1fr)}
+  .relogio{max-width:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .abertura{height:100vh;height:100svh}
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#programa">Pular a abertura</a>
+
+<header class="abertura" id="topo">
+  <div class="quadro">
+    <canvas id="ceu" aria-hidden="true"></canvas>
+    <div class="eclipse-css" aria-hidden="true"></div>
+    <div class="veu" aria-hidden="true"></div>
+    <nav class="menu" aria-label="Principal">
+      <a class="nome" href="#topo">Totalidade</a>
+      <ul>
+        <li class="opc"><a href="#programa">Programa</a></li>
+        <li class="opc"><a href="#lugar">Lugar</a></li>
+        <li><a href="#ingressos">Ingressos</a></li>
+      </ul>
+    </nav>
+    <div class="chamada">
+      <h1>Totalidade</h1>
+      <div class="frases">
+        <p class="antes">Três noites de música no escuro. O sol volta só no fim.</p>
+        <p class="depois" aria-hidden="true">Agora está escuro o bastante.</p>
+      </div>
+      <p class="data">12, 13 e 14 de novembro de 2027. Fazenda Lume, Serra do Espinhaço, Minas Gerais.</p>
+      <a class="botao" href="#ingressos">Garantir ingresso</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="programa" class="faixa" aria-labelledby="t-programa">
+    <div class="cabeca">
+      <h2 id="t-programa">Três noites, doze artistas</h2>
+      <p class="texto apoio">Os shows começam no fim da tarde e seguem sem iluminação de palco. Até o eclipse de domingo, a música chega antes da imagem.</p>
+    </div>
+    <div class="noites">
+      <div class="noite">
+        <div>
+          <h3 class="dia">Sexta, 12</h3>
+          <p class="nota">Portões abertos às 16h.</p>
+        </div>
+        <ul class="artistas" aria-label="Artistas de sexta">
+          <li tabindex="0"><span class="artista">Lia Sampaio</span><span class="hora">18:40</span></li>
+          <li tabindex="0"><span class="artista">Coro de Pedra</span><span class="hora">20:10</span></li>
+          <li tabindex="0"><span class="artista">Nuno Brandt</span><span class="hora">21:50</span></li>
+          <li tabindex="0"><span class="artista">Vésper</span><span class="hora">23:30</span></li>
+        </ul>
+      </div>
+      <div class="noite">
+        <div>
+          <h3 class="dia">Sábado, 13</h3>
+          <p class="nota">Portões abertos às 16h.</p>
+        </div>
+        <ul class="artistas" aria-label="Artistas de sábado">
+          <li tabindex="0"><span class="artista">Irmãs Quintela</span><span class="hora">18:20</span></li>
+          <li tabindex="0"><span class="artista">Teto Baixo</span><span class="hora">20:00</span></li>
+          <li tabindex="0"><span class="artista">Alma Ferraz</span><span class="hora">21:40</span></li>
+          <li tabindex="0"><span class="artista">Rádio Subsolo</span><span class="hora">23:40</span></li>
+        </ul>
+      </div>
+      <div class="noite">
+        <div>
+          <h3 class="dia">Domingo, 14</h3>
+          <p class="nota">Portões abertos às 14h. <em>Eclipse às 17h42.</em></p>
+        </div>
+        <ul class="artistas" aria-label="Artistas de domingo">
+          <li tabindex="0"><span class="artista">Orquestra do Vão</span><span class="hora">16:30</span></li>
+          <li tabindex="0"><span class="artista">Caio Lumen</span><span class="hora">18:00</span></li>
+          <li tabindex="0"><span class="artista">Marina Orsi</span><span class="hora">19:30</span></li>
+          <li tabindex="0"><span class="artista">Todos juntos</span><span class="hora">21:00</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="escuro" class="faixa" aria-labelledby="t-escuro">
+    <h2 id="t-escuro" class="oculto">A hora do escuro</h2>
+    <div class="escuridao">
+      <p class="frase">No domingo, às 17h42, a lua cobre o sol por quatro minutos e onze segundos. Ninguém toca. Ninguém fala.</p>
+      <div class="relogio">
+        <svg class="disco" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
+          <circle class="halo" r="66" fill="none" stroke="rgba(246,236,226,.14)" stroke-width="1"/>
+          <circle class="coroa" r="47" fill="none" stroke="#f6ece2" stroke-width="1.4"/>
+          <circle class="sol" r="40" fill="#f6ece2"/>
+          <circle class="lua" r="41.6" cx="0" cy="0" fill="#07050a" stroke="rgba(246,236,226,.14)" stroke-width="1"/>
+        </svg>
+        <label for="relogio">Arraste para ver a tarde de domingo, 14 de novembro.</label>
+        <input id="relogio" type="range" min="980" max="1145" step="1" value="1040" aria-valuetext="17h20">
+        <div class="limites" aria-hidden="true"><span>16h20</span><span>19h05</span></div>
+        <p class="leitura"><output id="horario" for="relogio">17h20</output><span id="estado">A lua avança sobre o sol.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="lugar" class="faixa" aria-labelledby="t-lugar">
+    <div class="lugar">
+      <div>
+        <h2 id="t-lugar">Uma clareira sem luz elétrica</h2>
+        <p class="texto apoio">A Fazenda Lume ocupa um platô de campo rupestre na Serra do Espinhaço, a 1.300 metros de altitude. Não há rede elétrica nem cidade no horizonte, então a noite chega inteira. O palco fica numa clareira cercada de quartzito, e o som se espalha pela pedra.</p>
+      </div>
+      <ul class="fatos">
+        <li><span class="valor">90 km</span><p><strong>de Belo Horizonte.</strong> Cerca de duas horas de estrada até a porteira.</p></li>
+        <li><span class="valor">14h</span><p><strong>Ônibus saindo da rodoviária</strong> de Belo Horizonte nos três dias. A volta parte depois do último show.</p></li>
+        <li><span class="valor">11°</span><p><strong>Noites de 11 graus</strong> na serra em novembro. Traga casaco, manta e meias grossas.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ingressos" class="faixa" aria-labelledby="t-ingressos">
+    <div class="cabeca">
+      <h2 id="t-ingressos">Ingressos</h2>
+      <p class="texto apoio">A venda é feita pelo WhatsApp. Uma pessoa da equipe responde, confirma os dados e envia o seu ingresso.</p>
+    </div>
+    <div class="lista-ingressos">
+      <div class="ingresso">
+        <h3>Uma noite</h3>
+        <p>Entrada para sexta, sábado ou domingo, à sua escolha.</p>
+        <span class="preco">R$ 180</span>
+        <a class="escolher" href="https://wa.me/5500000000000?text=Ol%C3%A1.%20Quero%20o%20ingresso%20Uma%20noite%20do%20Totalidade%202027." target="_blank" rel="noopener" aria-label="Escolher Uma noite, R$ 180, pelo WhatsApp">Escolher</a>
+      </div>
+      <div class="ingresso">
+        <h3>As três noites</h3>
+        <p>De sexta a domingo, com a tarde do eclipse e o ônibus de Belo Horizonte.</p>
+        <span class="preco">R$ 420</span>
+        <a class="escolher" href="https://wa.me/5500000000000?text=Ol%C3%A1.%20Quero%20o%20ingresso%20As%20tr%C3%AAs%20noites%20do%20Totalidade%202027." target="_blank" rel="noopener" aria-label="Escolher As três noites, R$ 420, pelo WhatsApp">Escolher</a>
+      </div>
+      <div class="ingresso">
+        <h3>Três noites com barraca</h3>
+        <p>As três noites com barraca montada, colchão e manta na clareira de cima.</p>
+        <span class="preco">R$ 610</span>
+        <a class="escolher" href="https://wa.me/5500000000000?text=Ol%C3%A1.%20Quero%20o%20ingresso%20Tr%C3%AAs%20noites%20com%20barraca%20do%20Totalidade%202027." target="_blank" rel="noopener" aria-label="Escolher Três noites com barraca, R$ 610, pelo WhatsApp">Escolher</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="perguntas" class="faixa" aria-labelledby="t-perguntas">
+    <div class="perguntas">
+      <h2 id="t-perguntas">Perguntas</h2>
+      <div class="duvidas">
+        <details>
+          <summary>Preciso levar óculos para o eclipse?<span class="sinal" aria-hidden="true"></span></summary>
+          <p class="resposta">Não. O festival entrega um par por pessoa na entrada, com filtro certificado ISO 12312-2. Use os óculos em todas as fases parciais. Só se olha para o sol sem proteção durante os minutos de cobertura total, e os óculos voltam ao rosto assim que a primeira luz reaparece.</p>
+        </details>
+        <details>
+          <summary>E se chover?<span class="sinal" aria-hidden="true"></span></summary>
+          <p class="resposta">O palco e a área do público têm cobertura de lona, e a programação segue com chuva. Se o céu fechar no domingo, a totalidade ainda escurece a serra como se fosse noite, e a equipe avisa pelo som quando ela começa e quando termina.</p>
+        </details>
+        <details>
+          <summary>Posso levar crianças?<span class="sinal" aria-hidden="true"></span></summary>
+          <p class="resposta">Pode. Crianças até 12 anos entram sem pagar, acompanhadas de um adulto responsável. Na entrada, elas recebem protetores auriculares e óculos de eclipse em tamanho infantil.</p>
+        </details>
+        <details>
+          <summary>Como funciona a comida?<span class="sinal" aria-hidden="true"></span></summary>
+          <p class="resposta">A cozinha da fazenda serve refeições feitas com produtores da serra, com opções vegetarianas e veganas, do meio-dia à uma da manhã. Há água potável gratuita em todo o terreno, então vale trazer a sua garrafa.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="marca" aria-hidden="true"><span>Totalidade</span></div>
+  <div class="base">
+    <p>Totalidade, 2027. Fazenda Lume, Minas Gerais.</p>
+    <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp +55 00 00000-0000</a>
+  </div>
+</footer>
+
+<script type="x-shader/x-fragment" id="frag">
+precision highp float;
+uniform vec2 R;   // tamanho do canvas em pixels
+uniform vec2 M;   // ponteiro suavizado, de -1 a 1
+uniform float T;  // tempo em segundos
+uniform float K;  // eclipse: 0 = sol descoberto, 1 = totalidade
+uniform vec2 C;   // centro do sol, em unidades da cena
+
+float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*f*(f*(f*6. - 15.) + 10.);
+  return mix(mix(h(i), h(i + vec2(1,0)), f.x), mix(h(i + vec2(0,1)), h(i + vec2(1,1)), f.x), f.y); }
+float fb(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 5; i++) { s += a * n(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 3.1; a *= .5; } return s; }
+
+void main(){
+  vec2 u = (gl_FragCoord.xy * 2. - R) / min(R.x, R.y) - C;
+  const float S = .56;                                   // raio do sol
+  float r = length(u), o = max(r - S, 0.);
+  vec2 d = u / max(r, .001);
+  float tot = smoothstep(.90, 1., K);
+
+  // céu: brasa quando há sol, quase preto na totalidade
+  vec3 c = mix(vec3(.105, .022, .012), vec3(.010, .007, .016), smoothstep(.2, 1., K));
+  c += vec3(1., .30, .08) * exp(-o * 2.0) * mix(.62, .10, smoothstep(.3, 1., K));
+  c += vec3(1., .62, .28) * exp(-o * 7.5) * mix(.80, .22, tot);
+
+  // coroa: filamentos longos, só na totalidade
+  vec2 q = d * 2.3 + M * .10;
+  float raios = fb(q * 1.7 + vec2(T * .018, -T * .012) + 4.);
+  float fios = fb(d * 11. + r * .55 + T * .02);
+  float comp = mix(1.7, 6.0, smoothstep(.30, .68, 1. - raios));
+  float coroa = exp(-o * comp) * (.42 + .95 * fios) * (.55 + .8 * raios);
+  c += (mix(vec3(1., .42, .16), vec3(1., .86, .74), exp(-o * 2.6)) * coroa * .95 + vec3(1., .34, .12) * exp(-o * 3.0) * .30) * tot;
+  c += vec3(1., .93, .84) * exp(-o * 20.) * tot * (1.35 + .35 * dot(d, normalize(vec2(-.6, .8) + M * .5)));
+  c += vec3(1., .16, .14) * exp(-o * 70.) * tot * smoothstep(.55, .80, n(d * 7. + 2.));
+
+  // disco do sol
+  float z = sqrt(max(1. - r*r/(S*S), 0.));
+  vec3 sol = mix(vec3(1.7, .42, .06), vec3(3.6, 2.25, 1.02), pow(z, .7)) * (.80 + .40 * fb(u * 13. + T * .03));
+  c = mix(c, sol, smoothstep(S + .004, S - .004, r));
+
+  // lua
+  vec2 l = u - vec2(1.02, .62) * (1. - K);
+  float rl = length(l), lua = smoothstep(S + .020, S + .013, rl);
+  vec3 pedra = vec3(.012, .009, .016) + vec3(.030, .020, .026) * fb(l * 5.) * tot;
+  c = mix(c, pedra, lua);
+
+  // anel de diamante: o último ponto de sol
+  float dia = smoothstep(.90, .965, K) * (1. - smoothstep(.975, 1., K));
+  vec2 pd = u - normalize(vec2(-1.02, -.62)) * (S + .004);
+  c += vec3(1., .95, .86) * dia * (exp(-dot(pd, pd) * 900.) * 3. + .12 / (1. + dot(pd, pd) * 260.) + .5 * exp(-abs(pd.y) * 70.) * exp(-abs(pd.x) * 4.));
+
+  c = 1. - exp(-c * 1.35);
+  c += (h(gl_FragCoord.xy + fract(T) * 61.) - .5) * .045; // grão
+  gl_FragColor = vec4(c, 1.);
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+
+  /* ---------- abertura ---------- */
+  var hero = $("#topo"), quadro = $(".quadro"), cv = $("#ceu"), reserva = $(".eclipse-css");
+  var mqReduz = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var mqRetrato = window.matchMedia("(orientation: portrait)");
+  var reduz = mqReduz.matches;
+
+  var gl = null, U = {};
+
+  function iniciarGL() {
+    try {
+      gl = cv.getContext("webgl", { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: "high-performance" });
+    } catch (e) { gl = null; }
+    if (!gl) return false;
+    function sombreador(tipo, fonte) {
+      var s = gl.createShader(tipo);
+      gl.shaderSource(s, fonte);
+      gl.compileShader(s);
+      return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+    }
+    var vs = sombreador(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}");
+    var fs = sombreador(gl.FRAGMENT_SHADER, document.getElementById("frag").textContent);
+    if (!vs || !fs) return false;
+    var prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, "p");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ["R", "M", "T", "K", "C"].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
+    return true;
+  }
+
+  if (!iniciarGL()) { gl = null; hero.classList.add("sem-gl"); }
+
+  cv.addEventListener("webglcontextlost", function (e) {
+    e.preventDefault();
+    gl = null;
+    hero.classList.add("sem-gl");
+  });
+
+  function centro() { return mqRetrato.matches ? [0.0, 0.62] : [0.62, 0.04]; }
+
+  function medir() {
+    var w = quadro.clientWidth, h = quadro.clientHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var W = w * dpr, H = h * dpr;
+    var s = Math.min(1, 1800 / Math.max(W, H, 1));
+    W = Math.max(1, Math.round(W * s));
+    H = Math.max(1, Math.round(H * s));
+    var mudou = cv.width !== W || cv.height !== H;
+    if (mudou) { cv.width = W; cv.height = H; }
+    var m = Math.min(w, h), c = centro();
+    reserva.style.setProperty("--x", (w / 2 + c[0] * m / 2) + "px");
+    reserva.style.setProperty("--y", (h / 2 - c[1] * m / 2) + "px");
+    reserva.style.setProperty("--d", (1.12 * m) + "px");
+    if (reduz && mudou) desenhar(0); /* redimensionar limpa o canvas: redesenha o único quadro */
+  }
+
+  var k = reduz ? 1 : 0, mx = 0, my = 0, alvoX = 0, alvoY = 0, rolou = false, escuro = false;
+  var t0 = performance.now();
+
+  function desenhar(t) {
+    if (!gl) return;
+    var c = centro();
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.uniform2f(U.R, cv.width, cv.height);
+    gl.uniform2f(U.M, mx, my);
+    gl.uniform1f(U.T, t);
+    gl.uniform1f(U.K, k);
+    gl.uniform2f(U.C, c[0], c[1]);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  function marcarEscuro() {
+    if (k > 0.97 && !escuro) { escuro = true; hero.classList.add("escuro"); }
+    else if (k < 0.96 && escuro) { escuro = false; hero.classList.remove("escuro"); }
+  }
+
+  function alvoK(agora) {
+    var percurso = hero.offsetHeight - quadro.offsetHeight;
+    var p = percurso > 0 ? clamp(-hero.getBoundingClientRect().top / (percurso * 0.75), 0, 1) : 1;
+    if (p > 0) rolou = true;
+    var kr = 0.42 + 0.58 * p;
+    if (rolou) return kr;
+    var x = Math.min((agora - t0) / 2400, 1);
+    if (x >= 1) return kr;
+    return 0.42 * (1 - Math.pow(1 - x, 3));
+  }
+
+  var heroVisivel = true, rodando = false, ultimo = 0;
+
+  function deveRodar() { return !reduz && heroVisivel && !document.hidden; }
+
+  function quadroAnim(agora) {
+    if (!deveRodar()) { rodando = false; return; }
+    var dt = Math.min((agora - ultimo) / 1000, 0.1);
+    ultimo = agora;
+    var alvo = alvoK(agora);
+    k += (alvo - k) * (1 - Math.exp(-dt * 7));
+    if (Math.abs(alvo - k) < 0.0002) k = alvo;
+    mx += (alvoX - mx) * (1 - Math.exp(-dt * 2.4));
+    my += (alvoY - my) * (1 - Math.exp(-dt * 2.4));
+    marcarEscuro();
+    desenhar((agora - t0) / 1000);
+    requestAnimationFrame(quadroAnim);
+  }
+
+  function ligar() {
+    if (!rodando && deveRodar()) {
+      rodando = true;
+      ultimo = performance.now();
+      requestAnimationFrame(quadroAnim);
+    }
+  }
+
+  function modoReduzido() {
+    k = 1; mx = 0; my = 0;
+    marcarEscuro();
+    desenhar(0);
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entradas) {
+      heroVisivel = entradas[0].isIntersecting;
+      ligar();
+    }).observe(hero);
+  }
+  document.addEventListener("visibilitychange", ligar);
+
+  function ponteiro(x, y) {
+    alvoX = clamp(x / window.innerWidth * 2 - 1, -1, 1);
+    alvoY = clamp(1 - y / window.innerHeight * 2, -1, 1);
+  }
+  window.addEventListener("pointermove", function (e) { ponteiro(e.clientX, e.clientY); }, { passive: true });
+  window.addEventListener("pointerdown", function (e) { ponteiro(e.clientX, e.clientY); }, { passive: true });
+  window.addEventListener("touchmove", function (e) {
+    var t = e.touches[0];
+    if (t) ponteiro(t.clientX, t.clientY);
+  }, { passive: true });
+
+  function aoMudarReducao(e) {
+    reduz = e.matches;
+    requestAnimationFrame(function () {
+      medir();
+      if (reduz) modoReduzido(); else ligar();
+    });
+  }
+  if (mqReduz.addEventListener) mqReduz.addEventListener("change", aoMudarReducao);
+  else if (mqReduz.addListener) mqReduz.addListener(aoMudarReducao);
+
+  window.addEventListener("resize", medir);
+  if ("ResizeObserver" in window) new ResizeObserver(medir).observe(quadro);
+  medir();
+  if (reduz) marcarEscuro(); else ligar();
+
+  /* ---------- a hora do escuro ---------- */
+  var faixa = $("#relogio"), saida = $("#horario"), estado = $("#estado"), lua = $(".disco .lua"), disco = $(".disco");
+  var C1 = 980, C2 = 1062, C3 = 1062 + 251 / 60, C4 = 1145;
+  var RS = 40, RL = 41.6, DIST = RS + RL;
+  var nrm = Math.hypot(1.02, 0.62), dx = 1.02 / nrm, dy = -0.62 / nrm;
+
+  function hora(v) { var h = Math.floor(v / 60), m = v % 60; return h + "h" + (m < 10 ? "0" : "") + m; }
+
+  function sobreposicao(d) {
+    if (d >= RS + RL) return 0;
+    if (d <= Math.abs(RL - RS)) return Math.PI * Math.min(RS, RL) * Math.min(RS, RL);
+    var a = RS * RS * Math.acos((d * d + RS * RS - RL * RL) / (2 * d * RS));
+    var b = RL * RL * Math.acos((d * d + RL * RL - RS * RS) / (2 * d * RL));
+    var c = 0.5 * Math.sqrt((-d + RS + RL) * (d + RS - RL) * (d - RS + RL) * (d + RS + RL));
+    return a + b - c;
+  }
+
+  function atualizarRelogio() {
+    var v = +faixa.value, off;
+    if (v < C2) off = (1 - (v - C1) / (C2 - C1)) * DIST;
+    else if (v <= C3) off = 0;
+    else off = -((v - C3) / (C4 - C3)) * DIST;
+    lua.setAttribute("cx", (off * dx).toFixed(2));
+    lua.setAttribute("cy", (off * dy).toFixed(2));
+    var total = v >= C2 && v <= C3;
+    var pct = sobreposicao(Math.abs(off)) / (Math.PI * RS * RS) * 100;
+    var txt;
+    if (total) txt = "Totalidade. Só agora se olha sem os óculos.";
+    else if (v <= C1) txt = "Primeiro contato. A lua toca a borda do sol.";
+    else if (v >= C4) txt = "Último contato. O sol está inteiro de novo.";
+    else {
+      var p = clamp(Math.round(pct), 1, 99);
+      txt = (v < C2 ? "A lua avança. " : "A lua se afasta. ") + p + "% do sol coberto.";
+    }
+    saida.textContent = hora(v);
+    estado.textContent = txt;
+    faixa.setAttribute("aria-valuetext", hora(v) + ". " + txt);
+    disco.classList.toggle("total", total);
+  }
+  faixa.addEventListener("input", atualizarRelogio);
+  atualizarRelogio();
+
+  /* ---------- rodapé ---------- */
+  var marca = $(".marca span");
+  function ajustarMarca() {
+    marca.style.fontSize = "100px";
+    var largura = marca.parentElement.clientWidth;
+    var atual = marca.getBoundingClientRect().width;
+    if (atual > 0) marca.style.fontSize = (100 * largura / atual * 0.985) + "px";
+  }
+  ajustarMarca();
+  window.addEventListener("resize", ajustarMarca);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarMarca);
+})();
+</script>
+</body>
+</html>

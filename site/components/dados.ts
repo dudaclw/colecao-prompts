@@ -2,7 +2,7 @@ import type { Paleta } from './cenas'
 // Nome provisório: troque aqui e muda no site inteiro.
 export const MARCA = { forte: 'Acervo', leve: 'Prompts' }
 
-export type Site = { nome: string; tipo: string; cena: string; pal: Paleta; s: number; modelo: string; titulo: string; texto: string; botao: string; menu: string[]; gratis?: boolean }
+export type Site = { nome: string; tipo: string; cena: string; pal: Paleta; s: number; modelo: string; titulo: string; texto: string; botao: string; menu: string[]; gratis?: boolean; pronto?: string }
 export const SITES: Site[] = [
   { nome: 'Duna', tipo: 'hotel no deserto', cena: 'dunas', pal: ['#2a0f12', '#e08a4c', '#f3b88a', '#5b6f9a'], s: 2.3, modelo: 'serifa', titulo: 'O silêncio tem endereço', texto: 'Doze suítes entre as dunas, a quarenta minutos da cidade.', botao: 'Reservar', menu: ['Suítes', 'Mesa', 'Chegada'] },
   { nome: 'Vão', tipo: 'arquitetura', cena: 'arcos', pal: ['#c9b9a8', '#f1e7da', '#3f6fb0', '#a9c4e2'], s: 0, modelo: 'canto', titulo: 'Casas que guardam a luz da tarde', texto: 'Projeto, obra e interiores.', botao: 'Ver projetos', menu: ['Projetos', 'Estúdio', 'Contato'] },
@@ -10,7 +10,7 @@ export const SITES: Site[] = [
   { nome: 'Elo', tipo: 'joalheria', cena: 'cromo', pal: ['#15161a', '#8d929c', '#ffffff', '#d9dade'], s: 0, modelo: 'produto', titulo: 'Elo', texto: 'Anéis em prata, feitos em par.', botao: 'Comprar', menu: ['Anéis', 'Ateliê', 'Sacola'] },
   { nome: 'Cimo', tipo: 'roupa de frio', cena: 'montanhas', pal: ['#1b2536', '#dfe8f5', '#f0cdb8', '#6f8fbe'], s: 1.2, modelo: 'gigante', titulo: 'CIMO', texto: 'Casacos testados a vinte graus negativos.', botao: 'Ver coleção', menu: ['Casacos', 'Testes', 'Lojas'] },
   { nome: 'Véu', tipo: 'moda autoral', cena: 'seda', pal: ['#1c0207', '#8c0f22', '#d8313c', '#ffb9a8'], s: 3.4, modelo: 'serifa', titulo: 'Vestir é um gesto lento', texto: 'Alfaiataria em seda, sob medida.', botao: 'Agendar prova', menu: ['Coleção', 'Ateliê', 'Prova'] },
-  { nome: 'Totalidade', tipo: 'festival de música', cena: 'eclipse', pal: ['#040308', '#7a1d10', '#ff6a2a', '#fff0d2'], s: 0, modelo: 'centro', titulo: 'Totalidade', texto: 'Três noites no escuro. Doze artistas.', botao: 'Ingressos', menu: ['Noites', 'Artistas', 'Local'] },
+  { nome: 'Totalidade', tipo: 'festival de música', cena: 'eclipse', pal: ['#040308', '#7a1d10', '#ff6a2a', '#fff0d2'], s: 0, modelo: 'centro', titulo: 'Totalidade', texto: 'Três noites no escuro. Doze artistas.', botao: 'Ingressos', menu: ['Noites', 'Artistas', 'Local'], gratis: true, pronto: 'totalidade' },
   { nome: 'Pulso', tipo: 'análise de dados', cena: 'pontos', pal: ['#04060e', '#1c3f9e', '#5aa0ff', '#f4f8ff'], s: 1.4, modelo: 'canto', titulo: 'Seus números, antes da reunião', texto: 'Relatórios prontos toda manhã.', botao: 'Testar', menu: ['Produto', 'Preços', 'Entrar'] },
   { nome: 'Névoa', tipo: 'perfumaria', cena: 'vidro', pal: ['#d8d2ea', '#8f6fe0', '#f6b7a2', '#fdf3e6'], s: 0.3, modelo: 'escuro', titulo: 'Um cheiro que ninguém esquece', texto: 'Perfumes em lotes de cem frascos.', botao: 'Descobrir', menu: ['Perfumes', 'Notas', 'Loja'], gratis: true },
   { nome: 'Brasa', tipo: 'restaurante', cena: 'liquido', pal: ['#0c0302', '#6d1408', '#f0672a', '#ffd9a0'], s: 5.2, modelo: 'gigante', titulo: 'BRASA', texto: 'Tudo passa pelo fogo.', botao: 'Reservar mesa', menu: ['Menu', 'Casa', 'Reservas'], gratis: true },

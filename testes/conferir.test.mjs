@@ -1,4 +1,4 @@
-// Uso: ALVO=caminho/index.html node --test testes/conferir.test.mjs
+// Uso: TITULO="texto do h1" ALVO=caminho/index.html node --test testes/conferir.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ test('português e um único h1 exato', () => {
   const h1 = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)];
   assert.equal(h1.length, 1);
   assert.equal(h1[0][1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
-    'Uma peça feita à mão começa com um fio.');
+    process.env.TITULO ?? 'Uma peça feita à mão começa com um fio.');
 });
 test('até 200 KB', () => assert.ok(Buffer.byteLength(html) <= 200 * 1024));
 test('só endereços permitidos', () => {
