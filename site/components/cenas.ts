@@ -1,5 +1,5 @@
 // Texturas desenhadas uma única vez (imagem parada). A, B, C, D = paleta; S = variação.
-const base = `precision highp float;uniform vec2 R;uniform vec3 A,B,C,D;uniform float S;
+export const base = `precision highp float;uniform vec2 R;uniform vec3 A,B,C,D;uniform float S;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
@@ -56,7 +56,7 @@ vec3 cor(vec2 f){vec2 p=uv(f)*.95+S*3.;for(int i=0;i<4;i++){float k=float(i);p+=
   pontos: `vec3 cor(vec2 f){vec2 u=uv(f);vec3 c=mix(A,A*1.9,smoothstep(1.2,-1.,u.y));for(int i=0;i<64;i++){float z=1.25+float(i)*.115,x=u.x*z,X=floor(x*7.+.5)/7.;float H=.42*sin(X*1.15+z*.9+S)+.34*sin(X*.55-z*1.25)+.2*n(vec2(X,z)*1.3+S);float y=(H-1.12)/z*1.35+.34;vec2 d=vec2(X/z-u.x,y-u.y);float s=.0125/z*1.9,k=smoothstep(s,s*.45,length(d));vec3 q=mix(B,mix(C,D,smoothstep(.2,.75,H)),smoothstep(-.35,.45,H));c=mix(c,q,k*exp(-max(z-2.2,0.)*.26));}return c+grao(f)*.03;}` + quatro,
 }
 export type Paleta = [string, string, string, string]
-const cor = (x: string) => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16) / 255) as [number, number, number]
+export const cor = (x: string) => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16) / 255) as [number, number, number]
 let gl: WebGLRenderingContext | null = null
 const prontos = new Map<string, WebGLProgram>()
 export function pintar(alvo: HTMLCanvasElement, cena: string, pal: Paleta, semente: number) {

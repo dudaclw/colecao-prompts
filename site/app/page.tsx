@@ -1,5 +1,6 @@
 import Aviso from '@/components/Aviso'
 import Cena from '@/components/Cena'
+import Fluido from '@/components/Fluido'
 import MiniSite from '@/components/MiniSite'
 import { Brilho, Nav, Rodape, Seta } from '@/components/Comum'
 import { PECAS } from '@/components/Pecas'
@@ -7,7 +8,7 @@ import { ABERTURAS, SITES, TEXTURAS, type Bloco, type Site } from '@/components/
 
 
 const falta = (n: string) => `O prompt de ${n} ainda não está pronto.`
-const Meta = ({ nome, tipo, gratis }: { nome: string; tipo: string; gratis?: boolean }) => <div className="meta"><div><h3>{nome}</h3><p>{tipo}</p></div><div className="acoes">{gratis ? <span className="gratis">Grátis</span> : <svg viewBox="0 0 16 16" width="13" height="13" role="img" aria-label="Incluído na coleção"><path fill="#e7a0be" d="M1.500 4.500 5 7l3-4.500L11 7l3.500-2.500L13.300 13H2.700Z" /></svg>}<button aria-label={`Copiar o prompt de ${nome}`} data-aviso={falta(nome)}><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.400" aria-hidden><rect x="5.500" y="5.500" width="8" height="8" rx="2" /><path d="M10.500 5.500v-1a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1" /></svg></button></div></div>
+const Meta = ({ nome, tipo, gratis }: { nome: string; tipo: string; gratis?: boolean }) => <div className="meta"><div><h3>{nome}</h3><p>{tipo}</p></div><div className="acoes">{gratis ? <span className="gratis">Grátis</span> : <svg viewBox="0 0 16 16" width="13" height="13" role="img" aria-label="Incluído na coleção"><path fill="#e6c792" d="M1.500 4.500 5 7l3-4.500L11 7l3.500-2.500L13.300 13H2.700Z" /></svg>}<button aria-label={`Copiar o prompt de ${nome}`} data-aviso={falta(nome)}><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.400" aria-hidden><rect x="5.500" y="5.500" width="8" height="8" rx="2" /><path d="M10.500 5.500v-1a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1" /></svg></button></div></div>
 const Cartao = ({ x }: { x: Site }) => x.pronto
   ? <a className="cartao" href={`/${x.pronto}/`}><div className="tela"><img src={`/demos/${x.pronto}.jpg`} alt="" width="890" height="556" loading="lazy" /></div><div className="meta"><div><h3>{x.nome}</h3><p>Landing page · {x.tipo}</p></div><div className="acoes"><span className="gratis">Grátis</span></div></div></a>
   : <article className="cartao"><div className="tela"><MiniSite x={x} /></div><Meta nome={x.nome} tipo={`Landing page · ${x.tipo}`} gratis={x.gratis} /></article>
@@ -19,7 +20,7 @@ export default function Pagina() {
     <a className="faixa" href="#planos"><span><b>LANÇAMENTO</b> · Coleção completa por R$ 97<span className="so">, em pagamento único</span></span><Seta /></a>
     <Nav />
     <main id="topo">
-      <header className="heroi"><Cena cena="liquido" pal={['#0f0c26', '#3a1f4c', '#c0707c', '#eec5b8']} s={2.6} /><div>
+      <header className="heroi"><Fluido pal={['#03110f', '#0c4a45', '#6fb3a0', '#f0ead2']} s={2.6} /><div>
         <span className="selo">Feito para o Claude Code</span><h1>Seu site com cara de estúdio.</h1>
         <p>Prompts de sites, componentes e texturas para a sua IA.<br /><b>Você cola, ela constrói.</b></p>
         <a className="metal" href="#sites">Ver a coleção<span><Seta /></span></a></div></header>

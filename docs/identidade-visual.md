@@ -1,5 +1,7 @@
 # Identidade visual (referência: profitize.com.br/build, medida em 22/12/2026)
 
+> As cores abaixo são as medidas na referência. O nosso site hoje usa verde-petróleo `#03110f` `#0c4a45`, sálvia `#6fb3a0` `#5fb5a2`, creme `#f0ead2` e areia `#e6c792` no lugar do roxo e do rosa, e a textura do topo é animada.
+
 **O que ele quer passar:** ferramenta de profissional. A página é escura e quieta para que os trabalhos sejam a única coisa colorida. O luxo vem de letra fina, espaço, contorno quase invisível e textura granulada, nunca de cor chapada ou desenho.
 
 ## Tecnologia
