@@ -191,6 +191,7 @@ function laco(agora) {
   }
   requestAnimationFrame(laco);
 }
+cortina(2, 0); new ResizeObserver(() => cortina(performance.now() / 1000, 0)).observe($('#cortina'));
 requestAnimationFrame(laco);
 
 /* ---- mural ---- */
