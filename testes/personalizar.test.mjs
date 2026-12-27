@@ -13,7 +13,7 @@ for (const item of PRONTOS) {
   test(`${item}: a outra marca substitui a original`, () => {
     const p = emTexto(t, MEUS); assert.doesNotMatch(p, new RegExp(`\\b${nome}\\b`)); assert.ok(p.includes('- Nome: Lua $& Cia\n')); assert.ok(p.includes('wa.me/5512988887777')); assert.match(p, /são de uma marca de exemplo/)
   })
-  test(`${item}: código da imagem intacto`, () => assert.equal(emTexto(t, MEUS).split('```glsl')[1], t.split('```glsl')[1]))
+  test(`${item}: código da imagem intacto`, () => { const c = x => x.split(/```(?:glsl|js)\n/)[1]; assert.ok(c(t)); assert.equal(c(emTexto(t, MEUS)), c(t)) })
 }
 test('telefone', () => {
   assert.equal(telefone('31 3333-4444'), '553133334444'); assert.equal(telefone('+351 912 345 678'), '351912345678'); assert.equal(telefone(''), '')

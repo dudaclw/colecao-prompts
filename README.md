@@ -11,6 +11,7 @@ O nome na tela, **Acervo Prompts**, é provisório. Ele fica em um lugar só: `M
 | Página inicial, `/loja/` e `/planos/` | Prontas, no computador e no celular |
 | Totalidade (festival e eclipse), grátis | Pronto: prompt, site gerado e página com formulário e botão de copiar |
 | Elo (joalheria), Vão (arquitetura), Cimo (roupa de frio) e Véu (moda autoral), pagos | Prontos: prompt, site gerado e página que mostra só o começo do prompt |
+| Remonta (produto em 3D), pago | Em revisão. O site veio antes do prompt, e a página do item diz isso (`antes: true` em `dados.ts`). Usa Three.js, GSAP e Lenis pelo jsDelivr |
 | Comparador, na página inicial | Pronto: pedido comum de um lado, Totalidade do outro |
 | Personalizar antes de copiar | Pronto: na página do item grátis e no arquivo entregue ao comprador |
 | Outros 7 sites, 4 componentes, 4 aberturas e 5 texturas | Só a miniatura. Os prompts ainda não foram escritos |
@@ -50,7 +51,7 @@ site/                      a loja
   components/cenas.ts      texturas paradas das miniaturas
   components/Cena.tsx      desenha uma textura parada na tela
   public/demos/            sites gerados e suas imagens de capa
-prompts/                   os prompts, que são o produto, e o código de cada cena (.glsl)
+prompts/                   os prompts, que são o produto, e o código de cada cena (.glsl ou .js)
   preparar.mjs             mostra um prompt já preenchido
   pacote.mjs               monta o arquivo que o comprador recebe
 testes/                    gerar um site a partir de um prompt e conferir

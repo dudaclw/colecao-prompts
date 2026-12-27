@@ -81,6 +81,50 @@ Valem para todos: um arquivo só, sem biblioteca, imagem feita por código, cód
 
 **Pronto quando:** dá para reconhecer cada tecido sem ler o nome.
 
+## Na fila: imobiliária, pizzaria e padaria
+
+Pedidos em 27/12/2026, nesta ordem. Só anotados: nada começou. Os nomes das marcas ainda serão escolhidos. Em cada item, "Ideia" é o pedido, e "Sugestões" é o que ainda precisa ser aprovado.
+
+### 1. Imobiliária
+
+**Ideia.** Um prédio. Conforme a pessoa rola, as luzes de alguns apartamentos acendem: são os que estão à venda. Em certo momento, ela entra em um deles pela varanda e vê como é por dentro.
+
+**Sugestões.**
+- O prédio começa ao entardecer e a noite cai com a rolagem, para as janelas acesas serem o assunto da tela.
+- Cada janela acesa é um botão, com andar, metragem, quartos e preço. A pessoa escolhe em qual apartamento quer entrar.
+- A câmera sobe até a varanda, passa pela porta de vidro e chega à sala. A vista da cidade fica atrás.
+- Depois da visita: planta, lista dos apartamentos disponíveis, bairro e agendamento pelo WhatsApp.
+
+**Riscos.** Passar da fachada para o interior sem corte é a parte difícil. O interior precisa ter o mesmo acabamento da fachada. A lista de apartamentos também precisa funcionar sem a cena, pelo teclado e no celular.
+
+**Pronto quando:** dá para saber quais estão à venda só pelas luzes, e a entrada pela varanda acontece sem corte.
+
+### 2. Pizzaria
+
+**Ideia.** Uma pizza enorme no meio da tela, com algumas frases. A pessoa troca o sabor da pizza. Mais abaixo ficam as informações para fazer o pedido.
+
+**Sugestões.**
+- Ao trocar o sabor, a pizza gira e a cobertura muda fatia por fatia. A cor da página acompanha.
+- Meio a meio: a pessoa escolhe um sabor para cada lado e vê o resultado.
+- O pedido já vem preenchido com o sabor que está na tela: tamanho, borda, endereço e envio pelo WhatsApp.
+
+**Riscos.** Comida feita por código pode não abrir o apetite. Testar imagens criadas no Canva Pro, vistas de cima, todas com a mesma luz e o mesmo tamanho. Se elas entrarem, o prompt precisa ser vendido junto com os arquivos de imagem.
+
+**Pronto quando:** cada sabor é reconhecido sem ler o nome, e o pedido chega completo ao WhatsApp.
+
+### 3. Padaria
+
+**Ideia.** Parecida com a da pizzaria. Aparecem alguns pães e, conforme a pessoa rola, a página mostra o processo de assar.
+
+**Sugestões.**
+- Um único pão conta a história: massa, descanso, corte, forno e casca dourada. A rolagem é o tempo de forno, e voltar desfaz o processo.
+- Os horários das fornadas aparecem no fim, com o que sai em cada uma.
+- A encomenda é feita pelo WhatsApp, com pão, quantidade e horário de retirada.
+
+**Riscos.** Ficar igual à pizzaria. Lá a interação é escolher; aqui é assistir ao tempo passar. O mesmo cuidado com as imagens vale aqui.
+
+**Pronto quando:** dá para entender cada etapa sem ler o texto, e as duas páginas não parecem a mesma com outra comida.
+
 ## Outros, em resumo
 
 | Item | Interação própria | Base que já existe |

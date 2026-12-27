@@ -39,4 +39,12 @@ export const ITENS: Record<string, { resumo: string; trocas: [string, string][] 
       ['Os encontros', 'As etapas da prova e a duração de cada uma também ficam em “A página”.'],
     ],
   },
+  remonta: {
+    resumo: 'Uma caixa de som em 3D que se desmonta com a rolagem: a luz apaga, as nove peças se separam, a bateria é trocada e a caixa volta inteira no final.',
+    trocas: [
+      ['A marca', 'Nome, WhatsApp e cores entram por um formulário que vem com o prompt. A cor de destaque também muda o cone e a bateria da caixa.'],
+      ['O produto', 'O objeto 3D é uma caixa de som. Para mostrar outro produto, peça à IA que redesenhe as peças e mantenha o movimento.'],
+      ['Preços e depoimentos', 'Os preços das peças ficam em “A página”. Os depoimentos são de exemplo: coloque os dos seus clientes antes de publicar.'],
+    ],
+  },
 }

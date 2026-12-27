@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remonta, a caixa de som feita para abrir</title>
+<meta name="description" content="Remonta é uma caixa de som portátil em nove peças. Quando uma falha, você solta quatro parafusos e troca só ela.">
+<meta name="theme-color" content="#d3d9d6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310201b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f5b800'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2310201b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic&family=Special+Gothic+Expanded+One&display=swap">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js">
+<style>
+/* Reservas com a mesma medida das fontes finais, para o texto não pular */
+@font-face{font-family:"Titulo reserva";src:local("Arial Black"),local("Arial Bold");size-adjust:102%}
+@font-face{font-family:"Texto reserva";src:local("Arial");size-adjust:94%}
+
+:root{
+  --chao:#d3d9d6; --claro:#e6eae8; --tinta:#10201b; --tinta-2:#3c4f48;
+  --noite:#0d1a16; --neve:#e9efec; --neve-2:#a9bab3; --amarelo:#f5b800;
+  --titulo:"Special Gothic Expanded One","Titulo reserva",sans-serif;
+  --texto:"Special Gothic","Texto reserva",sans-serif;
+  --sai:cubic-bezier(.16,1,.3,1);
+  --margem:clamp(20px,4.4vw,72px);
+  --foco:var(--tinta);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--chao);color:var(--tinta);font:400 clamp(17px,1.2vw,20px)/1.5 var(--texto);-webkit-text-size-adjust:100%;scrollbar-color:var(--tinta-2) var(--chao);accent-color:var(--tinta)}
+html.lenis,html.lenis body{height:auto}
+html.lenis-smooth{scroll-behavior:auto!important}
+body{overflow-x:clip}
+::selection{background:var(--amarelo);color:var(--tinta)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--foco);outline-offset:4px;border-radius:4px}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(2.7rem,6.6vw,6rem)}
+h2{font-size:clamp(2.05rem,4.7vw,4.5rem)}
+h3{font-size:clamp(1.2rem,1.75vw,1.7rem);letter-spacing:-.02em;line-height:1.1}
+p{text-wrap:pretty}
+ol,ul{list-style:none;padding:0}
+.pular{position:fixed;left:16px;top:-80px;z-index:20;background:var(--tinta);color:var(--neve);padding:12px 18px;border-radius:8px}
+.pular:focus{top:16px}
+
+/* Camadas fixas: chão, objeto, grão */
+.camada,#palco,.grao{position:fixed;inset:0;pointer-events:none}
+.camada{opacity:0}
+#noite{background:var(--noite)}
+#sol{background:var(--amarelo)}
+#palco{width:100%;height:100%;opacity:0;transition:opacity .9s var(--sai)}
+#palco.pronto{opacity:1}
+.grao{z-index:6;opacity:.13;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+.leitura{position:fixed;inset:0 0 auto;height:4px;z-index:10;background:var(--tinta);pointer-events:none}
+.leitura i{display:block;height:100%;background:var(--amarelo);transform:scaleX(0);transform-origin:0 50%}
+.mira{position:fixed;left:-13px;top:-13px;width:26px;height:26px;z-index:11;pointer-events:none;opacity:0;transition:opacity .2s}
+.mira i{display:block;width:100%;height:100%;border:1.5px solid #fff;border-radius:50%;transition:transform .22s var(--sai)}
+.mira{mix-blend-mode:difference}
+.mira.sobre i{transform:scale(1.9)}
+
+main{position:relative;z-index:2}
+section{position:relative}
+.fixo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:14px;background:var(--tinta);color:var(--neve);font:400 1.05rem/1 var(--texto);text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background-color .2s,color .2s}
+.botao>span{display:block;transition:transform .16s var(--sai)}
+.botao:hover{background:var(--amarelo);color:var(--tinta)}
+.botao:active>span{transform:scale(.96)}
+.link{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.3em;text-decoration-thickness:1.5px;transition:text-decoration-thickness .2s}
+.link:hover{text-decoration-thickness:3px}
+
+/* 1. Abertura */
+#abertura{height:190vh;height:190svh}
+.topo{position:absolute;inset:4px 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px var(--margem);z-index:2}
+.marca{font-family:var(--titulo);font-size:1.35rem;letter-spacing:-.03em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.abre-texto{position:absolute;left:var(--margem);bottom:clamp(32px,8svh,88px);max-width:min(52vw,860px)}
+.abre-texto p{max-width:31ch;margin:26px 0 32px;font-size:clamp(1.1rem,1.5vw,1.4rem);line-height:1.4}
+.acoes{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+
+/* 2. Problema */
+#problema{height:330vh;height:330svh;color:var(--neve);--foco:var(--amarelo)}
+#problema .fixo{display:flex;align-items:center;padding:0 var(--margem)}
+.frases{font-family:var(--titulo);font-size:clamp(1.75rem,3.9vw,3.7rem);line-height:1.12;letter-spacing:-.03em;max-width:17em;font-weight:400}
+.frases p{max-width:14.5em}
+.frases p+p{margin-top:.62em}
+
+/* 3. Virada */
+#virada{height:380vh;height:380svh;position:relative}
+#dentro{position:absolute;top:200vh;top:200svh}
+.parado #dentro{top:0}
+.virada-t{position:absolute;left:var(--margem);top:clamp(64px,11svh,120px)}
+.virada-p{position:absolute;right:var(--margem);bottom:clamp(36px,8svh,84px);max-width:25ch;font-size:clamp(1.15rem,1.7vw,1.6rem);line-height:1.35}
+.etiqueta{position:absolute;left:0;top:0;font-size:1rem;line-height:1;white-space:nowrap;opacity:0;will-change:transform,opacity}
+.etiqueta span{position:absolute;left:0;bottom:46px;transform:translateX(-50%)}
+.etiqueta::before{content:"";position:absolute;left:0;bottom:0;width:1px;height:38px;background:var(--tinta)}
+.etiqueta.baixo span{bottom:auto;top:46px}
+.etiqueta.baixo::before{bottom:auto;top:0}
+
+/* 4. Como funciona */
+#como{height:100vh;height:100svh;overflow:hidden}
+.como-topo{position:absolute;left:var(--margem);top:clamp(64px,11svh,120px)}
+.como-topo h2{font-size:clamp(1.5rem,2.4vw,2.3rem)}
+.janela{position:absolute;left:0;top:0;bottom:0;width:50vw;overflow:hidden;-webkit-mask:linear-gradient(90deg,#000 86%,#0000);mask:linear-gradient(90deg,#000 86%,#0000)}
+.trilho{display:flex;height:100%;width:300%}
+.passo{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 4vw 0 var(--margem)}
+.passo h3{font-size:clamp(2rem,3.9vw,3.9rem);line-height:1;letter-spacing:-.035em}
+.passo p{margin-top:22px;max-width:32ch;font-size:clamp(1.08rem,1.35vw,1.3rem)}
+.marcha{position:absolute;left:var(--margem);bottom:clamp(36px,8svh,84px);display:flex;gap:14px;width:min(40vw,520px)}
+.marcha li{flex:1;font-size:1rem}
+.marcha i{display:block;height:4px;border-radius:2px;background:#10201b2e;overflow:hidden;margin-bottom:10px}
+.marcha i::after{content:"";display:block;height:100%;background:var(--tinta);transform:scaleX(var(--v,0));transform-origin:0 50%}
+
+/* 5. Prova */
+#prova{background:var(--noite);color:var(--neve);padding:clamp(96px,14vw,210px) var(--margem) clamp(88px,12vw,180px);--foco:var(--amarelo)}
+#prova h2{max-width:15em}
+.numeros{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(48px,6vw,96px) clamp(32px,7vw,120px);margin-top:clamp(56px,7vw,110px);align-items:end}
+.numeros div:first-child{grid-row:span 2}
+.numeros dt{max-width:26ch;color:var(--neve-2);margin-top:14px;font-size:1.1rem}
+.numeros div{display:flex;flex-direction:column-reverse}
+.numeros dd{margin:0;font-family:var(--titulo);letter-spacing:-.04em;line-height:.86;font-size:clamp(3rem,6vw,6rem);font-variant-numeric:tabular-nums;white-space:nowrap}
+.numeros div:first-child dd{font-size:clamp(7.5rem,24vw,24rem);color:var(--amarelo)}
+.numeros small{font-size:.42em;letter-spacing:-.02em}
+.fonte{margin-top:44px;color:var(--neve-2);font-size:1rem}
+.falas{margin-top:clamp(88px,11vw,170px);display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(40px,7vw,120px);align-items:end}
+.falas blockquote{margin:0;font-size:clamp(1.2rem,1.6vw,1.5rem);line-height:1.4}
+.falas figure:first-child blockquote{font-family:var(--titulo);font-size:clamp(1.55rem,2.9vw,2.8rem);line-height:1.12;letter-spacing:-.03em}
+.falas figure{margin:0}
+.falas figcaption{margin-top:22px;color:var(--neve-2)}
+
+/* 6. Detalhes */
+#detalhes{background:var(--chao);padding:clamp(96px,12vw,180px) var(--margem) clamp(96px,13vw,200px)}
+#detalhes h2{max-width:12em}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:clamp(44px,5.5vw,84px);perspective:1400px}
+.carta{position:relative;overflow:hidden;border-radius:22px;padding:clamp(24px,2.4vw,38px);background:var(--claro);display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:270px;transition:transform .28s var(--sai);--brilho:#ffffffb8}
+.carta>*{position:relative}
+.carta p{max-width:34ch;margin-top:10px}
+.carta .luz{position:absolute;left:-220px;top:-220px;width:440px;height:440px;border-radius:50%;background:radial-gradient(closest-side,var(--brilho),#0000);opacity:0;transition:opacity .25s;pointer-events:none}
+.carta:hover .luz{opacity:1}
+.c1{grid-column:span 7;grid-row:span 2;background:var(--tinta);color:var(--neve);--brilho:#4f7a6a73}
+.c1 h3{font-size:clamp(1.7rem,2.7vw,2.7rem);letter-spacing:-.03em}
+.c1 table{width:100%;border-collapse:collapse;font-size:1.08rem}
+.c1 td,.c1 th{padding:15px 0;border-top:1px solid #ffffff24;text-align:left;font-weight:400}
+.c1 td{text-align:right;font-variant-numeric:tabular-nums}
+.c1 td:nth-child(2){color:var(--neve-2)}
+.c2{grid-column:span 5;background:var(--amarelo);--brilho:#fff3c2b0}
+.c2 .trama{position:absolute;inset:0;opacity:.34;background:repeating-linear-gradient(45deg,#0000 0 7px,#7a4b00 7px 8px,#0000 8px 14px),repeating-linear-gradient(-45deg,#0000 0 7px,#7a4b00 7px 8px,#0000 8px 14px);-webkit-mask:linear-gradient(200deg,#000 5%,#0000 62%);mask:linear-gradient(200deg,#000 5%,#0000 62%)}
+.c2>div{margin-top:auto}
+.c3{grid-column:span 5}
+.horas{display:flex;gap:5px;height:74px}
+.horas i{flex:1;background:var(--tinta);border-radius:3px}
+.c4{grid-column:span 4}
+.c5{grid-column:span 8;flex-direction:row;align-items:center;background:#bcc7c2}
+.c5>div{flex:1 1 45%}
+.c5 svg{flex:1 1 55%;min-width:0;width:100%}
+.carta svg{display:block;fill:none;stroke:var(--tinta);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+
+/* 7. Final */
+#reservar{min-height:128vh;min-height:128svh}
+#reservar .fixo{min-height:100svh}
+.fim{position:absolute;left:var(--margem);bottom:clamp(36px,9svh,96px);max-width:min(54vw,880px)}
+.fim p{margin:24px 0 30px;max-width:34ch;font-size:clamp(1.1rem,1.45vw,1.35rem)}
+.fim .botao{min-height:68px;padding:0 38px;font-size:1.2rem}
+.fim .botao:hover{background:var(--neve)}
+footer{position:relative;z-index:2;background:var(--noite);color:var(--neve-2);padding:40px var(--margem);display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between;--foco:var(--amarelo)}
+footer p{max-width:62ch}
+.foto{display:none}
+
+@media (max-width:820px){
+  #abertura{height:165vh;height:165svh}
+  .abre-texto{right:var(--margem);max-width:none;bottom:28px}
+  .abre-texto p{margin:16px 0 20px}
+  .topo{padding-block:10px}
+  .virada-t{top:44px}
+  .virada-p{left:var(--margem);right:var(--margem);bottom:26px;max-width:none}
+  .etiqueta span,.etiqueta.baixo span{left:36px;top:auto;bottom:auto;transform:translateY(-50%)}
+  .etiqueta::before,.etiqueta.baixo::before{width:28px;height:1px;top:0;bottom:auto}
+  #como{height:auto;overflow:visible}
+  .como-topo{position:static;padding:72px var(--margem) 0}
+  .janela{position:static;width:auto;overflow:visible;-webkit-mask:none;mask:none}
+  .trilho{display:block;width:auto;height:auto}
+  .passo{min-height:100vh;min-height:100svh;justify-content:flex-end;padding:0 var(--margem) 40px}
+  .passo p{margin-top:12px}
+  .marcha{display:none}
+  .numeros,.falas{grid-template-columns:1fr}
+  .numeros div:first-child{grid-row:auto}
+  .carta,.c1,.c2,.c3,.c4,.c5{grid-column:1/-1}
+  .carta{min-height:220px}
+  .c5{flex-direction:column;align-items:stretch}
+  .c5>div,.c5 svg{flex:none}
+  .fim{right:var(--margem);max-width:none;bottom:44px}
+  .fim p{margin:14px 0 18px}
+}
+
+/* Versão parada: tudo visível, em fluxo normal, com fotos do objeto */
+.parado #palco,.parado .mira,.parado .camada{display:none}
+.parado section{height:auto!important;min-height:0}
+.parado .fixo{position:relative;height:auto;min-height:0;overflow:visible;padding:clamp(72px,9vw,130px) var(--margem)!important;display:block!important}
+.parado .abre-texto,.parado .virada-t,.parado .virada-p,.parado .fim,.parado .como-topo{position:static;max-width:none}
+.parado .virada-p{margin-top:24px}
+.parado #problema{background:var(--noite)}
+.parado #reservar{background:var(--amarelo)}
+.parado .etiqueta,.parado .marcha{display:none}
+.parado #como{padding:0 0 clamp(72px,9vw,130px)}
+.parado .como-topo{padding:0 var(--margem) 40px}
+.parado .janela{position:static;width:auto;-webkit-mask:none;mask:none}
+.parado .trilho{width:auto;height:auto;flex-wrap:wrap}
+.parado .passo{min-height:0;justify-content:flex-start;padding:0 var(--margem) 32px}
+.parado .foto{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;margin-bottom:36px}
+.parado .foto:not([src]){display:none}
+@media (max-width:820px){.parado .foto:not([data-pose="aberta"]){aspect-ratio:4/3;object-fit:cover}html:not(.parado) #problema .fixo{align-items:flex-end;padding-bottom:9svh}}
+@media (min-width:821px){.parado #abertura .fixo,.parado #reservar .fixo{display:grid!important;grid-template-columns:1fr 1fr;align-items:center;gap:0 4vw;min-height:100svh}.parado #abertura .foto,.parado #reservar .foto{order:2;aspect-ratio:1;object-fit:cover;margin:0}}
+.parado *{transition:none!important}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="pular" href="#problema">Pular para o conteúdo</a>
+<div class="leitura" aria-hidden="true"><i></i></div>
+<div class="camada" id="noite"></div>
+<div class="camada" id="sol"></div>
+<canvas id="palco" aria-hidden="true"></canvas>
+
+<main>
+  <section id="abertura" aria-labelledby="t1">
+    <div class="fixo">
+      <div class="topo">
+        <a class="marca" href="#abertura">Remonta</a>
+        <a class="link" href="#detalhes">Peças e preços</a>
+      </div>
+      <img class="foto" data-pose="inicio" width="1600" height="900" alt="Caixa de som quadrada verde-escura, com moldura de alumínio e cone amarelo.">
+      <div class="abre-texto">
+        <h1 id="t1">Feita<br>para abrir.</h1>
+        <p>Uma caixa de som portátil em nove peças. Quando uma falha, você troca só ela.</p>
+        <div class="acoes">
+          <a class="botao" data-ima href="#reservar"><span>Reservar a minha</span></a>
+          <a class="link" href="#dentro">Ver por dentro</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="problema" aria-label="O problema">
+    <div class="fixo">
+      <div class="frases">
+        <p>A bateria sempre morre primeiro.</p>
+        <p>O som ainda está bom. Os botões funcionam.</p>
+        <p>Mas a caixa é colada, e ninguém consegue abrir.</p>
+        <p>Então vai tudo para o lixo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="virada" aria-labelledby="t3">
+    <span id="dentro"></span>
+    <div class="fixo">
+      <h2 class="virada-t" id="t3">E se ela<br>abrisse?</h2>
+      <img class="foto" data-pose="aberta" width="1600" height="900" loading="lazy" alt="A mesma caixa de som aberta, com as nove peças separadas em fila: grade, moldura, cone, ímã, corpo com alça, placa, bateria e tampa.">
+      <div id="etiquetas" aria-hidden="true"></div>
+      <p class="virada-p">Nove peças, quatro parafusos e nenhuma gota de cola.</p>
+    </div>
+  </section>
+
+  <section id="como" aria-labelledby="t4">
+    <div class="como-topo"><h2 id="t4">Trocar a bateria leva três passos</h2></div>
+    <div class="janela">
+      <ol class="trilho">
+        <li class="passo"><h3>Solte os quatro parafusos</h3><p>A chave vem junto, presa na alça. A tampa sai inteira na sua mão.</p></li>
+        <li class="passo"><h3>Troque a peça que falhou</h3><p>A bateria antiga sai puxando. A nova encaixa de um lado só, então não tem como errar.</p></li>
+        <li class="passo"><h3>Feche e aperte o play</h3><p>Os mesmos quatro parafusos voltam para o lugar. A caixa continua sendo a sua.</p></li>
+      </ol>
+    </div>
+    <ul class="marcha" aria-hidden="true"><li><i></i>Soltar</li><li><i></i>Trocar</li><li><i></i>Fechar</li></ul>
+  </section>
+
+  <section id="prova" aria-labelledby="t5">
+    <h2 id="t5">Uma caixa que volta a tocar é uma a menos nesta conta</h2>
+    <dl class="numeros">
+      <div><dt>milhões de toneladas de lixo eletrônico no mundo, só em 2022</dt><dd><span data-conta="62">62</span></dd></div>
+      <div><dt>foi coletado e reciclado do jeito certo</dt><dd><span data-conta="22.3" data-casas="1">22,3</span><small>%</small></dd></div>
+      <div><dt>milhões de toneladas por ano é a previsão para 2030</dt><dd><span data-conta="82">82</span></dd></div>
+    </dl>
+    <p class="fonte">Fonte: <a href="https://ewastemonitor.info/the-global-e-waste-monitor-2024/" target="_blank" rel="noopener">Global E-waste Monitor 2024</a>, da ONU.</p>
+    <div class="falas">
+      <figure><blockquote>“Troquei a bateria na mesa da cozinha, com o café ainda quente.”</blockquote><figcaption>Jussara Prado, professora em Recife. Depoimento de exemplo.</figcaption></figure>
+      <figure><blockquote>“Atendo caixa colada toda semana. Esta eu abri sem quebrar nada.”</blockquote><figcaption>Edmilson Rocha, técnico de som em Contagem. Depoimento de exemplo.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="detalhes" aria-labelledby="t6">
+    <h2 id="t6">Pensada para durar mais que a bateria</h2>
+    <div class="bento">
+      <article class="carta c1"><i class="luz"></i>
+        <div><h3>Cada peça tem código e preço</h3><p>Você compra uma, e ela chega pelo correio.</p></div>
+        <table><caption style="position:absolute;clip-path:inset(50%)">Preço das peças</caption>
+          <tbody>
+            <tr><th scope="row">Bateria</th><td>RM-07</td><td>R$ 89</td></tr>
+            <tr><th scope="row">Cone</th><td>RM-03</td><td>R$ 64</td></tr>
+            <tr><th scope="row">Placa</th><td>RM-06</td><td>R$ 119</td></tr>
+            <tr><th scope="row">Grade</th><td>RM-01</td><td>R$ 39</td></tr>
+            <tr><th scope="row">Alça</th><td>RM-09</td><td>R$ 28</td></tr>
+          </tbody></table>
+      </article>
+      <article class="carta c2"><i class="trama"></i><i class="luz"></i>
+        <div><h3>Cone de aramida</h3><p>É a fibra usada em coletes à prova de bala. Aqui, ela segura o grave sem deformar.</p></div>
+      </article>
+      <article class="carta c3"><i class="luz"></i>
+        <div class="horas" id="horas" aria-hidden="true"></div>
+        <div><h3>18 horas de música</h3><p>É quase a viagem inteira de ônibus de São Paulo a Porto Alegre.</p></div>
+      </article>
+      <article class="carta c4"><i class="luz"></i>
+        <svg viewBox="0 0 240 90" aria-hidden="true"><path d="M20 68V30q0-12 12-12h186" stroke-width="13"/><path d="M20 68V30q0-12 12-12h186" stroke="#e6eae8" stroke-width="9"/><path d="M34 18h184" stroke-width="1.5"/></svg>
+        <div><h3>Uma chave só</h3><p>Hexagonal, de 3 mm. Se perder, qualquer loja de ferragens tem.</p></div>
+      </article>
+      <article class="carta c5"><i class="luz"></i>
+        <div><h3>O manual fica na tampa</h3><p>O desenho das nove peças vem gravado por dentro. Você abre a caixa e já vê a ordem.</p></div>
+        <svg viewBox="0 0 420 190" aria-hidden="true" id="desenho"></svg>
+      </article>
+    </div>
+  </section>
+
+  <section id="reservar" aria-labelledby="t7">
+    <div class="fixo">
+      <img class="foto" data-pose="fim" width="1600" height="900" loading="lazy" alt="A caixa de som montada de novo, de frente.">
+      <div class="fim">
+        <h2 id="t7">Uma caixa só, por muitos anos.</h2>
+        <p>R$ 890, com a chave e um jogo de parafusos reserva.</p>
+        <a class="botao" data-ima href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20reservar%20uma%20caixa%20de%20som." target="_blank" rel="noopener"><span>Reservar a minha</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><p>Remonta é uma marca fictícia. O produto, os preços e os depoimentos são exemplos. Os números de lixo eletrônico são reais.</p><a class="link" href="#abertura">Voltar ao começo</a></footer>
+<div class="grao" aria-hidden="true"></div>
+<div class="mira" aria-hidden="true"><i></i></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const mq = q => matchMedia(q).matches;
+const temGsap = !!(window.gsap && window.ScrollTrigger && window.Lenis);
+const parado = mq('(prefers-reduced-motion: reduce)') || !temGsap;
+const dedo = !mq('(hover: hover) and (pointer: fine)');
+const estreito = () => innerWidth <= 820;
+const limita = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const suave = t => t * t * (3 - 2 * t);
+const faixa = (v, a, b) => suave(limita((v - a) / (b - a)));
+if (parado) document.documentElement.classList.add('parado');
+
+/* ---------- desenhos simples ---------- */
+$('#horas').innerHTML = '<i></i>'.repeat(18);
+$('#desenho').innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => {
+  const x = 12 + i * 42, d = `M${x} 52l44-26q8-4 8 5v88q0 8-7 12l-44 26q-8 4-8-5V64q0-8 7-12z`;
+  const e = `<ellipse cx="${x + 23}" cy="92" rx="${i < 4 ? 15 : 8}" ry="${i < 4 ? 32 : 16}" transform="rotate(9 ${x + 23} 92)"/>`;
+  return `<path d="${d}" fill="#bcc7c2"/>${i === 8 ? '' : e}`;
+}).join('') + '<path d="M14 172h392" stroke-dasharray="2 8"/>';
+
+/* ---------- estado do objeto: um quadro-chave por momento da história ---------- */
+// x,y: posição na tela (-1 a 1) · s: escala · e: peças separadas · t: tampa e parafusos · bv/bn: bateria velha/nova fora · l: luz · p: cone tocando
+const base = { x: 0, y: 0, s: 1.6, rx: .16, ry: -.55, rz: 0, e: 0, t: 0, bv: 0, bn: 1, l: 1, p: 0 };
+const poses = {
+  largo: {
+    inicio: { x: .4, y: .06, s: 1.78, rx: .2, ry: -.62, rz: .05, p: 1 },
+    meio: { x: .36, y: .02, s: 1.7, rx: .12, ry: -1.25, rz: 0, l: .5 },
+    escuro: { x: .56, y: 0, s: 1.62, rx: .1, ry: -2.2, l: .26 },
+    escuro2: { x: .66, y: -.04, s: 1.62, rx: .16, ry: -2.75, l: .2 },
+    volta: { x: .1, y: -.02, s: 1.5, rx: .2, ry: -1.5, l: 1 },
+    aberta: { x: .02, y: -.02, s: 1.2, rx: .24, ry: -.98, e: 1 },
+    aberta2: { x: .02, y: -.02, s: 1.2, rx: .3, ry: -.84, e: 1 },
+    costas: { x: .46, y: 0, s: 1.5, rx: .2, ry: -2.55 },
+    fim: { x: .47, y: -.03, s: 1.72, rx: .1, ry: -6.68, bv: 1, bn: 0, p: 1 }
+  },
+  estreito: {
+    inicio: { y: .34, s: 1.2, rx: .2, ry: -.6, rz: .05, p: 1 },
+    meio: { y: .3, s: 1.1, rx: .12, ry: -1.25, l: .4 },
+    escuro: { y: .62, s: .8, rx: .1, ry: -2.2, l: .26 },
+    escuro2: { y: .62, s: .8, rx: .16, ry: -2.75, l: .2 },
+    volta: { y: 0, s: 1, rx: 0, ry: -1.2, l: 1 },
+    aberta: { x: -.24, y: -.06, s: .67, rx: -1.02, ry: -.3, e: 1 },
+    aberta2: { x: -.24, y: -.06, s: .67, rx: -.94, ry: -.42, e: 1 },
+    costas: { y: .26, s: 1.08, rx: .2, ry: -2.6 },
+    fim: { y: .36, s: 1.2, rx: .1, ry: -6.68, bv: 1, bn: 0, p: 1 }
+  }
+};
+const pose = (nome, extra) => ({ ...base, ...poses[estreito() ? 'estreito' : 'largo'][nome], ...extra });
+const P = pose('inicio');
+let quadros = [];
+function interpola(y) {
+  if (!quadros.length) return;
+  let i = quadros.findIndex(q => q[0] > y);
+  if (i === 0) return Object.assign(P, quadros[0][1]);
+  if (i < 0) return Object.assign(P, quadros.at(-1)[1]);
+  const [ya, a] = quadros[i - 1], [yb, b] = quadros[i], k = suave(limita((y - ya) / Math.max(1, yb - ya)));
+  for (const c in base) P[c] = a[c] + (b[c] - a[c]) * k;
+}
+
+/* ---------- história ligada ao scroll ---------- */
+let lenis, cobre = null, sol = null;
+if (!parado) {
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  lenis = new Lenis({ lerp: .11, anchors: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+
+  // cada palavra vira um trecho com opacidade própria; o texto continua sendo texto
+  $$('.frases p').forEach(p => { p.innerHTML = p.textContent.split(' ').map(w => `<span>${w}</span>`).join(' '); });
+
+  const mm = gsap.matchMedia();
+  mm.add({ largo: '(min-width: 821px)', estreito: '(max-width: 820px)' }, ({ conditions: { largo } }) => {
+    const seda = (alvo, extra) => gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: alvo, start: 'top top', end: 'bottom bottom', scrub: true, ...extra } });
+
+    gsap.set('.frases span', { opacity: .13 }); gsap.set('.virada-t', { autoAlpha: 0, yPercent: 24 }); gsap.set('.virada-p', { autoAlpha: 0, yPercent: 40 });
+
+    // 1. o texto sai antes de a luz apagar
+    const a = seda('#abertura')
+      .to('.abre-texto', { yPercent: -22, autoAlpha: 0, duration: .42, ease: 'power1.in' }, .06)
+      .to('.topo', { autoAlpha: 0, duration: .2 }, .2)
+      .to('#noite', { opacity: 1, duration: .4 }, .5).to({}, { duration: .1 });
+
+    // 2. palavra por palavra
+    const b = seda('#problema')
+      .to('.frases span', { opacity: 1, stagger: .5, duration: 1 }, 1)
+      .to('.frases', { autoAlpha: 0, yPercent: -8, duration: 2.4 }, '+=2');
+
+    // 3. a luz volta e a caixa se abre
+    const c = seda('#virada')
+      .to('#noite', { opacity: 0, duration: .16 }, 0)
+      .to('.virada-t', { autoAlpha: 1, yPercent: 0, duration: .1, ease: 'power2.out' }, .13)
+      .to('.virada-p', { autoAlpha: 1, yPercent: 0, duration: .1, ease: 'power2.out' }, .62)
+      .to(['.virada-t', '.virada-p'], { autoAlpha: 0, duration: .08 }, .92);
+
+    // 4. três passos: em fila no computador, empilhados no celular
+    let d;
+    if (largo) {
+      d = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#como', start: 'top top', end: () => '+=' + innerHeight * 3.4, pin: true, scrub: true, invalidateOnRefresh: true } });
+      const m = $$('.marcha i');
+      d.to(m[0], { '--v': 1, duration: .33 }, 0).to(m[1], { '--v': 1, duration: .33 }, .33).to(m[2], { '--v': 1, duration: .34 }, .66)
+        .to('.trilho', { xPercent: -100 / 3, duration: .1, ease: 'power2.inOut' }, .29)
+        .to('.trilho', { xPercent: -200 / 3, duration: .1, ease: 'power2.inOut' }, .62);
+    } else {
+      d = seda('#como');
+      d.to({}, { duration: 1 });
+      $$('.passo').forEach(p => gsap.fromTo(p.children, { opacity: 1 }, { opacity: 0, ease: 'none', scrollTrigger: { trigger: p.lastElementChild, start: 'bottom 86%', end: 'bottom 72%', scrub: true } }));
+      gsap.to('.como-topo', { opacity: 0, scrollTrigger: { trigger: '.como-topo', start: 'top 24%', end: 'top 0%', scrub: true } });
+    }
+
+    // 5. números
+    $$('[data-conta]').forEach(el => {
+      const fim = +el.dataset.conta, casas = +(el.dataset.casas || 0), o = { v: 0 };
+      const mostra = () => { el.textContent = o.v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas }); };
+      gsap.to(o, { v: fim, duration: 1.5, ease: 'expo.out', onUpdate: mostra, onStart: mostra, scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
+    });
+    gsap.fromTo('.falas figure', { yPercent: i => 26 + i * 34 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.falas', start: 'top bottom', end: 'top 45%', scrub: true } });
+
+    // 6. as cartas chegam de alturas diferentes
+    if (largo) gsap.fromTo('.carta', { y: i => [40, 130, 190, 60, 140][i] }, { y: 0, ease: 'none', clearProps: 'transform', scrollTrigger: { trigger: '.bento', start: 'top bottom', end: 'top 30%', scrub: true } });
+
+    cobre = ScrollTrigger.create({ trigger: '#prova', start: 'top top', endTrigger: '#detalhes', end: 'bottom bottom' });
+    const f = ScrollTrigger.create({ trigger: '#reservar', start: 'top bottom', end: 'bottom bottom' });
+    sol = $('#sol');
+    gsap.to('.leitura i', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+
+    const monta = () => {
+      const em = (t, k) => { const s = t.scrollTrigger || t; return s.start + (s.end - s.start) * k; };
+      // no celular o texto sobe junto com a página, então a troca espera o segundo passo aparecer
+      const h = largo ? [.04, .27, .36, .48, .62, .68, .84] : [.02, .19, .46, .56, .68, .74, .88];
+      quadros = [
+        [em(a, 0), pose('inicio')], [em(a, .55), pose('meio')], [em(a, 1), pose('escuro')],
+        [em(b, 1), pose('escuro2')],
+        [em(c, .2), pose('volta')], [em(c, .62), pose('aberta')], [em(c, .95), pose('aberta2')],
+        [em(d, h[0]), pose('costas')],
+        [em(d, h[1]), pose('costas', { t: 1 })], [em(d, h[2]), pose('costas', { t: 1, ry: pose('costas').ry - .12 })],
+        [em(d, h[3]), pose('costas', { t: 1, bv: 1, ry: pose('costas').ry - .2 })],
+        [em(d, h[4]), pose('costas', { t: 1, bv: 1, bn: 0, ry: pose('costas').ry - .2 })], [em(d, h[5]), pose('costas', { t: 1, bv: 1, bn: 0, ry: pose('costas').ry - .2 })],
+        [em(d, h[6]), pose('costas', { bv: 1, bn: 0, ry: pose('costas').ry - .3 })],
+        [em(d, 1), pose('costas', { bv: 1, bn: 0, p: 1, ry: -5.7 })],
+        [em(f, 0), pose('fim', { ry: -5.4, s: pose('fim').s * .8 })], [em(f, .72), pose('fim')]
+      ];
+    };
+    ScrollTrigger.addEventListener('refresh', monta); monta();
+    return () => ScrollTrigger.removeEventListener('refresh', monta);
+  });
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+}
+
+/* ---------- pequenas interações ---------- */
+const rato = { x: 0, y: 0, v: 0 };
+if (!dedo && !parado) {
+  const mira = $('.mira'), mx = gsap.quickTo(mira, 'x', { duration: .28, ease: 'power3' }), my = gsap.quickTo(mira, 'y', { duration: .28, ease: 'power3' });
+  addEventListener('pointermove', e => {
+    const nx = e.clientX / innerWidth * 2 - 1, ny = e.clientY / innerHeight * 2 - 1;
+    rato.v = Math.min(1, rato.v + Math.hypot(nx - rato.x, ny - rato.y) * .8); rato.x = nx; rato.y = ny;
+    if (!mira.style.opacity) { gsap.set(mira, { x: e.clientX, y: e.clientY }); mira.style.opacity = 1; }
+    mx(e.clientX); my(e.clientY);
+    mira.classList.toggle('sobre', !!e.target.closest?.('a,button'));
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { mira.style.opacity = ''; });
+
+  $$('[data-ima]').forEach(el => {
+    const x = gsap.quickTo(el, 'x', { duration: .3, ease: 'power3' }), y = gsap.quickTo(el, 'y', { duration: .3, ease: 'power3' });
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .22); y((e.clientY - r.top - r.height / 2) * .3); });
+    el.addEventListener('pointerleave', () => { x(0); y(0); });
+  });
+
+  // o brilho e a inclinação só são ligados quando as cartas chegam perto da tela
+  new IntersectionObserver((es, ob) => {
+    if (!es[0].isIntersecting) return; ob.disconnect();
+    $$('.carta').forEach(c => {
+      const luz = $('.luz', c);
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        luz.style.transform = `translate(${x}px,${y}px)`;
+        c.style.transform = `rotateX(${(.5 - y / r.height) * 4}deg) rotateY(${(x / r.width - .5) * 5}deg)`;
+      });
+      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    });
+  }, { rootMargin: '300px' }).observe($('.bento'));
+}
+
+/* ---------- a caixa de som ---------- */
+async function caixa() {
+  const [T, { toCreasedNormals }] = await Promise.all([import('three'), import('three/addons/utils/BufferGeometryUtils.js')]);
+  const tela = $('#palco'), celular = estreito();
+  const r = new T.WebGLRenderer({ canvas: tela, antialias: true, alpha: true, preserveDrawingBuffer: parado, powerPreference: 'high-performance' });
+  r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = 1.05;
+  r.shadowMap.enabled = !celular; r.shadowMap.type = T.PCFSoftShadowMap;
+  const cena = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, .1, 60); cam.position.z = 15;
+
+  // estúdio: painéis de luz que aparecem refletidos no metal
+  const est = new T.Scene(); 
+  const ceu = new T.SphereGeometry(20, 32, 24), cc = [], pos = ceu.attributes.position;
+  for (let i = 0; i < pos.count; i++) { const k = .1 + 1.15 * Math.pow(limita((pos.getY(i) + pos.getX(i) * -.45) / 40 + .5), 2.2); cc.push(k, k * 1.02, k); }
+  ceu.setAttribute('color', new T.Float32BufferAttribute(cc, 3)); est.add(new T.Mesh(ceu, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
+  const painel = (cor, x, y, z, w, h) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(cor, cor, cor * .98), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); est.add(m); };
+  painel(9, 0, 9, 2, 11, 5); painel(7, -9, 2, 3, 3, 10); painel(4, 9, 1, 5, 2.4, 9); painel(2.6, 1, 0, 12, 9, 6); painel(5, 5, 3, -9, 7, 3); painel(.8, 0, -9, 0, 12, 12);
+  const pm = new T.PMREMGenerator(r), amb = pm.fromScene(est, .035); cena.environment = amb.texture; pm.dispose();
+  est.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
+  const chave = new T.DirectionalLight(0xfffaf0, 2.1); chave.position.set(-4, 7, 7); chave.castShadow = !celular;
+  chave.shadow.mapSize.set(1024, 1024); chave.shadow.radius = 6; chave.shadow.bias = -.0006; chave.shadow.normalBias = .03;
+  Object.assign(chave.shadow.camera, { left: -7, right: 7, top: 6, bottom: -6, near: 1, far: 24 });
+  const contra = new T.DirectionalLight(0xdfeee8, 1.3); contra.position.set(5, 3, -6);
+  cena.add(chave, contra);
+
+  // trama da aramida desenhada na hora, na cor de destaque da página
+  const destaque = getComputedStyle(document.documentElement).getPropertyValue('--amarelo').trim(), tom = k => '#' + new T.Color(destaque).multiplyScalar(k).getHexString();
+  const tc = document.createElement('canvas'); tc.width = tc.height = 64; const g = tc.getContext('2d');
+  g.fillStyle = destaque; g.fillRect(0, 0, 64, 64);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const v = (i + j) % 2, gr = v ? g.createLinearGradient(i * 16, 0, i * 16 + 16, 0) : g.createLinearGradient(0, j * 16, 0, j * 16 + 16); gr.addColorStop(0, tom(.4)); gr.addColorStop(.5, tom(v ? 1.3 : .88)); gr.addColorStop(1, tom(.4)); g.fillStyle = gr; g.fillRect(i * 16, j * 16, 16, 16); }
+  const trama = new T.CanvasTexture(tc); trama.colorSpace = T.SRGBColorSpace; trama.wrapS = trama.wrapT = T.RepeatWrapping; trama.repeat.set(26, 5); trama.anisotropy = 8;
+
+  const M = (color, metalness, roughness, x) => new T.MeshPhysicalMaterial({ color, metalness, roughness, ...x });
+  const mat = {
+    verde: M('#1d4a3b', .55, .42), verde2: M('#12342a', .4, .6), alu: M('#cfd4d3', 1, .3), aco: M('#6d7573', 1, .36), escuro: M('#1a1e1d', .2, .55, { side: T.DoubleSide }),
+    cone: M('#ffffff', 0, .58, { map: trama, side: T.DoubleSide, clearcoat: .25, clearcoatRoughness: .4 }), borracha: M('#151918', 0, .7, { side: T.DoubleSide }),
+    cobre: M('#c9793a', 1, .32), pcb: M('#0f4d3a', .1, .5), chip: M('#141716', .1, .4), amarelo: M(destaque, .05, .45), cinza: M('#8b9391', .1, .6)
+  };
+  const quadrado = (l, c) => { const s = new T.Shape(), h = l / 2; s.moveTo(-h + c, -h); s.lineTo(h - c, -h); s.quadraticCurveTo(h, -h, h, -h + c); s.lineTo(h, h - c); s.quadraticCurveTo(h, h, h - c, h); s.lineTo(-h + c, h); s.quadraticCurveTo(-h, h, -h, h - c); s.lineTo(-h, -h + c); s.quadraticCurveTo(-h, -h, -h + c, -h); return s; };
+  const extruda = (s, d, b = .03) => { const e = new T.ExtrudeGeometry(s, { depth: d - b * 2, bevelSize: b, bevelThickness: b, bevelSegments: 4, curveSegments: celular ? 22 : 28 }); e.translate(0, 0, -(d - b * 2) / 2); const liso = toCreasedNormals(e, .15); e.dispose(); return liso; };
+  const malha = (geo, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = !celular; return o; };
+  const cil = (r1, r2, h, n = 48) => new T.CylinderGeometry(r1, r2, h, n).rotateX(Math.PI / 2);
+  const seg = celular ? 48 : 96;
+  const giro = (pts, n = seg) => new T.LatheGeometry(pts.map(p => new T.Vector2(...p)), n).rotateX(Math.PI / 2);
+
+  const obj = new T.Group(); cena.add(obj);
+  // [nome, posição montada em z, deslocamento aberto em z]
+  const pecas = [['Grade', .87, 3.5], ['Moldura', .79, 2.75], ['Cone', .5, 2.05], ['Ímã', -.05, 1.46], ['Corpo', 0, -.1], ['Alça', 0, -.1], ['Placa', -.26, -1.34], ['Bateria', -.5, -2.0], ['Tampa', -.79, -2.75]]
+    .map(([nome, z, d]) => { const o = new T.Group(); o.position.z = z; obj.add(o); return { nome, z, d, o }; });
+  const pc = Object.fromEntries(pecas.map(p => [p.nome, p.o]));
+
+  [.2, .4, .6, .8].forEach(q => pc['Grade'].add(malha(new T.TorusGeometry(q, .017, 10, seg), mat.alu, 0, 0, .07 * (1 - q * q))));
+  pc['Grade'].add(malha(new T.TorusGeometry(.96, .035, 14, seg), mat.alu));
+  for (let i = 0; i < 3; i++) { const b = malha(new T.CapsuleGeometry(.015, 1.88, 4, 10), mat.alu, 0, 0, .035); b.rotation.z = i * Math.PI / 3 + Math.PI / 6; pc['Grade'].add(b); }
+
+  const mol = quadrado(2.34, .5), furo = new T.Path(); furo.absarc(0, 0, .97, 0, Math.PI * 2, true); mol.holes.push(furo);
+  pc['Moldura'].add(malha(extruda(mol, .13, .035), mat.alu));
+
+  const movel = new T.Group(); pc['Cone'].add(movel);
+  movel.add(malha(giro([[.26, -.17], [.4, -.1], [.56, -.01], [.68, .075], [.76, .14]]), mat.cone));
+  movel.add(malha(giro([[0, -.06], [.09, -.068], [.17, -.095], [.24, -.14], [.27, -.18]]), mat.escuro));
+  movel.add(malha(giro([[.75, .135], [.78, .175], [.82, .195], [.87, .18], [.9, .13]]), mat.borracha));
+  pc['Cone'].add(malha(new T.TorusGeometry(.92, .035, 10, seg), mat.aco, 0, 0, .12));
+  const cesto = giro([[.93, .1], [.86, .02], [.52, -.27], [.4, -.3]]); pc['Cone'].add(malha(cesto, mat.escuro));
+
+  pc['Ímã'].add(malha(cil(.5, .5, .2, seg), mat.aco), malha(cil(.56, .56, .05, seg), mat.alu, 0, 0, .12), malha(cil(.21, .21, .17, seg), mat.cobre, 0, 0, .22));
+  for (let i = 0; i < 6; i++) pc['Ímã'].add(malha(new T.TorusGeometry(.215, .012, 6, 48), mat.cobre, 0, 0, .165 + i * .024));
+
+  const cor = quadrado(2.4, .52), dentro = quadrado(2.12, .4); cor.holes.push(new T.Path(dentro.getPoints(16).reverse()));
+  pc['Corpo'].add(malha(extruda(cor, 1.44, .04), mat.verde));
+  [-1, 1].forEach(l => pc['Corpo'].add(malha(new T.CylinderGeometry(.11, .11, .1, 32), mat.alu, l * .62, 1.23, 0)));
+
+  const arco = new T.CatmullRomCurve3([[-.62, 1.26], [-.6, 1.5], [-.38, 1.66], [0, 1.7], [.38, 1.66], [.6, 1.5], [.62, 1.26]].map(([x, y]) => new T.Vector3(x, y, 0)));
+  const alca = new T.TubeGeometry(arco, 60, .075, 14).scale(1, 1, 1.9); pc['Alça'].add(malha(alca, mat.escuro));
+
+  pc['Placa'].add(malha(extruda(quadrado(1.72, .12), .05, .01), mat.pcb));
+  [[-.4, .35, .42, .42], [.35, .42, .3, .2], [.42, -.1, .36, .5], [-.35, -.4, .5, .26], [.2, -.58, .22, .14]].forEach(([x, y, w, h]) => pc['Placa'].add(malha(new T.BoxGeometry(w, h, .08), mat.chip, x, y, -.06)));
+  [[-.72, -.05], [-.72, .15], [.05, .1], [.05, -.15], [.7, .7]].forEach(([x, y]) => pc['Placa'].add(malha(cil(.06, .06, .14, 20), mat.alu, x, y, -.09)));
+
+  const bateria = m => { const b = new T.Group(); b.add(malha(extruda(quadrado(1.5, .14), .06, .015), mat.escuro, 0, 0, .13)); [-.4, 0, .4].forEach(y => { const c = malha(new T.CylinderGeometry(.18, .18, 1.2, 32).rotateZ(Math.PI / 2), m, 0, y); const p = malha(new T.CylinderGeometry(.1, .1, .07, 24).rotateZ(Math.PI / 2), mat.alu, .63, y); b.add(c, p); }); return b; };
+  const velha = bateria(mat.cinza), nova = bateria(mat.amarelo); pc['Bateria'].add(velha, nova);
+
+  pc['Tampa'].add(malha(extruda(quadrado(2.34, .5), .13, .035), mat.alu), malha(extruda(quadrado(1.5, .3), .03, .008), mat.verde2, 0, 0, -.07));
+  const parafusos = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => { const p = new T.Group(); p.add(malha(cil(.1, .1, .07, 32), mat.aco, 0, 0, -.03), malha(cil(.05, .05, .02, 6), mat.escuro, 0, 0, -.066), malha(cil(.045, .03, .34, 14), mat.aco, 0, 0, .17)); p.position.set(x * .88, y * .88, -.09); pc['Tampa'].add(p); return p; });
+
+  // etiquetas em HTML que acompanham as peças; os parafusos entram como décima etiqueta
+  const caixaEt = $('#etiquetas');
+  const lugar = { 'Grade': [1, 1], 'Moldura': [-1, 1.2], 'Cone': [1, .97], 'Ímã': [-1, .6], 'Corpo': [-1, 1.28], 'Alça': [1, .1], 'Placa': [1, 1.05], 'Bateria': [-1, .85], 'Tampa': [1, 1.2], '4 parafusos': [-1, .14] };
+  const ets = [...pecas, { nome: '4 parafusos', o: parafusos[1] }].map(p => { const [lado, raio] = lugar[p.nome], d = document.createElement('div'); d.className = 'etiqueta' + (lado < 0 ? ' baixo' : ''); d.innerHTML = `<span>${p.nome}</span>`; caixaEt.append(d); return { d, p, lado, raio }; });
+
+  const v = new T.Vector3(); let L = 1, A = 1, meiaL = 1, meiaA = 1;
+  function mede(w = tela.clientWidth, h = tela.clientHeight, dpr = Math.min(devicePixelRatio, estreito() ? 1.5 : 1.75)) {
+    L = w; A = h; r.setPixelRatio(dpr); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    meiaA = Math.tan(cam.fov * Math.PI / 360) * cam.position.z; meiaL = meiaA * cam.aspect;
+  }
+  const olho = { x: 0, y: 0 };
+  function aplica(S, t = 0) {
+    const cabe = estreito() ? Math.min(1, cam.aspect / .5) : Math.min(1, cam.aspect / 1.5);
+    obj.scale.setScalar(S.s * cabe);
+    obj.position.set(S.x * meiaL, S.y * meiaA + Math.sin(t * .9) * .045 * (1 - S.e), 0);
+    obj.rotation.set(S.rx + olho.y * .2, S.ry + olho.x * .32, S.rz);
+    // as peças da frente saem primeiro; as de trás vêm logo depois
+    pecas.forEach((p, i) => { const k = faixa(S.e, i * .035, .68 + i * .035); p.o.position.z = p.z + p.d * k; });
+    pc['Alça'].position.y = faixa(S.e, .3, 1) * .34;
+    const ab = Math.max(S.t, 0), par = Math.max(faixa(ab, 0, .5), faixa(S.e, .1, .75)), sai = faixa(ab, .38, 1);
+    parafusos.forEach((p, i) => { const k = faixa(par, i * .1, .7 + i * .1); p.position.z = -.09 - k * .62; p.rotation.z = -k * 9; });
+    pc['Tampa'].position.z -= sai * 1.25; pc['Tampa'].position.x = sai * (estreito() ? 5 : 1.5); pc['Tampa'].position.y = estreito() ? 0 : -sai * sai * 4.4; pc['Tampa'].rotation.y = sai * .5; pc['Tampa'].rotation.x = -sai * .5;
+    [[velha, S.bv, -1], [nova, S.bn, 1]].forEach(([b, k, lado]) => { const z = faixa(k, 0, .45), y = faixa(k, .35, 1); b.visible = k < .995; b.position.set(estreito() ? -y * 5 : 0, estreito() ? 0 : lado * y * 5.4, -z * 1.35); b.rotation.set(lado * y * .7, 0, y * .5); });
+    movel.position.z = S.p * (Math.sin(t * 7.4) * .012 + Math.sin(t * 3.1) * .01) + rato.v * S.p * Math.sin(t * 34) * .022;
+    cena.environmentIntensity = .95 * S.l; chave.intensity = 2.1 * S.l * S.l; contra.intensity = .35 + .95 * S.l;
+  }
+  function etiqueta(S) {
+    const op = faixa(S.e, .8, .98); if (!op && !etiqueta.on) return; etiqueta.on = op > 0;
+    const m = estreito(); obj.updateMatrixWorld(true);
+    ets.forEach(({ d, p, lado, raio }) => {
+      p.o.localToWorld(v.set(0, p.nome === 'Alça' ? (m ? .95 : 1.7) : 0, 0));
+      if (m) v.x = obj.position.x + 1.5 * obj.scale.x; else v.y += lado * raio * obj.scale.y;
+      v.project(cam);
+      d.style.transform = `translate(${(v.x * .5 + .5) * L}px,${(-v.y * .5 + .5) * A}px)`; d.style.opacity = m && p.nome === '4 parafusos' ? 0 : op;
+    });
+  }
+
+  if (parado) { // três fotos paradas no lugar da animação
+    mede(1600, 900, 1);
+    for (const img of $$('.foto')) { aplica({ ...base, ...poses.largo[img.dataset.pose], x: 0, y: 0, ry: poses.largo[img.dataset.pose].ry }); r.render(cena, cam); img.src = tela.toDataURL('image/webp', .9); }
+    limpa(); return;
+  }
+
+  mede(); let ant = 0, tempo = 0, vivo = true;
+  addEventListener('resize', () => { if (tela.clientWidth !== L || Math.abs(tela.clientHeight - A) > 90 || !estreito()) mede(); }, { passive: true });
+  function quadro(ms) {
+    const dt = Math.min(.05, (ms - ant) / 1000 || 0); ant = ms; tempo += dt;
+    const y = lenis.scroll, coberto = cobre && y > cobre.start && y < cobre.end;
+    if (cobre) sol.style.opacity = y > cobre.start ? 1 : 0;
+    if (coberto) return;                        // nada do 3D aparece aqui, então não gasta bateria
+    const k = 1 - Math.exp(-5 * dt); olho.x += (rato.x - olho.x) * k; olho.y += (rato.y - olho.y) * k; rato.v *= Math.exp(-3 * dt);
+    interpola(y); aplica(P, tempo); etiqueta(P); r.render(cena, cam);
+  }
+  await r.compileAsync(cena, cam);
+  r.setAnimationLoop(quadro); tela.classList.add('pronto');
+  tela.addEventListener('webglcontextlost', e => { e.preventDefault(); r.setAnimationLoop(null); tela.classList.remove('pronto'); });
+  tela.addEventListener('webglcontextrestored', () => { r.setAnimationLoop(quadro); tela.classList.add('pronto'); });
+  addEventListener('pagehide', e => { if (!e.persisted) limpa(); });
+
+  function limpa() {
+    if (!limpa.feito) limpa.feito = true; else return;
+    r.setAnimationLoop(null);
+    cena.traverse(o => o.geometry?.dispose()); Object.values(mat).forEach(m => m.dispose()); trama.dispose(); amb.dispose(); chave.shadow.map?.dispose(); r.dispose(); r.forceContextLoss();
+  }
+}
+caixa().catch(e => console.warn('A cena 3D não abriu; a página segue só com o texto.', e));
+</script>
+</body>
+</html>

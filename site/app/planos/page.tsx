@@ -26,7 +26,7 @@ const PERGUNTAS = [
   ['Preciso assinar alguma ferramenta de IA?', 'Sim. O prompt é um pedido escrito, e quem constrói o site é a IA. Nós testamos no Claude Code, que é contratado à parte, direto com a Anthropic.'],
   ['Funciona em outra ferramenta?', 'O prompt é um texto comum e pode ser colado em outras ferramentas que criam arquivos. Como só testamos no Claude Code, não garantimos o mesmo resultado nas demais.'],
   ['Preciso saber programar?', 'Não para criar o site: você cola o texto e abre o arquivo que a IA entrega. Para colocar no ar, você vai precisar de uma hospedagem, e a própria IA pode orientar esse passo.'],
-  ['O site vai sair igual ao da loja?', 'Muito parecido, mas não idêntico. A IA cria um site novo a cada vez, então detalhes mudam. Os exemplos da loja foram feitos com os próprios prompts, sem retoque à mão.'],
+  ['O site vai sair igual ao da loja?', 'Muito parecido, mas não idêntico. A IA cria um site novo a cada vez, então detalhes mudam. Os exemplos da loja foram feitos com os próprios prompts, sem retoque à mão. A exceção é o Remonta, feito antes do prompt.'],
   ['Posso usar em site de cliente?', 'Pode, em quantos projetos quiser. Só não é permitido revender ou distribuir o prompt.'],
   ['O que significa “em breve”?', 'São itens que você já vê na loja, mas cujo prompt ainda não está pronto. Quem tem a coleção recebe cada um quando ficar pronto, sem pagar de novo.'],
   ['E se eu me arrepender?', 'Você tem sete dias depois da compra para desistir e receber o dinheiro de volta.'],

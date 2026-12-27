@@ -1,3 +1,4 @@
+// HOSTS: endereços extras que o prompt permite, separados por vírgula
 // Uso: TITULO="texto do h1" ALVO=caminho/index.html node --test testes/conferir.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,7 +15,7 @@ test('português e um único h1 exato', () => {
 });
 test('até 200 KB', () => assert.ok(Buffer.byteLength(html) <= 200 * 1024));
 test('só endereços permitidos', () => {
-  const ok = ['fonts.googleapis.com', 'fonts.gstatic.com', 'wa.me', 'www.w3.org'];
+  const ok = ['fonts.googleapis.com', 'fonts.gstatic.com', 'wa.me', 'www.w3.org', ...(process.env.HOSTS ?? '').split(',')];
   const hosts = [...html.matchAll(/https?:\/\/([^\/"'\s)]+)/g)].map(m => m[1]);
   assert.deepEqual(hosts.filter(h => !ok.includes(h)), []);
 });
