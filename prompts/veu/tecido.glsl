@@ -9,7 +9,7 @@ uniform float Q;     // 1 = quadro parado, com o fio do tecido; 0 = em movimento
 float h(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * f * (f * (f * 6. - 15.) + 10.);
   return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }
-float vinco(float x, float a){ return pow(.5 + .5 * cos(6.2832 * x), a); }   // dobra macia; a maior = crista mais fina
+float vinco(float x, float a){ return pow(max(.5 + .5 * cos(6.2832 * x), 0.), a); }   // dobra macia; a maior = crista mais fina
 
 float mao(vec2 p){                         // a mão passando por baixo do pano
   float s = 0.;
@@ -41,7 +41,7 @@ vec3 cor(vec2 px){
   vec3 cl = mix(C, vec3(1., .95, .90), .52);
   vec3 seda = C * (.10 + .95 * dif) * oc + (cl * .62 * br + mix(C, cl, .3) * .22 * br2) * oc;
   // veludo: escuro de frente, aceso na borda da dobra
-  float pelo = pow(1. - nv, 1.6), gr = Q > .5 ? n(px * .55) : .5;
+  float pelo = pow(max(1. - nv, 0.), 1.6), gr = Q > .5 ? n(px * .55) : .5;
   vec3 vel = C * (.05 + .30 * dif) * oc + mix(C, vec3(1., .80, .74), .10) * pelo * (.6 + 2.3 * dif) * (.88 + .24 * gr) * oc;
   // linho: fosco, com o fio aparente
   vec2 u = (p + g * .012) * 230.; float fio = Q > .5 ? n(vec2(u.x, u.y * .07)) + n(vec2(u.x * .07, u.y)) - 1. : 0.;

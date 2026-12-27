@@ -8,14 +8,13 @@ O nome na tela, **Acervo Prompts**, é provisório. Ele fica em um lugar só: `M
 
 | Parte | Situação |
 |---|---|
-| Página inicial da loja | Pronta, no computador e no celular |
+| Página inicial, `/loja/` e `/planos/` | Prontas, no computador e no celular |
 | Totalidade (festival e eclipse), grátis | Pronto: prompt, site gerado e página com formulário e botão de copiar |
-| Elo (joalheria) e Vão (arquitetura), pagos | Prontos: prompt, site gerado e página que mostra só o começo do prompt |
-| Cimo (roupa de frio) e Véu (moda autoral) | Cena e prompt escritos. Os sites gerados ainda não foram conferidos e não estão na loja |
+| Elo (joalheria), Vão (arquitetura), Cimo (roupa de frio) e Véu (moda autoral), pagos | Prontos: prompt, site gerado e página que mostra só o começo do prompt |
 | Comparador, na página inicial | Pronto: pedido comum de um lado, Totalidade do outro |
 | Personalizar antes de copiar | Pronto: na página do item grátis e no arquivo entregue ao comprador |
 | Outros 7 sites, 4 componentes, 4 aberturas e 5 texturas | Só a miniatura. Os prompts ainda não foram escritos |
-| Pagamento e login | Não existem. "Quero a coleção" só mostra um aviso |
+| Pagamento e login | Não existem. Os botões de compra só mostram um aviso |
 | Publicação | O site ainda não está no ar |
 
 ## Como rodar
@@ -38,9 +37,11 @@ Abra http://localhost:4800. Depois de cada mudança, rode `npm run build` de nov
 ```
 site/                      a loja
   app/page.tsx             página inicial
+  app/loja/page.tsx        todos os itens, com filtro e busca
+  app/planos/page.tsx      planos, passos e perguntas
   app/[item]/page.tsx      página de cada item pronto
   app/globals.css          todo o visual
-  components/dados.ts      nome da marca, sites, aberturas e texturas
+  components/dados.ts      nome da marca, preços, links de pagamento, sites, aberturas e texturas
   components/itens.ts      resumo e dicas de troca de cada item pronto
   components/personalizar.mjs  troca os dados da marca no prompt (loja, pacote e testes)
   components/Personalizar.tsx  formulário da página do item grátis
@@ -119,6 +120,13 @@ Quando a marca é de outro ramo, o site pode vir com trechos entre colchetes, co
 
 O lado comum veio de `prompts/festival-comum/prompt.md`, uma frase só, gerado com `testes/gerar.sh` nas mesmas condições dos outros. Vale a primeira resposta, sem escolher. As imagens são `comum.jpg` e `totalidade-larga.jpg`, em `site/public/demos/`, e mostram a primeira tela a 1440 x 900. Se gerar de novo, atualize a data em `Comparador.tsx`.
 
+## Loja e planos
+
+- Itens com `pronto` aparecem primeiro. Os outros levam a etiqueta "Em breve" e não abrem.
+- O filtro fica no endereço, como `/loja/?tipo=sites&acesso=gratis`, e pode ser compartilhado.
+- Preços ficam em `PRECO` e links de pagamento em `COMPRA`, em `dados.ts`: `{ colecao: 'https://…', elo: 'https://…' }`. Sem link, o botão avisa que a loja não abriu.
+- O teste do filtro é `node --test testes/filtro.test.mjs`.
+
 ## Cuidado com os prompts pagos
 
 Só o item grátis tem o prompt inteiro no HTML da loja. A página de item pago mostra apenas o começo, e `testes/vazamento.sh` falha se o restante aparecer no site compilado. Rode esse teste depois de cada compilação e antes de publicar.
@@ -127,9 +135,10 @@ Pelo mesmo motivo, este repositório deve continuar **privado**.
 
 ## O que falta
 
-- [ ] Confirmar nome da marca e preço (R$ 97 é um valor de trabalho)
+- [ ] Confirmar nome da marca e preço da coleção (R$ 97 é um valor de trabalho; R$ 39 por um prompt está confirmado)
 - [ ] Pôr o WhatsApp de verdade no rodapé
-- [ ] Escrever, gerar e conferir os outros prompts (em andamento: Cimo e Véu)
+- [ ] Escrever, gerar e conferir os outros prompts
 - [ ] Trocar as miniaturas pelos sites gerados
-- [ ] Escolher a forma de pagamento e criar login e entrega dos prompts
+- [ ] Criar a conta de pagamento, pôr os links em `COMPRA` e configurar a entrega dos arquivos
+- [ ] Confirmar a garantia de 7 dias e as regras de uso escritas em `/planos/`
 - [ ] Publicar o site

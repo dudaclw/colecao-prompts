@@ -23,4 +23,20 @@ export const ITENS: Record<string, { resumo: string; trocas: [string, string][] 
       ['A planta', 'Descreva os cômodos do seu projeto na parte “Planta”. O desenho sai do que você escrever.'],
     ],
   },
+  cimo: {
+    resumo: 'Uma marca de casacos em que rolar a página é subir a montanha: a pessoa sai do vale, atravessa as nuvens e chega ao cume, e cada altitude mostra o casaco certo para aquele frio.',
+    trocas: [
+      ['A marca', 'Nome, cidade, WhatsApp e cores entram por um formulário que vem com o prompt. Serve também para calçados, barracas, turismo e escola de escalada.'],
+      ['Os casacos', 'Troque nomes, preços e faixas de temperatura na parte “A subida”.'],
+      ['As medidas', 'A IA cria uma tabela de tamanhos de exemplo. Coloque as medidas reais das suas peças antes de publicar.'],
+    ],
+  },
+  veu: {
+    resumo: 'Um ateliê de moda em que o fundo da página é tecido: a pessoa passa a mão, o pano se mexe, e cada peça da coleção troca a cor e o caimento entre seda, veludo e linho.',
+    trocas: [
+      ['A marca', 'Nome, cidade, WhatsApp e cores entram por um formulário que vem com o prompt. Serve também para noivas, cortinas, decoração e cama e mesa.'],
+      ['As peças', 'Troque nomes, tecidos, prazos e preços das seis peças na parte “A página”.'],
+      ['Os encontros', 'As etapas da prova e a duração de cada uma também ficam em “A página”.'],
+    ],
+  },
 }

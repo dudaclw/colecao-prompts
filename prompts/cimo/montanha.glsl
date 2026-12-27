@@ -53,11 +53,14 @@ vec3 cena(vec2 px){
   float a = .02 + .10 * V.x, b = mix(.20, -.085, smoothstep(0., .9, K)) + .05 * V.y;
   vec3 d = normalize(vec3(u, 1.75));
   d.yz = mat2(cos(b), -sin(b), sin(b), cos(b)) * d.yz; d.xz = mat2(cos(a), -sin(a), sin(a), cos(a)) * d.xz;
-  float t = .15, m = 0.; bool ok = false; const float FIM = 34.;
+  float t = .15, ta = .15, m = 0.; bool ok = false; const float FIM = 34.;
   for (int i = 0; i < 170; i++) {
     vec3 p = o + d * t; if (p.y > 6.3 && d.y > 0.) break;
     m = p.y - terra(p.xz, 6); if (m < .0012 * t) { ok = true; break; }
-    t += max(m * .42, .004 * t); if (t > FIM) break;
+    ta = t; t += max(m * .42, .004 * t); if (t > FIM) break;
+  }
+  if (ok) for (int i = 0; i < 7; i++) {      // acerta o ponto exato, para a rocha não ficar em degraus
+    float c = .5 * (ta + t); vec3 p = o + d * c; if (p.y < terra(p.xz, 6)) t = c; else ta = c;
   }
   vec3 fundo = ceu(d), c = fundo;
   if (ok) {

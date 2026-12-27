@@ -34,8 +34,8 @@ Uma seção com 620svh de altura e, dentro dela, um quadro fixo (`position: stic
 
 - **Altura:** `K` vai de 0 a 1 ao longo da seção e persegue o alvo com suavidade. A altitude em metros é 920 + 3.430 × K, arredondada de 10 em 10. A temperatura em graus é 14 − 6,5 × altitude ÷ 1.000, arredondada.
 - **Início (`K` de 0 a 0,08):** `h1` "{{nome|Cimo}}" em `clamp(64px, 15vw, 250px)`, peso 400, em Noite, sobre as nuvens, no terço de cima da tela, sem ser cortado em nenhuma largura. Abaixo, a frase "Suba devagar. O frio muda a cada mil metros." Ao subir, os dois somem com opacidade.
-- **Altímetro:** uma linha vertical fina na borda direita, com marcas em 1.000, 2.000, 3.000 e 4.000 m e um marcador em Resgate que sobe. Ao lado do marcador, a altitude e a temperatura em `Unbounded`. Em telas estreitas, vira uma linha horizontal logo abaixo do menu. Fica sobre uma faixa sólida em Noite, para ser legível em qualquer altura.
-- **Quatro paradas.** Um painel sólido em Noite, sem sombra, com cantos de 20 px, no canto inferior esquerdo, com até 420 px de largura. Em telas estreitas, embaixo, de margem a margem. O painel troca de conteúdo com opacidade em 300 ms e nunca passa de 46% da altura da tela no celular. Entre uma parada e outra ele some, para a paisagem respirar.
+- **Altímetro:** em telas largas, uma cápsula estreita em Noite, de 96 px de largura e 56svh de altura, centralizada na vertical e a 24 px da borda direita. Dentro dela, uma linha vertical fina com marcas em 1.000, 2.000, 3.000 e 4.000 m, com pelo menos 14 px entre os números e a borda da cápsula. Um marcador em Resgate sobe pela linha. A altitude e a temperatura atuais ficam em uma etiqueta pequena em Noite, presa ao marcador e do lado de fora da cápsula, à esquerda. Em telas estreitas, vira uma faixa horizontal logo abaixo do menu, com até 88 px de altura.
+- **Quatro paradas.** Um painel sólido em Noite, sem sombra, com cantos de 20 px, no canto inferior esquerdo, com até 420 px de largura. Em telas estreitas, embaixo, de margem a margem. O painel troca de conteúdo com opacidade em 300 ms e nunca passa de 46% da altura da tela no celular (50% na última parada). Nada dentro dele pode ficar cortado nem exigir rolagem. Entre uma parada e outra ele some, para a paisagem respirar.
 
 | K | Altitude | Casaco | Frase | Preço |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@ Uma seção com 620svh de altura e, dentro dela, um quadro fixo (`position: stic
 | 0,86 a 1,00 | por volta de 4.300 m | Cume, casaco de expedição | Para ficar parado no topo e ainda sentir os dedos. | R$ 2.240 |
 
   Cada painel tem nome, frase, faixa de temperatura em que o casaco funciona, preço e um botão "Ver detalhes", que leva à comparação com aquele casaco já escolhido.
-- **Vento:** na última parada, o painel ganha um `input type="range"` com o rótulo "Vento" de 0 a 60 km/h. Mostre a sensação térmica com a fórmula 13,12 + 0,6215 × T − 11,37 × v^0,16 + 0,3965 × T × v^0,16, válida a partir de 5 km/h. Abaixo disso, a sensação é a própria temperatura. O vento também empurra a neve. `aria-valuetext` diz o vento e a sensação.
+- **Vento:** em telas com menos de 720 px de altura ou 700 px de largura, a frase da última parada some para o controle caber inteiro, com 16 px livres abaixo dele. Na última parada, o painel ganha um `input type="range"` com o rótulo "Vento" de 0 a 60 km/h. Mostre a sensação térmica com a fórmula 13,12 + 0,6215 × T − 11,37 × v^0,16 + 0,3965 × T × v^0,16, válida a partir de 5 km/h. Abaixo disso, a sensação é a própria temperatura. O vento também empurra a neve. `aria-valuetext` diz o vento e a sensação.
 - **Neve:** um segundo canvas 2D sobre a imagem, com até 220 flocos (110 em telas estreitas) de 1 a 3 px, em branco com opacidade variada. Não há neve no vale. Ela começa em `K` 0,2, é mais densa dentro da nuvem e rala no topo. A direção e a velocidade seguem o vento.
 - **Olhar:** com o mouse, `V` acompanha a posição dele, de -1 a 1, com suavidade. No toque, `V` fica em zero.
 - **Menu:** no topo, sobre a imagem, sem fundo: nome à esquerda e, à direita, Casacos, Testes e Comprar. No celular, só o nome e Comprar. O texto é Noite até `K` 0,55 e Gelo depois disso.
@@ -143,11 +143,14 @@ vec3 cena(vec2 px){
   float a = .02 + .10 * V.x, b = mix(.20, -.085, smoothstep(0., .9, K)) + .05 * V.y;
   vec3 d = normalize(vec3(u, 1.75));
   d.yz = mat2(cos(b), -sin(b), sin(b), cos(b)) * d.yz; d.xz = mat2(cos(a), -sin(a), sin(a), cos(a)) * d.xz;
-  float t = .15, m = 0.; bool ok = false; const float FIM = 34.;
+  float t = .15, ta = .15, m = 0.; bool ok = false; const float FIM = 34.;
   for (int i = 0; i < 170; i++) {
     vec3 p = o + d * t; if (p.y > 6.3 && d.y > 0.) break;
     m = p.y - terra(p.xz, 6); if (m < .0012 * t) { ok = true; break; }
-    t += max(m * .42, .004 * t); if (t > FIM) break;
+    ta = t; t += max(m * .42, .004 * t); if (t > FIM) break;
+  }
+  if (ok) for (int i = 0; i < 7; i++) {      // acerta o ponto exato, para a rocha não ficar em degraus
+    float c = .5 * (ta + t); vec3 p = o + d * c; if (p.y < terra(p.xz, 6)) t = c; else ta = c;
   }
   vec3 fundo = ceu(d), c = fundo;
   if (ok) {

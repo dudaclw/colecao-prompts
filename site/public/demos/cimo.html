@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cimo · Casacos de frio para montanha</title>
+<meta name="description" content="Cimo faz casacos e camadas de frio para montanha em São Joaquim, Santa Catarina, feitos para durar muitos invernos. Envio para todo o Brasil.">
+<meta name="theme-color" content="#101826">
+<script>if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Unbounded:wght@300;400&display=swap">
+<style>
+:root{
+  --noite:#101826;--gelo:#dfe8f5;--pedra:#9aa6ba;--resgate:#ff6a2b;--linha:rgba(223,232,245,.16);
+  --fd:'Unbounded',system-ui,sans-serif;--ft:'Figtree',system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);--gap:clamp(96px,13vw,200px);
+  --menu-h:76px;--ui-top:76px;--edge:32px
+}
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--noite);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--noite);color:var(--gelo);font:400 18px/1.55 var(--ft);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+main{overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);font-weight:300;letter-spacing:-.05em;line-height:1.05;margin:0}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- Subida ---------- */
+.climb{position:relative;height:620vh;height:620svh}
+.frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#a7b4c6}
+.frame canvas,.fallback{position:absolute;inset:0;width:100%;height:100%;display:block}
+#neve{z-index:1;pointer-events:none}
+.fallback{z-index:0}
+
+.menu{position:absolute;z-index:6;top:0;left:0;right:0;height:var(--menu-h);padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;color:var(--noite);transition:color .4s ease}
+.climb.alto .menu{color:var(--gelo)}
+.brand{display:inline-flex;align-items:center;min-height:44px;font:400 20px/1 var(--fd);letter-spacing:-.05em;text-decoration:none}
+.menu ul{list-style:none;margin:0 -10px 0 0;padding:0;display:flex;gap:4px}
+.menu ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-weight:500;font-size:17px;text-decoration:none}
+.menu ul a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+
+.hero{position:absolute;z-index:3;left:var(--pad);right:var(--pad);top:calc(var(--ui-top) + 3vh);color:var(--noite)}
+.hero h1{font-weight:400;font-size:clamp(64px,15vw,250px);line-height:1;letter-spacing:-.05em}
+.hero-line{margin-top:clamp(10px,2vh,26px);font-size:clamp(18px,1.4vw,22px);max-width:22em}
+.skip{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:17px;text-underline-offset:5px;text-decoration-thickness:1px}
+
+/* Altímetro: cápsula */
+.alt{position:absolute;z-index:4;right:24px;top:22vh;top:22svh;width:96px;height:56vh;height:56svh;background:var(--noite);border:1px solid var(--linha);border-radius:40px;color:var(--gelo)}
+.alt-scale{position:absolute;left:0;right:0;top:36px;bottom:36px}
+.alt-line{position:absolute;left:24px;top:0;bottom:0;width:1px;background:rgba(223,232,245,.34)}
+.tick{position:absolute;left:24px;top:calc((1 - var(--t)) * 100%);width:0;height:0}
+.tick::before{content:"";position:absolute;left:0;top:0;width:8px;height:1px;background:rgba(223,232,245,.5)}
+.tick span{position:absolute;left:14px;top:0;transform:translateY(-50%);font:400 15px/1 var(--ft);color:var(--pedra);font-variant-numeric:tabular-nums;white-space:nowrap}
+.alt-mark{position:absolute;left:24px;top:calc((1 - var(--f, .08)) * 100%);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--resgate);border:3px solid var(--noite)}
+.alt-tag{position:absolute;right:calc(100% + 12px);top:calc((1 - var(--f, .08)) * 100%);transform:translateY(-50%);display:flex;flex-direction:column;padding:8px 14px;background:var(--noite);border:1px solid var(--linha);border-radius:12px;white-space:nowrap;line-height:1.25;font-variant-numeric:tabular-nums}
+.alt-m{font:300 17px/1.25 var(--fd);letter-spacing:-.02em}
+.alt-c{font-size:17px;color:var(--pedra)}
+
+/* Painel das paradas */
+.stops{position:absolute;z-index:4;left:var(--edge);bottom:var(--edge);width:min(420px,calc(100% - 2 * var(--edge)));padding:28px;background:var(--noite);color:var(--gelo);border:1px solid var(--linha);border-radius:20px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+.stops.on{opacity:1;visibility:visible;transition:opacity .3s ease}
+.stop-alt{color:var(--pedra);font-size:17px;margin-bottom:12px}
+.stop-name{font-size:clamp(30px,3vw,44px)}
+.stop-kind{margin-top:6px;font-size:17px}
+.stop-line{margin-top:12px;font-size:17px;color:var(--pedra);max-width:30em}
+.stop-meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--linha);font-size:17px;font-variant-numeric:tabular-nums}
+.stop-price{font:400 17px/1.55 var(--fd);letter-spacing:-.02em;white-space:nowrap}
+.stop-b{margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--gelo);color:var(--noite);font:500 17px/1 var(--ft);text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#fff}
+.btn:focus-visible{outline-color:var(--gelo);outline-offset:3px}
+.wind-row{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-variant-numeric:tabular-nums}
+.wind-row label{font-weight:500}
+.stop-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:8px}
+.chill{display:flex;flex-direction:column;line-height:1.2}
+.chill-l{font-size:17px;color:var(--pedra)}
+.chill-v{font:300 24px/1 var(--fd);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* Controles deslizantes */
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(223,232,245,.3);border-radius:1px}
+input[type=range]::-moz-range-track{height:2px;background:rgba(223,232,245,.3);border-radius:1px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-11px;border:0;border-radius:50%;background:var(--gelo)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--gelo)}
+#vento::-webkit-slider-thumb{background:var(--resgate)}
+#vento::-moz-range-thumb{background:var(--resgate)}
+input[type=range]:focus-visible{outline:2px solid var(--gelo);outline-offset:2px;border-radius:10px}
+
+/* Telas estreitas ou baixas */
+@media (max-width:759px),(max-height:520px){
+  :root{--menu-h:60px;--ui-top:128px;--edge:12px}
+  .alt{top:var(--menu-h);left:16px;right:auto;width:min(640px,calc(100% - 32px));height:64px;border-radius:16px}
+  .alt-scale{left:136px;right:28px;top:24px;bottom:auto;height:0}
+  .alt-line{left:0;right:0;top:0;bottom:auto;width:auto;height:1px}
+  .tick{left:calc(var(--t) * 100%);top:0}
+  .tick::before{width:1px;height:7px}
+  .tick span{left:0;top:12px;transform:translateX(-50%);font-size:14px}
+  .alt-mark{left:calc(var(--f, .08) * 100%);top:0}
+  .alt-tag{right:calc(100% + 18px);top:8px;padding:0;background:none;border:0;border-radius:0}
+  html:not(.rm) .stops{left:12px;right:12px;bottom:12px;width:auto;padding:18px 20px}
+  html:not(.rm) .stop-alt{display:none}
+  html:not(.rm) .stop-name{font-size:30px}
+  html:not(.rm) .stop-meta{margin-top:12px;padding-top:10px}
+  html:not(.rm) .stop-b{margin-top:14px}
+}
+@media (max-width:599px){.nw{display:none}}
+/* Vento: a frase da última parada sai para o controle caber */
+@media (max-height:719px),(max-width:699px){html:not(.rm) .stop-last .stop-line{display:none}}
+@media (max-height:520px){
+  html:not(.rm) .stops{max-width:760px;padding:14px 20px}
+  html:not(.rm) .stop{display:flex;gap:24px;align-items:stretch}
+  html:not(.rm) .stop-a,html:not(.rm) .stop-b{flex:1 1 0;min-width:0}
+  html:not(.rm) .stop-b{margin-top:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+  html:not(.rm) .stop-b .stop-foot{width:100%}
+  html:not(.rm) .stop-line{display:none}
+}
+
+/* Movimento reduzido: quadro parado e casacos em lista */
+.rm .climb{height:auto}
+.rm .frame{position:relative}
+.rm #neve{display:none}
+.rm .hero{color:var(--gelo)}
+.rm .stops{position:static;width:auto;max-width:1240px;margin:0 auto;padding:var(--gap) var(--pad) 0;background:none;border:0;border-radius:0;opacity:1;visibility:visible;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.rm .stop{display:flex;flex-direction:column;padding:28px;border:1px solid var(--linha);border-radius:20px}
+.rm .stop-b{margin-top:auto;padding-top:18px}
+
+/* ---------- Página ---------- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.sec{margin-top:var(--gap);scroll-margin-top:40px}
+.h2{font-size:clamp(40px,6.4vw,96px)}
+.lead{margin-top:28px;max-width:30em;color:var(--pedra)}
+
+/* Qual casaco levar */
+.chart{--nc:240px;--p:.2857;margin-top:clamp(48px,6vw,80px)}
+.trow{display:grid;grid-template-columns:var(--nc) 1fr;column-gap:24px;align-items:end;padding:0 13px}
+.temp-l{display:block;font-weight:500;font-size:17px;color:var(--pedra)}
+.temp-out{display:block;font:300 clamp(48px,6vw,88px)/1 var(--fd);letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-top:8px}
+.ends{position:relative;height:26px;margin-bottom:12px;font-size:15px;color:var(--pedra);font-variant-numeric:tabular-nums}
+.ends span{position:absolute;top:0;left:calc(12px + var(--q) * (100% - 24px));transform:translateX(-50%);white-space:nowrap}
+.ends .e0{transform:translateX(-12px)}
+.ends .e1{transform:translateX(calc(12px - 100%))}
+.rows{display:grid;gap:4px;margin-top:4px}
+.row{display:grid;grid-template-columns:var(--nc) 1fr;column-gap:24px;align-items:center;width:100%;min-height:64px;padding:10px 12px;border:1px solid transparent;border-radius:14px;background:none;color:var(--pedra);font:inherit;text-align:left;cursor:pointer;transition:color .25s ease}
+.row:hover{background:rgba(223,232,245,.03)}
+.row[aria-pressed=true]{border-color:var(--linha);background:rgba(223,232,245,.05)}
+.row.fit{color:var(--gelo)}
+.rn{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:12px}
+.rn-n{font:300 22px/1.1 var(--fd);letter-spacing:-.05em}
+.rn-r{font-size:17px;color:var(--pedra);font-variant-numeric:tabular-nums}
+.track{position:relative;height:28px}
+.track::before{content:"";position:absolute;left:12px;right:12px;top:50%;height:1px;background:var(--linha)}
+.bar{position:absolute;top:50%;height:10px;margin-top:-5px;border-radius:5px;left:calc(12px + var(--a) * (100% - 24px));width:calc((var(--b) - var(--a)) * (100% - 24px));background:rgba(154,166,186,.24);transition:background-color .25s ease}
+.fit .bar{background:var(--gelo)}
+.track::after{content:"";position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;left:calc(12px + var(--p) * (100% - 24px));background:var(--gelo);border-left:2px solid var(--noite);border-right:2px solid var(--noite);box-sizing:content-box;transform:translateX(-2px)}
+.advice{margin-top:clamp(40px,5vw,64px);max-width:30em;font-size:clamp(19px,1.6vw,24px)}
+.detail{margin-top:clamp(40px,5vw,64px);padding-top:32px;border-top:1px solid var(--linha);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 48px}
+.detail h3{font-size:clamp(32px,3.6vw,52px)}
+.d-kind{margin-top:10px;color:var(--pedra)}
+.detail .btn{margin-top:28px}
+.detail dl{margin:0;display:grid;gap:0}
+.detail dl div{display:grid;grid-template-columns:7.5em 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha)}
+.detail dl div:first-child{padding-top:0}
+.detail dt{color:var(--pedra)}
+.detail dd{margin:0;max-width:30em}
+.d-price{font-family:var(--fd);font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* O teste */
+.statement{font-size:clamp(30px,4.2vw,60px);max-width:17em}
+.facts{list-style:none;margin:clamp(56px,7vw,96px) 0 0;padding:0}
+.facts li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 48px;align-items:baseline;padding:clamp(28px,3.4vw,48px) 0;border-top:1px solid var(--linha)}
+.facts li:last-child{border-bottom:1px solid var(--linha)}
+.fact-n{font:300 clamp(64px,9vw,136px)/1 var(--fd);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.facts h3{font-size:clamp(20px,1.8vw,26px);line-height:1.1}
+.facts p{margin-top:12px;color:var(--pedra);max-width:30em}
+
+/* Tamanhos */
+.table-wrap{margin-top:clamp(40px,5vw,64px);overflow-x:auto;border-radius:6px}
+table{width:100%;min-width:460px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:18px 16px 18px 0;border-bottom:1px solid var(--linha);white-space:nowrap}
+thead th{font-weight:500;color:var(--pedra);font-size:17px}
+tbody th{font:300 20px/1.1 var(--fd);letter-spacing:-.03em}
+
+/* Comprar */
+.order{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.field label{display:block;margin-bottom:10px;font-weight:500;font-size:17px;color:var(--pedra)}
+.ctl{position:relative}
+.ctl select,.ctl input{display:block;width:100%;height:56px;padding:0 16px;background:transparent;color:var(--gelo);border:1px solid var(--linha);border-radius:12px;font:400 18px/1 var(--ft);-webkit-appearance:none;appearance:none}
+.ctl select{padding-right:48px;cursor:pointer}
+.ctl select option{background:var(--noite);color:var(--gelo)}
+.ctl input::placeholder{color:var(--pedra);opacity:.8}
+.ctl select:focus-visible,.ctl input:focus-visible{outline:2px solid var(--gelo);outline-offset:2px;border-color:transparent}
+.sel::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;border-right:1.5px solid var(--gelo);border-bottom:1.5px solid var(--gelo);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.ctl input[aria-invalid=true]{border-color:var(--gelo)}
+.order-end{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;margin-top:16px;padding-top:28px;border-top:1px solid var(--linha)}
+.summary{max-width:30em;font-variant-numeric:tabular-nums}
+.order .btn{min-height:56px;padding:0 30px;font-size:18px}
+.err{grid-column:1/-1;color:var(--gelo);font-size:17px}
+
+footer{margin-top:var(--gap)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-bottom:40px;color:var(--pedra);font-size:17px}
+.foot strong{font:400 17px/1 var(--fd);letter-spacing:-.05em;color:var(--gelo)}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px;text-decoration-thickness:1px}
+
+@media (max-width:759px){
+  .chart{--nc:1fr}
+  .row,.trow{grid-template-columns:1fr;row-gap:6px}
+  .temp-out{margin-bottom:12px}
+  .detail{grid-template-columns:1fr}
+  .facts li{grid-template-columns:1fr}
+  .order{grid-template-columns:1fr}
+  .order .btn{width:100%}
+}
+</style>
+<noscript><style>.climb{height:auto}.frame{position:relative}.stops{opacity:1;visibility:visible}.stop+.stop{margin-top:24px}</style></noscript>
+</head>
+<body>
+<main>
+<section id="subida" class="climb" aria-label="A subida">
+  <div class="frame" id="quadro">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <svg id="reserva" class="fallback" hidden aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <rect id="reserva-ceu" width="1600" height="900" fill="#c3cede"/>
+      <path fill="#b0bccd" d="M0 560L140 470L260 520L420 380L560 470L700 410L860 300L1000 420L1120 370L1260 450L1400 340L1600 430V900H0Z"/>
+      <path fill="#66738c" d="M0 680L180 560L330 620L500 500L640 590L800 470L960 600L1100 520L1280 620L1440 540L1600 600V900H0Z"/>
+      <path fill="#101826" d="M0 800L200 700L380 760L560 660L760 780L940 700L1140 790L1320 710L1600 780V900H0Z"/>
+    </svg>
+    <canvas id="neve" aria-hidden="true"></canvas>
+
+    <header class="menu">
+      <a class="brand" href="#subida">Cimo</a>
+      <nav aria-label="Principal">
+        <ul>
+          <li class="nw"><a href="#casacos">Casacos</a></li>
+          <li class="nw"><a href="#testes">Testes</a></li>
+          <li><a href="#comprar">Comprar</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="hero" id="abertura">
+      <h1>Cimo</h1>
+      <p class="hero-line">Suba devagar. O frio muda a cada mil metros.</p>
+      <a class="skip" href="#casacos">Pular a subida</a>
+    </div>
+
+    <div class="alt" id="altimetro" role="group" aria-label="Altímetro">
+      <div class="alt-scale">
+        <span class="alt-line" aria-hidden="true"></span>
+        <span class="tick" style="--t:.1" aria-hidden="true"><span>1.000</span></span>
+        <span class="tick" style="--t:.35" aria-hidden="true"><span>2.000</span></span>
+        <span class="tick" style="--t:.6" aria-hidden="true"><span>3.000</span></span>
+        <span class="tick" style="--t:.85" aria-hidden="true"><span>4.000</span></span>
+        <span class="alt-mark" aria-hidden="true"></span>
+        <p class="alt-tag"><span class="alt-m" id="alt-m">920 m</span><span class="alt-c" id="alt-c">8 °C</span></p>
+      </div>
+    </div>
+
+    <div class="stops" id="paradas">
+      <article class="stop" aria-labelledby="p0">
+        <div class="stop-a">
+          <p class="stop-alt num">Por volta de 1.300 m</p>
+          <h2 class="stop-name" id="p0">Vale</h2>
+          <p class="stop-kind">Camada fina de lã</p>
+          <p class="stop-line">Para a manhã fria da cidade e o começo da trilha.</p>
+          <p class="stop-meta"><span>De 10 a 0 °C</span><span class="stop-price">R$ 420</span></p>
+        </div>
+        <div class="stop-b"><a class="btn" href="#casacos" data-j="0">Ver detalhes<span class="sr"> do Vale</span></a></div>
+      </article>
+      <article class="stop" aria-labelledby="p1">
+        <div class="stop-a">
+          <p class="stop-alt num">Por volta de 2.300 m</p>
+          <h2 class="stop-name" id="p1">Neblina</h2>
+          <p class="stop-kind">Casca impermeável</p>
+          <p class="stop-line">Dentro da nuvem, o problema é a água, não o frio.</p>
+          <p class="stop-meta"><span>De 6 a −6 °C</span><span class="stop-price">R$ 890</span></p>
+        </div>
+        <div class="stop-b"><a class="btn" href="#casacos" data-j="1">Ver detalhes<span class="sr"> da Neblina</span></a></div>
+      </article>
+      <article class="stop" aria-labelledby="p2">
+        <div class="stop-a">
+          <p class="stop-alt num">Por volta de 3.200 m</p>
+          <h2 class="stop-name" id="p2">Crista</h2>
+          <p class="stop-kind">Casaco de pluma</p>
+          <p class="stop-line">Acima da nuvem o sol engana. A sombra congela.</p>
+          <p class="stop-meta"><span>De −2 a −15 °C</span><span class="stop-price">R$ 1.380</span></p>
+        </div>
+        <div class="stop-b"><a class="btn" href="#casacos" data-j="2">Ver detalhes<span class="sr"> da Crista</span></a></div>
+      </article>
+      <article class="stop stop-last" aria-labelledby="p3">
+        <div class="stop-a">
+          <p class="stop-alt num">Por volta de 4.300 m</p>
+          <h2 class="stop-name" id="p3">Cume</h2>
+          <p class="stop-kind">Casaco de expedição</p>
+          <p class="stop-line">Para ficar parado no topo e ainda sentir os dedos.</p>
+          <p class="stop-meta"><span>De −10 a −25 °C</span><span class="stop-price">R$ 2.240</span></p>
+        </div>
+        <div class="stop-b">
+          <div class="wind">
+            <div class="wind-row"><label for="vento">Vento</label><output id="vento-out" for="vento">20 km/h</output></div>
+            <input type="range" id="vento" min="0" max="60" step="1" value="20">
+          </div>
+          <div class="stop-foot">
+            <p class="chill"><span class="chill-l">Sensação térmica</span><span class="chill-v" id="sensacao">−22 °C</span></p>
+            <a class="btn" href="#casacos" data-j="3">Ver detalhes<span class="sr"> do Cume</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="casacos" class="sec" aria-labelledby="casacos-t">
+  <div class="wrap">
+    <h2 class="h2" id="casacos-t">Qual casaco levar</h2>
+    <p class="lead">Diga quanto frio você espera encontrar. As barras mostram, numa mesma escala, a faixa em que cada casaco funciona.</p>
+
+    <div class="chart" id="grafico">
+      <div class="trow">
+        <div><label class="temp-l" for="temp">Temperatura</label><output class="temp-out" id="temp-out" for="temp">0 °C</output></div>
+        <div>
+          <input type="range" id="temp" min="0" max="35" step="1" value="10">
+          <div class="ends" aria-hidden="true">
+            <span class="e0" style="--q:0">10 °C</span>
+            <span style="--q:.2857">0</span>
+            <span style="--q:.5714">−10</span>
+            <span style="--q:.8571">−20</span>
+            <span class="e1" style="--q:1">−25 °C</span>
+          </div>
+        </div>
+      </div>
+      <div class="rows">
+        <button class="row" type="button" aria-pressed="false"><span class="rn"><span class="rn-n">Vale</span><span class="rn-r">10 a 0 °C</span></span><span class="track" aria-hidden="true"><span class="bar" style="--a:0;--b:.2857"></span></span><span class="sr row-fit"></span></button>
+        <button class="row" type="button" aria-pressed="false"><span class="rn"><span class="rn-n">Neblina</span><span class="rn-r">6 a −6 °C</span></span><span class="track" aria-hidden="true"><span class="bar" style="--a:.1143;--b:.4571"></span></span><span class="sr row-fit"></span></button>
+        <button class="row" type="button" aria-pressed="false"><span class="rn"><span class="rn-n">Crista</span><span class="rn-r">−2 a −15 °C</span></span><span class="track" aria-hidden="true"><span class="bar" style="--a:.3429;--b:.7143"></span></span><span class="sr row-fit"></span></button>
+        <button class="row" type="button" aria-pressed="false"><span class="rn"><span class="rn-n">Cume</span><span class="rn-r">−10 a −25 °C</span></span><span class="track" aria-hidden="true"><span class="bar" style="--a:.5714;--b:1"></span></span><span class="sr row-fit"></span></button>
+      </div>
+    </div>
+
+    <p class="advice" id="conselho" aria-live="polite"></p>
+
+    <div class="detail" id="detalhe">
+      <div>
+        <h3 id="d-name">Neblina</h3>
+        <p class="d-kind" id="d-kind">Casca impermeável</p>
+        <a class="btn" href="#comprar" id="d-buy">Pedir este casaco</a>
+      </div>
+      <dl>
+        <div><dt>Material</dt><dd id="d-mat"></dd></div>
+        <div><dt>Peso</dt><dd id="d-peso"></dd></div>
+        <div><dt>Funciona</dt><dd class="num" id="d-faixa"></dd></div>
+        <div><dt>Preço</dt><dd class="d-price" id="d-preco"></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="testes" class="sec" aria-labelledby="testes-t">
+  <div class="wrap">
+    <h2 class="statement" id="testes-t">Antes de vender, dormimos com ele a vinte graus negativos.</h2>
+    <ul class="facts">
+      <li><span class="fact-n">20</span><div><h3>noites em câmara fria</h3><p>Cada modelo passa vinte noites numa câmara a vinte graus negativos, com uma pessoa dormindo dentro dele.</p></div></li>
+      <li><span class="fact-n">400</span><div><h3>lavagens</h3><p>Lavamos cada casaco quatrocentas vezes e conferimos costuras, zíperes e o volume do enchimento ao fim do teste.</p></div></li>
+      <li><span class="fact-n">5</span><div><h3>anos de conserto sem custo</h3><p>Se uma costura abrir ou um zíper falhar, consertamos em São Joaquim e devolvemos o casaco sem cobrar nada.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="tamanhos" class="sec" aria-labelledby="tamanhos-t">
+  <div class="wrap">
+    <h2 class="h2" id="tamanhos-t">Tamanhos</h2>
+    <p class="lead">Medidas do corpo, em centímetros. Se ficar entre dois tamanhos e quiser usar camadas por baixo, escolha o maior.</p>
+    <div class="table-wrap" role="region" aria-labelledby="tamanhos-t" tabindex="0">
+      <table>
+        <caption class="sr">Medidas do corpo por tamanho, em centímetros</caption>
+        <thead><tr><th scope="col">Tamanho</th><th scope="col">Peito</th><th scope="col">Cintura</th><th scope="col">Manga</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PP</th><td>86 a 90</td><td>70 a 74</td><td>60</td></tr>
+          <tr><th scope="row">P</th><td>90 a 96</td><td>74 a 80</td><td>62</td></tr>
+          <tr><th scope="row">M</th><td>96 a 102</td><td>80 a 86</td><td>64</td></tr>
+          <tr><th scope="row">G</th><td>102 a 108</td><td>86 a 92</td><td>66</td></tr>
+          <tr><th scope="row">GG</th><td>108 a 116</td><td>92 a 100</td><td>68</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="comprar" class="sec" aria-labelledby="comprar-t">
+  <div class="wrap">
+    <h2 class="h2" id="comprar-t">Monte o seu pedido</h2>
+    <p class="lead">Escolha o casaco, o tamanho e a cidade. A mensagem vai pronta para o nosso WhatsApp, e respondemos com o frete e o prazo. Enviamos de São Joaquim para todo o Brasil.</p>
+    <form class="order" id="pedido" novalidate>
+      <div class="field">
+        <label for="f-casaco">Casaco</label>
+        <div class="ctl sel"><select id="f-casaco">
+          <option value="0">Vale · R$ 420</option>
+          <option value="1">Neblina · R$ 890</option>
+          <option value="2">Crista · R$ 1.380</option>
+          <option value="3">Cume · R$ 2.240</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label for="f-tamanho">Tamanho</label>
+        <div class="ctl sel"><select id="f-tamanho">
+          <option>PP</option><option>P</option><option selected>M</option><option>G</option><option>GG</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label for="f-cidade">Cidade</label>
+        <div class="ctl"><input id="f-cidade" type="text" autocomplete="address-level2" placeholder="Ex.: Curitiba, PR" required aria-describedby="f-erro"></div>
+      </div>
+      <p class="err" id="f-erro" hidden>Escreva a cidade de entrega para calcularmos o frete.</p>
+      <div class="order-end">
+        <p class="summary" id="resumo" aria-live="polite"></p>
+        <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <strong>Cimo</strong>
+    <span>São Joaquim, Santa Catarina</span>
+    <span class="num">2027</span>
+    <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</footer>
+
+<script type="x-shader/x-fragment" id="fs">
+precision highp float;
+uniform vec2 R;   // tamanho do canvas em pixels
+uniform float K;  // subida: 0 = vale, 1 = acima das nuvens
+uniform vec2 V;   // olhar: x para os lados, y para cima, de -1 a 1
+uniform float T;  // tempo em segundos, move as nuvens devagar
+uniform float Q;  // 1 = quadro parado, com mais detalhe; 0 = em movimento
+
+float h(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+vec3 nd(vec2 p){                          // ruído com inclinação
+  vec2 i = floor(p), f = fract(p), u = f * f * f * (f * (f * 6. - 15.) + 10.), du = 30. * f * f * (f * (f - 2.) + 1.);
+  float a = h(i), b = h(i + vec2(1., 0.)), c = h(i + vec2(0., 1.)), d = h(i + 1.);
+  return vec3(a + (b - a) * u.x + (c - a) * u.y + (a - b - c + d) * u.x * u.y, du * (vec2(b - a, c - a) + (a - b - c + d) * u.yx));
+}
+const mat2 M2 = mat2(.8, -.6, .6, .8);
+float pico(vec2 p, vec2 c, float r){ p -= c; float q = length(p) / r; return 1. / (1. + 1.5 * q + 1.9 * q * q); }
+float corpo(vec2 p){                      // tamanho da montanha em cada lugar, em milhares de metros
+  float e = .45 + 5.4 * pico(p, vec2(1.5, 13.5), 3.1) + 3.2 * pico(p, vec2(-4.2, 10.5), 2.5) + 2.9 * pico(p, vec2(5.8, 9.), 2.2)
+    + 3.6 * pico(p, vec2(-7.5, 18.), 3.6) + 3.3 * pico(p, vec2(9.5, 19.), 3.8) + 1.5 * pico(p, vec2(-3.4, 4.6), 1.5) + 1.3 * pico(p, vec2(3.6, 4.2), 1.4);
+  return e * mix(.35, 1., smoothstep(.2, 2.2, abs(p.x + .2) + max(p.y - 7., 0.) * .6));
+}
+float terra(vec2 p, int n){
+  float a = 0., b = 1.; vec2 d = vec2(0.), q = p * .62 + 11.3;
+  for (int i = 0; i < 11; i++) { if (i >= n) break; vec3 v = nd(q); d += v.yz * b; a += b * (1. - abs(2. * v.x - 1.)) / (1. + .55 * dot(d, d)); b *= .43; q = M2 * q * 2.03; }
+  return corpo(p) * (.52 + .40 * a);
+}
+vec3 sol = normalize(vec3(-.80, .36, -.34));
+vec3 ceu(vec3 d){
+  float s = max(dot(d, sol), 0.), y = max(d.y, 0.);
+  vec3 c = mix(mix(vec3(.60, .69, .80), vec3(.88, .83, .80), K), mix(vec3(.30, .42, .60), vec3(.025, .13, .40), K), pow(min(y * 1.5, 1.), .62));
+  return c + vec3(1., .72, .46) * (.22 * pow(s, 7.) + .5 * pow(s, 160.)) * (.25 + .75 * K);
+}
+float fumo(vec2 p){ float a = 0., b = .5; for (int i = 0; i < 5; i++) { a += b * nd(p).x; p = M2 * p * 2.1 + 3.7; b *= .5; } return a; }
+// quanto do raio passa dentro da camada de nuvens, entre 1.75 e topo
+vec4 nuvem(vec3 o, vec3 d, float fim, vec3 fundo){
+  float t0 = 2.15; if (abs(d.y) < .0005) d.y = .0005;
+  float ta = (t0 - o.y) / d.y; float longe = ta < 0. ? 1. : smoothstep(14., 50., ta); vec2 e = (o + d * clamp(ta, 0., 50.)).xz;
+  float topo = 2.05 + .85 * mix(fumo(e * .55 + vec2(T * .012, 0.)), .47, longe);
+  float a = (1.80 - o.y) / d.y, b = (topo - o.y) / d.y, i = max(min(a, b), 0.), f = min(max(a, b), fim), l = max(f - i, 0.);
+  float al = 1. - exp(-l * 1.9);
+  float vol = mix(fumo(e * 1.3 + vec2(T * .02, 4.)), .47, longe), acima = smoothstep(2.2, 2.9, o.y);
+  vec2 g = vec2(fumo(e * .55 + vec2(T * .012 - .22, .10)) - fumo(e * .55 + vec2(T * .012 + .10, 0.)));
+  vec3 claro = mix(vec3(.60, .66, .74), vec3(.90, .87, .87) + g.x * vec3(1.5, 1.2, 1.) , acima);
+  claro *= .86 + .28 * vol;
+  vec3 cor = mix(claro, fundo, smoothstep(9., 46., i) * .85);
+  float dentro = smoothstep(.62, .12, abs(o.y - 2.28));   // a câmera atravessando a nuvem
+  vec3 leite = mix(vec3(.64, .70, .78), vec3(.88, .87, .88), smoothstep(-.35, .45, d.y) * .6 + .4 * acima) * (.93 + .14 * fumo(d.xy * 2.2 + vec2(T * .05, K * 9.)));
+  float v = dentro * (1. - exp(-fim * 1.4)) * .97;
+  return vec4(mix(cor, leite, v), max(al, v));
+}
+vec3 cena(vec2 px){
+  vec2 u = (px * 2. - R) / min(R.x, R.y * 1.35);
+  vec3 o = vec3(-.15 + .25 * V.x, mix(.92, 4.35, K), mix(-1.2, 4.2, K));
+  float a = .02 + .10 * V.x, b = mix(.20, -.085, smoothstep(0., .9, K)) + .05 * V.y;
+  vec3 d = normalize(vec3(u, 1.75));
+  d.yz = mat2(cos(b), -sin(b), sin(b), cos(b)) * d.yz; d.xz = mat2(cos(a), -sin(a), sin(a), cos(a)) * d.xz;
+  float t = .15, ta = .15, m = 0.; bool ok = false; const float FIM = 34.;
+  for (int i = 0; i < 170; i++) {
+    vec3 p = o + d * t; if (p.y > 6.3 && d.y > 0.) break;
+    m = p.y - terra(p.xz, 6); if (m < .0012 * t) { ok = true; break; }
+    ta = t; t += max(m * .42, .004 * t); if (t > FIM) break;
+  }
+  if (ok) for (int i = 0; i < 7; i++) {      // acerta o ponto exato, para a rocha não ficar em degraus
+    float c = .5 * (ta + t); vec3 p = o + d * c; if (p.y < terra(p.xz, 6)) t = c; else ta = c;
+  }
+  vec3 fundo = ceu(d), c = fundo;
+  if (ok) {
+    vec3 p = o + d * t; float e = max(.0016 * t, .0025); int n = Q > .5 ? 11 : 9;
+    float hh = terra(p.xz, n);
+    vec3 nn = normalize(vec3(hh - terra(p.xz + vec2(e, 0.), n), e, hh - terra(p.xz + vec2(0., e), n)));
+    float s = 1., k = .05;
+    for (int i = 0; i < 26; i++) { vec3 q = p + sol * k; float w = q.y - terra(q.xz, 5); s = min(s, 9. * w / k); if (s < .01 || q.y > 6.) break; k += clamp(w * .7, .05, .5); }
+    s = smoothstep(0., 1., s);
+    float gr = fumo(p.xz * 7.), neve = smoothstep(.30, .50, nn.y + .20 * (gr - .5) + .05 * max(p.y - 2., 0.)) * smoothstep(1.0, 1.8, p.y + .5 * (gr - .5));
+    vec3 rocha = mix(vec3(.115, .125, .15), vec3(.25, .245, .25), gr) * (.7 + .6 * nd(vec2(p.y * 16., p.x * 2.)).x);
+    rocha = mix(vec3(.075, .10, .105), rocha, smoothstep(.7, 1.5, p.y));
+    vec3 cal = mix(rocha, vec3(.86, .90, .96), neve);
+    float luz = max(dot(nn, sol), 0.) * s;
+    c = cal * (vec3(1.62, 1.20, .86) * luz * mix(.55, 1.12, K) + mix(vec3(.42, .50, .62), vec3(.24, .36, .60), K) * (.45 + .55 * nn.y));
+    c = mix(c, ceu(normalize(vec3(d.x, .03, d.z))), 1. - exp(-pow(t * mix(.075, .036, K), 1.6)));
+  }
+  vec4 nv = nuvem(o, d, ok ? t : 60., ceu(normalize(vec3(d.x, .02, d.z))));
+  return mix(c, nv.rgb, nv.a);
+}
+void main(){
+  vec2 f = gl_FragCoord.xy; vec3 c = cena(f);
+  if (Q > .5) c = .5 * (c + cena(f + vec2(.5, .37)));
+  c = c / (1. + max(c - .75, 0.) * .6); c = pow(clamp(c, 0., 1.), vec3(.86)); c = mix(c, c * c * (3. - 2. * c), .35);
+  c += (h(f) - .5) * .014;
+  gl_FragColor = vec4(c, 1.);
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var d = document, root = d.documentElement;
+  function $(s) { return d.querySelector(s); }
+  function $$(s) { return Array.prototype.slice.call(d.querySelectorAll(s)); }
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function grp(n) { return String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function tC(t) { return (t < 0 ? '−' : '') + Math.abs(t) + ' °C'; }
+  function brl(n) { return 'R$ ' + grp(n); }
+  function words(t) { var a = Math.abs(t); return (t < 0 ? 'menos ' : '') + a + (a === 1 ? ' grau' : ' graus'); }
+  function onMQ(mq, fn) { if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); }
+
+  var WA = 'https://wa.me/5500000000000';
+  var J = [
+    { n: 'Vale', a: 'o', k: 'Camada fina de lã', hi: 10, lo: 0, p: 420, demo: 8,
+      mat: 'Lã em malha fina, macia direto na pele.', peso: 'O mais leve da linha. Dobrado, cabe num bolso da mochila.',
+      why: 'Uma camada fina de lã basta para a manhã fria e o começo da trilha.' },
+    { n: 'Neblina', a: 'a', k: 'Casca impermeável', hi: 6, lo: -6, p: 890, demo: -1,
+      mat: 'Tecido impermeável com costuras seladas e capuz ajustável.', peso: 'Leve. Vai por cima de outra camada sem apertar.',
+      why: 'Perto de zero grau a água incomoda mais que o frio, e a casca mantém você seco.' },
+    { n: 'Crista', a: 'a', k: 'Casaco de pluma', hi: -2, lo: -15, p: 1380, demo: -8,
+      mat: 'Pluma natural em gomos costurados, sob um tecido que corta o vento.', peso: 'Médio. Comprime dentro do próprio bolso.',
+      why: 'A pluma guarda o calor quando o sol some e a sombra esfria tudo.' },
+    { n: 'Cume', a: 'o', k: 'Casaco de expedição', hi: -10, lo: -25, p: 2240, demo: -20,
+      mat: 'Pluma em camada dupla, casca impermeável e capuz que cabe sobre o capacete.', peso: 'O mais pesado da linha, feito para quem vai ficar parado.',
+      why: 'É o casaco para ficar parado no frio por horas e ainda sentir os dedos.' }
+  ];
+  var PAIR = {
+    '01': 'servem o Vale e a Neblina. O Vale aquece mais em tempo seco. A Neblina protege da chuva e do vento, mas aquece pouco sozinha. Com céu fechado, leve a Neblina.',
+    '12': 'servem a Neblina e a Crista. A Crista aquece mais, e a Neblina segura a água. Em dia seco, leve a Crista. Com garoa ou neve molhada, use a Neblina por cima de uma camada.',
+    '23': 'servem a Crista e o Cume. A Crista é para quem está andando e gera o próprio calor. O Cume é para quem vai passar muito tempo parado no frio.'
+  };
+
+  /* ---------- Elementos da subida ---------- */
+  var climb = $('#subida'), frame = $('#quadro'), glc = $('#gl'), snc = $('#neve');
+  var fb = $('#reserva'), fbSky = $('#reserva-ceu'), hero = $('#abertura');
+  var altEl = $('#altimetro'), altM = $('#alt-m'), altC = $('#alt-c');
+  var stops = $('#paradas'), arts = $$('#paradas .stop');
+  var wind = $('#vento'), windOut = $('#vento-out'), chillOut = $('#sensacao');
+
+  var mqR = matchMedia('(prefers-reduced-motion: reduce)');
+  var mqN = matchMedia('(max-width: 759px), (max-height: 520px)');
+  var touch = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  var rm = mqR.matches;
+
+  var S = { K: 0, Kt: 0, X: 0, Y: 0, Xt: 0, Yt: 0, T: 0 };
+  var EPS = 0.0005;
+
+  /* ---------- WebGL ---------- */
+  var gl = null, glOK = false, U = {};
+  var CAP_MIN = 360, cap = touch ? 520 : 760, CAP_HI = touch ? 1100 : 1400;
+  var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+
+  function initGL() {
+    try {
+      gl = glc.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' });
+    } catch (e) { gl = null; }
+    if (!gl) return false;
+    function sh(type, src) {
+      var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+    }
+    var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, $('#fs').textContent);
+    if (!v || !f) { gl = null; return false; }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, v); gl.attachShader(pr, f); gl.bindAttribLocation(pr, 0, 'p'); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl = null; return false; }
+    gl.useProgram(pr);
+    var b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    ['R', 'K', 'V', 'T', 'Q'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    return true;
+  }
+
+  var cssW = 0, cssH = 0;
+  function frameChanged() {
+    var w = frame.clientWidth, h = frame.clientHeight;
+    if (w === cssW && h === cssH) return false;
+    cssW = w; cssH = h; return true;
+  }
+  function render(hi) {
+    if (!glOK || !gl) return;
+    var w = cssW || 1, h = cssH || 1, big = Math.max(w, h), dpr = window.devicePixelRatio || 1;
+    var m = Math.min(hi ? CAP_HI : cap, big * dpr) / big;
+    var W = Math.max(1, Math.round(w * m)), H = Math.max(1, Math.round(h * m));
+    if (glc.width !== W || glc.height !== H) { glc.width = W; glc.height = H; } // apaga: desenha em seguida
+    gl.viewport(0, 0, W, H);
+    gl.uniform2f(U.R, W, H);
+    gl.uniform1f(U.K, S.K);
+    gl.uniform2f(U.V, S.X, S.Y);
+    gl.uniform1f(U.T, S.T);
+    gl.uniform1f(U.Q, hi ? 1 : 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function showFallback(on) {
+    fb.hidden = !on; glc.hidden = on;
+  }
+  function skyHex(K) {
+    var a = [195, 206, 222], b = [16, 35, 80], o = '#';
+    for (var i = 0; i < 3; i++) { var v = Math.round(a[i] + (b[i] - a[i]) * K); o += (v < 16 ? '0' : '') + v.toString(16); }
+    return o;
+  }
+
+  /* ---------- Interface da subida ---------- */
+  var lastAlt = -1, curTemp = null, lastF = '', lastHo = -1, lastAlto = null;
+  function updateUI() {
+    var K = S.K, raw = 920 + 3430 * K, a = Math.round(raw / 10) * 10, t = Math.round(14 - 6.5 * a / 1000);
+    var f = ((raw - 600) / 4000).toFixed(4);
+    if (f !== lastF) { lastF = f; altEl.style.setProperty('--f', f); }
+    if (a !== lastAlt) { lastAlt = a; altM.textContent = grp(a) + ' m'; altC.textContent = tC(t); }
+    if (t !== curTemp) { curTemp = t; updWind(); }
+    var ho = rm ? 1 : Math.round(clamp(1 - K / 0.08, 0, 1) * 1000) / 1000;
+    if (ho !== lastHo) { lastHo = ho; hero.style.opacity = ho; hero.style.visibility = ho < 0.01 ? 'hidden' : 'visible'; }
+    var alto = rm || K >= 0.55;
+    if (alto !== lastAlto) { lastAlto = alto; climb.classList.toggle('alto', alto); }
+    if (!rm) setStop(stopAt(K));
+    if (!glOK) fbSky.setAttribute('fill', skyHex(K));
+  }
+
+  var RG = [[0.08, 0.24], [0.34, 0.50], [0.60, 0.76], [0.86, 2]];
+  function stopAt(K) { for (var i = 0; i < 4; i++) if (K >= RG[i][0] && K <= RG[i][1]) return i; return -1; }
+
+  var shown = -1, want = -3, swT = 0;
+  function setStop(s) {
+    if (s === want) return;
+    want = s; clearTimeout(swT);
+    if (s === shown) { if (s >= 0) { stops.classList.add('on'); stops.inert = false; } return; }
+    if (shown < 0) { showStop(s); return; }
+    stops.classList.remove('on'); stops.inert = true;
+    swT = setTimeout(function () { showStop(want); }, 300);
+  }
+  function showStop(s) {
+    shown = s;
+    arts.forEach(function (el, i) { var on = i === s; el.hidden = !on; el.inert = !on; });
+    stops.classList.toggle('on', s >= 0);
+    stops.inert = s < 0;
+  }
+
+  function updWind() {
+    var v = +wind.value, T = curTemp == null ? -14 : curTemp, c;
+    if (v < 5) c = T;
+    else { var p = Math.pow(v, 0.16); c = 13.12 + 0.6215 * T - 11.37 * p + 0.3965 * T * p; }
+    c = Math.round(c);
+    windOut.textContent = v + ' km/h';
+    chillOut.textContent = tC(c);
+    wind.setAttribute('aria-valuetext', 'Vento de ' + v + ' km/h, sensação térmica de ' + words(c));
+  }
+
+  /* ---------- Laço da montanha ---------- */
+  var raf = 0, last = 0, stillSince = -1, hiDone = false, active = true, ftS = 0, ftN = 0;
+  function tick(now) {
+    raf = 0;
+    var ms = last ? now - last : 0, dt = Math.min(ms / 1000, 0.1);
+    last = now;
+    var kA = 1 - Math.exp(-dt * 6), vA = 1 - Math.exp(-dt * 4);
+    S.K += (S.Kt - S.K) * kA; S.X += (S.Xt - S.X) * vA; S.Y += (S.Yt - S.Y) * vA;
+    var kM = Math.abs(S.Kt - S.K) >= EPS, xM = Math.abs(S.Xt - S.X) >= EPS, yM = Math.abs(S.Yt - S.Y) >= EPS;
+    if (!kM) S.K = S.Kt; if (!xM) S.X = S.Xt; if (!yM) S.Y = S.Yt;
+    updateUI();
+    if (kM || xM || yM) {
+      if (kM) S.T += dt;            // o tempo das nuvens só anda durante a subida
+      render(false); hiDone = false; stillSince = -1;
+      if (ms > 0) {
+        ftS += ms; ftN++;
+        if (ftN >= 10) { if (ftS / ftN > 40 && cap > CAP_MIN) cap = Math.max(CAP_MIN, Math.round(cap * 0.75)); ftS = 0; ftN = 0; }
+      }
+    } else {
+      if (stillSince < 0) stillSince = now;
+      if (now - stillSince >= 150) {
+        if (!hiDone) { render(true); hiDone = true; }
+        ftS = 0; ftN = 0; last = 0;
+        return;                     // tudo chegou ao alvo: o laço para
+      }
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  function wake() {
+    if (rm || !active) return;
+    if (!raf) { last = 0; stillSince = -1; raf = requestAnimationFrame(tick); }
+    wakeSnow();
+  }
+  function targets() {
+    if (rm) { S.Kt = 1; return; }
+    var r = climb.getBoundingClientRect(), span = r.height - frame.clientHeight;
+    S.Kt = span > 0 ? clamp(-r.top / span, 0, 1) : 0;
+  }
+
+  /* ---------- Neve ---------- */
+  var sx = snc.getContext('2d'), fl = [], sw = 1, shh = 1, sraf = 0, slast = 0;
+  function seed(f, w, h, any) {
+    f.x = Math.random() * w; f.y = any ? Math.random() * h : -4;
+    f.r = 1 + Math.random() * 2; f.a = 0.3 + Math.random() * 0.6;
+    f.v = 26 + f.r * 18 + Math.random() * 22; f.ph = Math.random() * 6.283; f.s = 0.4 + Math.random() * 0.9;
+  }
+  function sizeSnow() {
+    var w = cssW || frame.clientWidth, h = cssH || frame.clientHeight, dp = Math.min(window.devicePixelRatio || 1, 2);
+    var W = Math.max(1, Math.round(w * dp)), H = Math.max(1, Math.round(h * dp)), max = mqN.matches ? 110 : 220;
+    sw = w; shh = h;
+    if (fl.length !== max) { fl = []; for (var i = 0; i < max; i++) { var o = {}; seed(o, w, h, true); fl.push(o); } }
+    if (snc.width !== W || snc.height !== H) {
+      snc.width = W; snc.height = H; sx.setTransform(dp, 0, 0, dp, 0, 0);
+      drawSnow(0, performance.now());   // redesenha logo após apagar
+    }
+  }
+  function smooth(a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
+  function dens(K) { return smooth(0.2, 0.32, K) * (1 - 0.72 * smooth(0.5, 0.68, K)); }
+  function drawSnow(dt, now) {
+    sx.clearRect(0, 0, sw, shh);
+    if (rm) return 0;
+    var n = Math.round(fl.length * dens(S.K));
+    if (!n) return 0;
+    var v = +wind.value, wx = v * 5.5, fall = 1 + v / 90;
+    sx.fillStyle = '#fff';
+    for (var i = 0; i < n; i++) {
+      var f = fl[i];
+      f.y += f.v * fall * dt;
+      f.x += (wx * (0.55 + 0.25 * f.r) + Math.sin(now * 0.001 * f.s + f.ph) * 14) * dt;
+      if (f.y > shh + 4) seed(f, sw, shh, false);
+      if (f.x > sw + 4) f.x -= sw + 8; else if (f.x < -4) f.x += sw + 8;
+      sx.globalAlpha = f.a;
+      sx.beginPath(); sx.arc(f.x, f.y, f.r / 2, 0, 6.283); sx.fill();
+    }
+    sx.globalAlpha = 1;
+    return n;
+  }
+  function snowTick(now) {
+    sraf = 0;
+    var dt = slast ? Math.min((now - slast) / 1000, 0.05) : 0;
+    slast = now;
+    var n = drawSnow(dt, now);
+    if (active && !rm && (n > 0 || raf)) sraf = requestAnimationFrame(snowTick); else slast = 0;
+  }
+  function wakeSnow() { if (!sraf && active && !rm) { slast = 0; sraf = requestAnimationFrame(snowTick); } }
+
+  /* ---------- Atividade ---------- */
+  var visClimb = true;
+  function setActive() {
+    var a = visClimb && !d.hidden;
+    if (a === active) return;
+    active = a;
+    if (!a) { cancelAnimationFrame(raf); raf = 0; cancelAnimationFrame(sraf); sraf = 0; last = 0; slast = 0; }
+    else { targets(); wake(); }
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visClimb = es[es.length - 1].isIntersecting; setActive(); }).observe(climb);
+  }
+  d.addEventListener('visibilitychange', setActive);
+
+  /* ---------- Modo de movimento ---------- */
+  var hiT = 0;
+  function applyMode() {
+    rm = mqR.matches;
+    root.classList.toggle('rm', rm);
+    cancelAnimationFrame(raf); raf = 0; cancelAnimationFrame(sraf); sraf = 0;
+    clearTimeout(swT);
+    if (rm) {
+      climb.appendChild(stops);
+      arts.forEach(function (el) { el.hidden = false; el.inert = false; });
+      stops.inert = false; stops.classList.add('on');
+      shown = -2; want = -2;
+      S.K = S.Kt = 1; S.X = S.Y = S.Xt = S.Yt = 0;
+    } else {
+      frame.appendChild(stops);
+      arts.forEach(function (el) { el.hidden = true; el.inert = true; });
+      stops.inert = true; stops.classList.remove('on');
+      shown = -1; want = -3;
+      targets(); S.K = S.Kt;
+    }
+    lastHo = -1; lastAlto = null;
+  }
+  function refresh() {
+    frameChanged(); sizeSnow(); updateUI();
+    if (rm) { drawSnow(0, 0); render(true); hiDone = true; }
+    else { render(false); hiDone = false; wake(); }
+  }
+  onMQ(mqR, function () { applyMode(); refresh(); });
+  onMQ(mqN, function () { sizeSnow(); });
+
+  /* ---------- Eventos ---------- */
+  function poke() { targets(); wake(); }
+  window.addEventListener('scroll', poke, { passive: true });
+  window.addEventListener('keydown', poke);
+  window.addEventListener('touchstart', function () { S.Xt = S.Yt = 0; poke(); }, { passive: true });
+  window.addEventListener('touchmove', poke, { passive: true });
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'mouse') {
+      S.Xt = clamp(e.clientX / window.innerWidth * 2 - 1, -1, 1);
+      S.Yt = clamp(1 - e.clientY / window.innerHeight * 2, -1, 1);
+    } else { S.Xt = 0; S.Yt = 0; }
+    wake();
+  }, { passive: true });
+  function onResize() {
+    targets();
+    if (frameChanged()) {
+      sizeSnow();
+      if (rm) {
+        render(false);
+        clearTimeout(hiT); hiT = setTimeout(function () { render(true); }, 150);
+        return;
+      }
+      render(false); hiDone = false; stillSince = -1;
+    }
+    wake();
+  }
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
+  wind.addEventListener('input', function () { updWind(); wakeSnow(); });
+
+  glc.addEventListener('webglcontextlost', function (e) {
+    e.preventDefault(); glOK = false; gl = null; showFallback(true); updateUI();
+  }, false);
+  glc.addEventListener('webglcontextrestored', function () {
+    glOK = initGL();
+    if (glOK) { showFallback(false); render(rm); hiDone = rm; if (!rm) wake(); }
+  }, false);
+
+  /* ---------- Qual casaco levar ---------- */
+  var tempIn = $('#temp'), tempOut = $('#temp-out'), chart = $('#grafico'), rows = $$('#grafico .row'), advice = $('#conselho');
+  var dName = $('#d-name'), dKind = $('#d-kind'), dMat = $('#d-mat'), dPeso = $('#d-peso'), dFaixa = $('#d-faixa'), dPreco = $('#d-preco');
+  var sel = 1;
+  function tempVal() { return 10 - +tempIn.value; }
+  function choose(i) {
+    sel = i;
+    rows.forEach(function (r, k) { r.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    var j = J[i];
+    dName.textContent = j.n; dKind.textContent = j.k; dMat.textContent = j.mat; dPeso.textContent = j.peso;
+    dFaixa.textContent = 'De ' + tC(j.hi) + ' a ' + tC(j.lo); dPreco.textContent = brl(j.p);
+  }
+  function updTemp() {
+    var t = tempVal();
+    tempOut.textContent = tC(t);
+    tempIn.setAttribute('aria-valuetext', words(t));
+    chart.style.setProperty('--p', ((10 - t) / 35).toFixed(4));
+    var idx = [];
+    J.forEach(function (j, i) {
+      var fit = t <= j.hi && t >= j.lo;
+      rows[i].classList.toggle('fit', fit);
+      rows[i].querySelector('.row-fit').textContent = fit ? ', serve para esta temperatura' : ', não serve para esta temperatura';
+      if (fit) idx.push(i);
+    });
+    var lead = 'A ' + tC(t) + ', ';
+    if (idx.length === 1) { var j = J[idx[0]]; advice.textContent = lead + 'leve ' + j.a + ' ' + j.n + '. ' + j.why; }
+    else advice.textContent = lead + (PAIR[idx.join('')] || 'nenhum casaco da linha foi feito para essa temperatura.');
+    if (idx.length && idx.indexOf(sel) < 0) choose(idx[0]);
+  }
+  function pick(i) { tempIn.value = String(10 - J[i].demo); updTemp(); choose(i); }
+  tempIn.addEventListener('input', updTemp);
+  rows.forEach(function (r, i) { r.addEventListener('click', function () { choose(i); }); });
+  $$('[data-j]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var i = +a.getAttribute('data-j');
+      pick(i);
+      rows[i].focus({ preventScroll: true });
+      $('#casacos').scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
+  /* ---------- Pedido ---------- */
+  var form = $('#pedido'), fC = $('#f-casaco'), fT = $('#f-tamanho'), fCity = $('#f-cidade'), sum = $('#resumo'), err = $('#f-erro');
+  function updSum() {
+    var j = J[+fC.value], city = fCity.value.trim();
+    sum.textContent = j.n + ', ' + j.k.toLowerCase() + ', tamanho ' + fT.value + ': ' + brl(j.p) + '.' + (city ? ' Entrega em ' + city + '.' : '');
+  }
+  $('#d-buy').addEventListener('click', function () { fC.value = String(sel); updSum(); });
+  fC.addEventListener('change', updSum); fT.addEventListener('change', updSum);
+  fCity.addEventListener('input', function () {
+    if (fCity.value.trim()) { err.hidden = true; fCity.removeAttribute('aria-invalid'); }
+    updSum();
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var city = fCity.value.trim();
+    if (!city) { err.hidden = false; fCity.setAttribute('aria-invalid', 'true'); fCity.focus(); return; }
+    var j = J[+fC.value];
+    var msg = [
+      'Olá, Cimo. Gostaria de fazer um pedido.',
+      '',
+      'Casaco: ' + j.n + ' (' + j.k.toLowerCase() + ')',
+      'Tamanho: ' + fT.value,
+      'Preço: ' + brl(j.p),
+      'Cidade de entrega: ' + city,
+      '',
+      'Vocês podem me informar o valor do frete e o prazo de entrega? Obrigado.'
+    ].join('\n');
+    var url = WA + '?text=' + encodeURIComponent(msg);
+    var w = window.open(url, '_blank');
+    if (w) { try { w.opener = null; } catch (x) {} } else { location.href = url; }
+  });
+
+  /* ---------- Início ---------- */
+  applyMode();
+  glOK = initGL();
+  if (!glOK) showFallback(true);
+  updWind(); updTemp(); choose(sel); updSum();
+  refresh();
+})();
+</script>
+</body>
+</html>
