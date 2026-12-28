@@ -94,7 +94,8 @@ function letreiro(texto) {
 }
 ```
 
-- Em movimento, no máximo 1.100 px no maior lado (640 px em telas de toque) e `Q` em 1. Com tudo parado, desenhe um último quadro com até 1.800 px (1.200 px em telas de toque) e `Q` em 4, e pare o laço. Se a média de 10 quadros passar de 40 ms, reduza o limite em 25%, até 400 px.
+- Em movimento, no máximo 1.100 px no maior lado (900 px em telas de toque) e `Q` em 1. Com tudo parado, desenhe um último quadro com até 1.800 px (1.500 px em telas de toque) e `Q` em 4, e pare o laço.
+- Se a mediana de 10 quadros passar de 40 ms, reduza em 25% o limite em movimento, até 560 px. Use a mediana, e não a média, para um tranco isolado não derrubar a qualidade. Depois de uma redução, o quadro parado usa 1.200 px e `Q` em 1, e nunca menos que isso: é nele que a pessoa lê o nome no capô.
 - Só pare o laço quando todos os valores chegarem ao alvo, com diferença menor que 0,0005. Religue a cada rolagem, toque, tecla, letra digitada, troca de cor ou redimensionamento.
 - Pare quando a cena sair da tela ou a aba estiver oculta. Ao redimensionar, redesenhe no mesmo instante. Se o contexto WebGL se perder, recrie tudo quando ele voltar.
 - O canvas tem `aria-hidden="true"` e `touch-action: pan-y`.

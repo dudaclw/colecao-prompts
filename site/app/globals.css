@@ -93,3 +93,4 @@ footer{padding:72px calc(var(--lado) + clamp(0px,2.4vw,32px)) 24px;display:grid;
 @media(max-width:760px){.ficha{grid-template-columns:1fr}.pegar{justify-items:start}}
 @media(max-width:640px){.barra .pilulas{display:none}.heroi::after{background:radial-gradient(95% 62% at 50% 48%,#031412e0 30%,#03141200)}}
 .texto .resto{padding:0 24px 24px;color:var(--t1)}
+.filme{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.filme.on{opacity:1}

@@ -1,25 +1,22 @@
 import Aviso from '@/components/Aviso'
 import Comparador from '@/components/Comparador'
-import Fluido from '@/components/Fluido'
+import Galeria from '@/components/Galeria'
 import MiniSite from '@/components/MiniSite'
 import { Cartao, CartaoPeca, Grande } from '@/components/Cartoes'
-import { Brilho, Comprar, Nav, Rodape, Seta } from '@/components/Comum'
+import { Brilho, Comprar, Rodape, Seta } from '@/components/Comum'
 import { PECAS } from '@/components/Pecas'
-import { ABERTURAS, PRECO, SITES, TEXTURAS } from '@/components/dados'
+import { ABERTURAS, GALERIA, MARCA, PRECO, SITES, TEXTURAS } from '@/components/dados'
 import { pedido } from '@/components/pedido'
 
 const ORDEM = [...SITES].sort((a, b) => +!!b.pronto - +!!a.pronto)
+const OBRAS = GALERIA.map(([id, para]) => { const x = SITES.find(s => s.pronto === id)!; return { id, para, nome: x.nome, tipo: x.tipo } })
 const Topo = ({ t, link, href }: { t: string; link: string; href: string }) => <div className="topo"><div><span className="selo"><Brilho />Feito para o Claude Code</span><h2>{t}</h2></div><a href={href}>{link}<Seta /></a></div>
 
 export default function Pagina() {
   return <>
-    <a className="faixa" href="/planos/"><span><b>LANÇAMENTO</b> · Coleção completa por {PRECO.colecao}<span className="so">, em pagamento único</span></span><Seta /></a>
-    <Nav />
+    <nav className="nav-galeria" aria-label="Principal"><div><a href="/loja/">Loja</a><a className="so-largo" href="#comparar">Comparar</a></div><a className="marca" href="/"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden><path fill="currentColor" d="M3 21 10.200 3h3.600L21 21h-4.300L12 8.400 9.900 14h3.500l1.300 3.400H8.600L7.300 21Z" /></svg>{MARCA.forte}</a><div><a href="/planos/">Planos</a><a className="so-largo" href="/totalidade/">Teste grátis</a></div></nav>
     <main id="topo">
-      <header className="heroi"><Fluido pal={['#03110f', '#0c4a45', '#6fb3a0', '#f0ead2']} s={2.6} /><div>
-        <span className="selo">Feito para o Claude Code</span><h1>Seu site com cara de estúdio.</h1>
-        <p>Prompts de sites, componentes e texturas para a sua IA.<br /><b>Você cola, ela constrói.</b></p>
-        <a className="metal" href="/loja/">Ver a loja<span><Seta /></span></a></div></header>
+      <Galeria obras={OBRAS} />
 
       <section id="sites"><Topo t="Sites e landing pages" link="Ver na loja" href="/loja/?tipo=sites" /><div className="grade">{ORDEM.slice(0, 8).map(x => <Cartao key={x.nome} x={x} />)}</div>
         <div className="espia"><div className="grade">{ORDEM.slice(8).map(x => <Cartao key={x.nome} x={x} />)}</div></div></section>

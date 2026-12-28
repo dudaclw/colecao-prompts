@@ -1,0 +1,63 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modelo 2, Galeria</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&display=swap"><link rel="stylesheet" href="base.css"><style>
+body{font-family:Archivo,sans-serif}h1,h2,.marca{font-stretch:125%}
+.topo{position:absolute;z-index:3;inset:0 0 auto;padding:18px var(--lado);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:16px}.topo .marca{grid-column:2;font-weight:600;font-size:18px}.topo>a{min-height:44px;display:inline-flex;align-items:center}.topo>a:last-child{justify-self:end}
+.heroi{position:relative;height:100svh;min-height:640px;overflow:hidden;display:grid;grid-template-rows:1fr auto}
+.palco{position:absolute;inset:0 0 31%;perspective:var(--p);perspective-origin:50% 46%;cursor:grab;touch-action:pan-y;user-select:none}.palco:active{cursor:grabbing}
+.anel{position:absolute;left:50%;top:52%;transform-style:preserve-3d}
+.quadro{position:absolute;width:var(--w);aspect-ratio:1.6;margin:calc(var(--w)/-3.2) calc(var(--w)/-2);backface-visibility:hidden;display:block}
+.quadro img{width:100%;height:100%;object-fit:cover;border-radius:3px;pointer-events:none}.quadro .chao{position:absolute;top:calc(100% + 10px);transform:scaleY(-1);opacity:.32;-webkit-mask:linear-gradient(#0000 45%,#000);mask:linear-gradient(#0000 45%,#000)}
+.quadro::after{content:"";position:absolute;inset:-1px -1px -100%;background:#000;opacity:var(--s,0)}
+.fala{position:relative;z-index:2;grid-row:2;padding:0 var(--lado) 96px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px}
+h1{font-size:clamp(34px,4.9vw,76px);line-height:1;letter-spacing:-.035em;font-weight:500}h1 span{display:block}h1 #para{color:var(--verde);transition:opacity .25s,filter .25s}h1 #para.muda{opacity:0;filter:blur(8px)}
+.fala p{margin-top:18px;color:var(--t2);font-size:18px}.acoes{display:flex;gap:10px;align-items:center}.botao{border-radius:99px}.seta{width:52px;height:52px;border-radius:50%;border:1px solid #ffffff3d;display:grid;place-items:center}.seta:hover{background:#fff;color:#000}
+section{padding:clamp(100px,12vw,180px) var(--lado) 0}h2{font-size:clamp(28px,3.4vw,52px);line-height:1.06;letter-spacing:-.03em;font-weight:500;max-width:17em}
+.monta{display:grid;grid-template-columns:minmax(300px,1fr) 1.6fr;gap:clamp(32px,5vw,80px);align-items:center;margin-top:52px}
+.pedido{font-size:clamp(20px,1.75vw,27px);line-height:1.6;color:var(--t2)}.pedido input{font:inherit;font-weight:500;color:#fff;background:none;border:0;border-bottom:1px solid var(--verde);width:100%;padding:4px 0;border-radius:0}.pedido label{display:block;margin-bottom:24px;font-size:16px}.pedido label input{font-size:clamp(22px,2vw,30px)}
+.tela{position:relative;aspect-ratio:1.6;overflow:hidden;border-radius:4px;background:#000 url(/demos/totalidade.jpg) center/cover}.tela iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
+.fim{display:grid;justify-items:center;text-align:center;gap:26px;padding-bottom:180px}.fim h2{font-size:clamp(38px,6vw,96px);max-width:12em;line-height:.98}.fim p{color:var(--t2);max-width:34em;font-size:18px}
+@media(max-width:760px){.palco{inset:0 0 42%}.fala{grid-template-columns:1fr;gap:20px;padding-bottom:84px}.fala p{margin-top:12px;font-size:16px}.monta{grid-template-columns:1fr}}
+</style></head><body>
+<div class="heroi"><header class="topo"><a href="/loja/">Loja</a><a class="marca" href="galeria.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 21 10.200 3h3.600L21 21h-4.300L12 8.400 9.900 14h3.500l1.300 3.400H8.600L7.300 21Z"/></svg> Acervo</a><a href="/planos/">Planos</a></header>
+<div class="palco"><div class="anel"></div></div>
+<div class="fala"><div><h1><span>Um site pronto para</span><span id="para" aria-live="polite">a sua pizzaria</span></h1><p>Escolha na parede, cole o prompt na sua IA e ela constrói.</p></div><div class="acoes"><button class="seta" id="ant" aria-label="Site anterior"><svg width="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5"/></svg></button><button class="seta" id="prox" aria-label="Próximo site"><svg width="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5"/></svg></button><button class="botao" id="ver">Abrir Redonda</button></div></div></div>
+<section><h2>Escreva o nome do seu negócio e veja o site mudar na hora</h2><div class="monta"><div class="pedido"><label>Nome<input id="n" value="Totalidade" maxlength="18" autocomplete="off"></label><label>O que é<input id="f" value="três noites de música ao ar livre" maxlength="60" autocomplete="off"></label><p id="frase"></p></div><div class="tela"><iframe src="/demos/totalidade.html" loading="lazy" tabindex="-1" title="Site Totalidade com o nome que você escreveu"></iframe></div></div></section>
+<section class="fim"><h2>A galeria inteira por R$&nbsp;97</h2><p>Você paga uma vez e usa nos seus projetos e nos dos seus clientes. Se preferir só um prompt, ele custa R$&nbsp;39.</p><a class="botao" href="/planos/">Ver os planos</a><a class="liso" href="/totalidade/">Testar um prompt grátis</a></section>
+<script type="module">
+import { ITENS, abrir, laco, calmo } from './base.js'
+const Q = 18, G = 360 / Q, palco = document.querySelector('.palco'), anel = document.querySelector('.anel'), para = document.querySelector('#para'), ver = document.querySelector('#ver')
+anel.innerHTML = Array.from({ length: Q }, (_, i) => { const x = ITENS[i % 9]; return `<div class="quadro"><img src="${x.capa}" alt="" draggable="false"><img class="chao" src="${x.capa}" alt="" draggable="false"></div>` }).join('')
+const quadros = [...anel.children]
+let W = 0, raio = 0, P = 0, ang = 40, alvo = 0, vel = 0, pega = null, mx = 0, ox = 0, atual = -1, parado = 0
+function mede() { const L = palco.clientWidth, H = palco.clientHeight; W = Math.min(L * (L < 760 ? .74 : .385), H * 1.2); raio = W / 2 / Math.tan(Math.PI / Q) * 1.045; P = raio * .92; palco.style.setProperty('--w', W + 'px'); palco.style.setProperty('--p', P + 'px'); passo(0) }
+const mod = (a, n) => ((a % n) + n) % n
+function passo(dt) {
+  if (!pega) { parado += dt; if (parado > 5 && !calmo.matches) { parado = 0; alvo = Math.round(alvo / G) * G - G } ang += (alvo - ang) * (dt ? 1 - Math.exp(-dt * 4.5) : 1) } else ang += (alvo - ang) * (dt ? 1 - Math.exp(-dt * 18) : 1)
+  ox += (mx - ox) * (1 - Math.exp(-dt * 4)); const a = ang - ox * 5
+  // o olho fica um pouco atrás do centro da sala: dá para ver a parede fazendo a curva
+  anel.style.transform = `translateZ(${raio * .92}px)`
+  quadros.forEach((q, i) => { const t = mod(i * G + a + 180, 360) - 180; q.style.visibility = Math.abs(t) > 72 ? 'hidden' : ''; q.style.transform = `rotateY(${-t}deg) translateZ(${-raio}px)`; q.style.setProperty('--s', Math.min(.86, Math.max(0, Math.abs(t) - 5) / 46)) })
+  const i = mod(-Math.round(ang / G), 9)
+  if (i !== atual) { const x = ITENS[i], primeiro = atual < 0; atual = i; ver.textContent = `Abrir ${x.nome}`; if (primeiro) para.textContent = x.para; else { para.classList.add('muda'); setTimeout(() => { para.textContent = ITENS[atual].para; para.classList.remove('muda') }, 220) } }
+}
+const gira = n => { alvo = Math.round(alvo / G) * G + n * G; parado = 0; if (calmo.matches) passo(0) }
+document.querySelector('#ant').onclick = () => gira(1); document.querySelector('#prox').onclick = () => gira(-1); ver.onclick = () => abrir(ITENS[atual].id)
+palco.onpointerdown = e => { pega = { x: e.clientX, a: alvo, foi: 0 }; palco.setPointerCapture(e.pointerId) }
+palco.onpointermove = e => { mx = e.pointerType === 'mouse' ? e.clientX / innerWidth * 2 - 1 : 0; if (pega) { const d = e.clientX - pega.x; vel = d - pega.foi; pega.foi = d; alvo = pega.a + d / W * G; if (calmo.matches) passo(0) } }
+palco.onpointerup = e => { if (!pega) return; const foi = Math.abs(pega.foi); pega = null; parado = 0
+  if (foi < 6) { const el = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.closest?.('.quadro'))?.closest('.quadro'); if (el) { const i = quadros.indexOf(el), t = mod(i * G + ang + 180, 360) - 180; Math.abs(t) < G / 2 ? abrir(ITENS[i % 9].id) : gira(-Math.round(t / G)) } }
+  else { alvo = Math.round((alvo + vel * 1.2 / W * G) / G) * G; if (calmo.matches) passo(0) } }
+palco.onpointercancel = () => { pega = null; gira(0) }; palco.onpointerleave = () => mx = 0
+new ResizeObserver(mede).observe(palco); laco(palco, passo)
+// o exemplo é o site de verdade: o nome entra direto nele
+const n = document.querySelector('#n'), f = document.querySelector('#f'), tela = document.querySelector('.tela'), site = tela.querySelector('iframe'), frase = document.querySelector('#frase')
+const poe = () => {
+  const nome = n.value.trim() || 'Seu nome', faz = f.value.trim(); frase.textContent = `“Crie um site para ${nome}${faz ? `: ${faz}` : ''}.”`
+  const d = site.contentDocument, h = d?.querySelector('.abertura h1'); if (!h) return
+  h.textContent = nome; h.style.whiteSpace = 'nowrap'; h.style.fontSize = Math.min(110, 1050 / nome.length) + 'px'
+  const p = h.parentElement.querySelector('p'); if (p) p.textContent = faz
+  const m = d.querySelector('.abertura a'); if (m) m.textContent = nome
+}
+n.oninput = f.oninput = poe; site.onload = poe; poe()
+new ResizeObserver(() => site.style.transform = `scale(${tela.clientWidth / 1280})`).observe(tela)
+</script></body></html>

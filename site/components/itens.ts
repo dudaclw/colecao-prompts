@@ -47,4 +47,28 @@ export const ITENS: Record<string, { resumo: string; trocas: [string, string][] 
       ['Preços e depoimentos', 'Os preços das peças ficam em “A página”. Os depoimentos são de exemplo: coloque os dos seus clientes antes de publicar.'],
     ],
   },
+  redonda: {
+    resumo: 'Uma pizzaria em que a pizza é o site: ela ocupa a tela, muda de sabor fatia por fatia, leva a cor da página junto e já deixa o pedido preenchido.',
+    trocas: [
+      ['A marca', 'Nome, bairro, horário, WhatsApp e cores dos textos entram por um formulário que vem com o prompt.'],
+      ['Sabores e preços', 'Nomes, frases, preços e a cor de fundo ficam na tabela de “Cores e letras”. As cinco coberturas são desenhadas no código da imagem: para outro sabor, peça à IA que combine os ingredientes que já existem.'],
+      ['A entrega', 'Taxa, borda, tamanhos e distância ficam em “O resto da página”. Troque pelos seus antes de publicar.'],
+    ],
+  },
+  miolo: {
+    resumo: 'Uma padaria em que rolar a página é passar a madrugada: a massa cresce, recebe o corte, entra no forno, ganha cor e se abre às seis da manhã.',
+    trocas: [
+      ['A marca', 'Nome, endereço, horário, WhatsApp e cores entram por um formulário que vem com o prompt.'],
+      ['Os pães', 'Troque nomes, pesos e preços na parte “Pães”. O desenho tem quatro formatos: pão comprido, baguete, broa e redondo.'],
+      ['As fornadas', 'Os horários e o que sai em cada um ficam em “Fornadas”. A encomenda só oferece a fornada que tem todos os pães escolhidos.'],
+    ],
+  },
+  aceso: {
+    resumo: 'Um prédio em que a noite cai com a rolagem e só acendem as janelas dos apartamentos à venda. A pessoa escolhe uma, entra pela varanda e vê a sala por dentro.',
+    trocas: [
+      ['A marca', 'Nome, bairro, WhatsApp e cores entram por um formulário que vem com o prompt.'],
+      ['Os apartamentos', 'Número, andar, área, vagas e preço ficam na tabela “Os apartamentos”. A cena, a planta, a lista e o pedido de visita usam os mesmos dados.'],
+      ['O que é exemplo', 'O prédio e a sala são ilustrativos. Troque os tempos a pé e complete o CRECI e o registro da incorporação antes de publicar.'],
+    ],
+  },
 }

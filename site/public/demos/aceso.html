@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aceso, apartamentos à venda no Alto da Glória, Curitiba</title>
+<meta name="description" content="Prédio residencial no Alto da Glória, em Curitiba, com seis apartamentos à venda, prontos para morar. Escolha uma janela acesa e entre para conhecer a sala.">
+<meta name="theme-color" content="#0b0e18">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root {
+  --noite: #0b0e18; --neblina: #e6e8f0; --ardosia: #a3a9bd; --lampada: #ffc582;
+  --fio: rgba(230, 232, 240, .16);
+  --m: clamp(20px, 4vw, 64px);
+  --vao: clamp(96px, 13vw, 200px);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--noite); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--noite); color: var(--neblina); font: 400 17px/1.55 'Schibsted Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, p, ul, ol, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2 { font-weight: 500; letter-spacing: -.04em; line-height: 1; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--neblina); outline-offset: 3px; box-shadow: 0 0 0 3px var(--noite); }
+.apoio { color: var(--ardosia); max-width: 46ch; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.bt { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 8px 22px; border: 1px solid var(--fio); border-radius: 999px; background: var(--noite); color: var(--neblina); font-weight: 500; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: border-color .2s, background-color .2s, color .2s; }
+.bt:hover { border-color: var(--neblina); }
+.bt[aria-pressed="true"] { background: var(--neblina); color: var(--noite); }
+.bt.cheio { background: var(--lampada); border-color: var(--lampada); color: var(--noite); font-weight: 600; }
+.bt.cheio:hover { background: var(--neblina); border-color: var(--neblina); }
+.bt svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; }
+
+/* palco */
+.palco { position: relative; height: 760vh; height: 760svh; }
+.quadro { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--noite); -webkit-user-select: none; user-select: none; }
+.quadro > canvas, .reserva, .reserva svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#tela { touch-action: pan-y; transition: opacity .25s linear; }
+#tela.some { opacity: 0; }
+#tela.gira { cursor: grab; }
+#tela.gira:active { cursor: grabbing; }
+/* halo escuro só em volta das letras: garante leitura sobre o céu claro e sobre a parede acesa, sem criar um fundo */
+.menu, .pular, .titulo, .contagem { text-shadow: 0 0 1px rgba(11, 14, 24, .9), 0 0 5px rgba(11, 14, 24, .8), 0 0 14px rgba(11, 14, 24, .75), 0 0 32px rgba(11, 14, 24, .7); }
+.menu { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px var(--m); pointer-events: none; }
+.menu a, .pular { pointer-events: auto; display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: none; }
+.menu a:hover, .pular:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.menu .nome { font-size: 24px; font-weight: 600; letter-spacing: -.04em; }
+.menu div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
+.menu .cel { display: none; }
+.pular { position: absolute; z-index: 4; right: var(--m); bottom: 20px; }
+
+.titulo, .contagem { position: absolute; z-index: 2; left: var(--m); bottom: var(--m); width: calc(50% - 6vh - var(--m) - 20px); width: calc(50% - 6svh - var(--m) - 20px); pointer-events: none; }
+.titulo h1 { font-size: clamp(72px, 13vw, 220px); line-height: .95; margin-left: -.045em; }
+.titulo p { margin-top: 18px; max-width: 36ch; }
+.contagem { opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+.contagem.on { opacity: 1; visibility: visible; }
+.contagem .frase { font-size: clamp(32px, 4.6vw, 76px); font-weight: 500; letter-spacing: -.04em; line-height: 1.02; }
+.contagem .ultima { margin-top: 14px; }
+
+.janelas { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.janelas button { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.janelas button:focus-visible { outline: none; box-shadow: none; }
+.janelas i { position: absolute; border: 2px solid var(--lampada); opacity: 0; transition: opacity .15s; }
+.janelas button:hover i, .janelas button:focus-visible i, .janelas .marca i { opacity: 1; }
+.janelas button:focus-visible i { outline: 2px solid var(--neblina); outline-offset: 1px; }
+.etiqueta { position: absolute; z-index: 2; left: 0; top: 0; height: 26px; padding: 0 9px; border-radius: 3px; background: var(--noite); color: var(--lampada); font-weight: 500; line-height: 26px; white-space: nowrap; pointer-events: none; }
+
+.painel { position: absolute; z-index: 3; left: var(--m); bottom: var(--m); width: min(400px, calc(50% - 6vh - var(--m) - 20px)); width: min(400px, calc(50% - 6svh - var(--m) - 20px)); max-height: calc(100% - 84px); overflow: auto; padding: 24px; border: 1px solid var(--fio); border-radius: 4px; background: var(--noite); display: grid; grid-template-columns: 1fr; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.painel.on { opacity: 1; visibility: visible; }
+.painel h2 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.05; }
+.painel .dados { margin-top: 14px; color: var(--ardosia); }
+.painel .preco { margin-top: 10px; font-size: 26px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+.painel .acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.painel .acoes .cheio { flex: 1 0 100%; }
+.painel .acoes .seta { flex: 1 1 0; padding: 8px 12px; }
+.painel :focus-visible { outline-offset: -4px; box-shadow: none; }
+.painel .cheio:focus-visible { outline-color: var(--noite); }
+
+.visita-cena { position: absolute; z-index: 3; left: var(--m); right: var(--m); bottom: var(--m); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; pointer-events: none; }
+.legenda { min-height: 44px; padding: 9px 20px; border-radius: 999px; background: var(--noite); opacity: 0; visibility: hidden; transition: opacity .18s, visibility .18s; }
+.legenda.on { opacity: 1; visibility: visible; }
+.fim { display: flex; flex-wrap: wrap; gap: 8px; pointer-events: auto; }
+.olhar button { position: absolute; z-index: 3; top: 50%; width: 44px; height: 44px; min-height: 44px; margin-top: -22px; padding: 0; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.olhar.on button { opacity: 1; visibility: visible; }
+.olhar .esq { left: 12px; } .olhar .dir { right: 12px; }
+
+.alta .titulo, .alta .contagem { width: auto; right: var(--m); bottom: 16px; }
+.alta .titulo p { margin-top: 8px; max-width: 46ch; line-height: 1.45; }
+.alta .contagem { bottom: 28px; }
+.alta .contagem .ultima { margin-top: 6px; }
+.alta .painel { left: 0; right: 0; bottom: 0; width: auto; max-height: 28vh; max-height: 28svh; padding: 10px var(--m) max(12px, env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 12px; }
+.alta .contagem .frase { font-size: clamp(28px, 6vw, 60px); }
+/* ao aparecer, a visibilidade muda na hora: assim o foco do teclado já pode entrar */
+.contagem.on, .painel.on, .olhar.on button { transition: opacity .3s; }
+.legenda.on { transition: opacity .18s; }
+.alta .painel h2 { font-size: 22px; line-height: 1.08; }
+.alta .painel .dados { grid-area: 2 / 1 / 3 / 3; margin-top: 2px; line-height: 1.4; }
+.alta .painel .preco { grid-area: 1 / 2; margin: 0; font-size: 20px; }
+.alta .painel .acoes { grid-area: 3 / 1 / 4 / 3; margin-top: 8px; flex-wrap: nowrap; }
+.alta .painel .acoes .cheio { flex: 1 1 auto; min-height: 46px; }
+.alta .painel .acoes .seta { flex: 0 0 52px; min-height: 46px; padding: 0; }
+.alta .painel .longo, .alta .seta span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.alta .visita-cena { bottom: 24px; }
+.alta .pular { display: none; }
+@media (max-width: 699px) {
+  .menu .larga, .pular { display: none; }
+  .menu .cel { display: inline-flex; }
+}
+@media (max-height: 520px) {
+  .menu { padding-block: 4px; }
+  html:not(.alta) .titulo, html:not(.alta) .contagem, html:not(.alta) .painel, html:not(.alta) .visita-cena { bottom: 16px; }
+  html:not(.alta) .titulo p { margin-top: 6px; line-height: 1.4; }
+  html:not(.alta) .painel { max-height: calc(100% - 68px); padding: 14px; }
+  html:not(.alta) .painel h2 { font-size: 24px; }
+  html:not(.alta) .painel .dados { margin-top: 6px; line-height: 1.35; }
+  html:not(.alta) .painel .preco { margin-top: 4px; font-size: 20px; }
+  html:not(.alta) .painel .acoes { margin-top: 10px; gap: 6px; }
+  html:not(.alta) .painel .acoes .bt { min-height: 44px; }
+  html:not(.alta) .seta span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* imagens paradas: movimento reduzido ou navegador sem WebGL */
+.parado .palco { height: auto; }
+.parado .quadro { position: relative; }
+.parado.cabe .titulo { top: 84px; bottom: auto; }
+.parado .painel { opacity: 1; visibility: visible; transition: none; }
+.parado .palco > .painel { position: static; width: auto; max-width: none; max-height: none; border-width: 1px 0; border-radius: 0; padding: 24px var(--m); }
+.parado .palco > .painel .acoes { max-width: 420px; }
+.sala { padding-top: clamp(32px, 5vw, 72px); scroll-margin-top: 0; }
+.sala canvas { display: block; width: 100%; height: 100vh; height: 100svh; }
+.sala figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px var(--m) 0; }
+
+/* seções */
+.secao { margin: var(--vao) var(--m) 0; scroll-margin-top: 48px; }
+.secao h2 { font-size: clamp(38px, 6vw, 92px); text-wrap: balance; }
+.cabeca { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px 48px; }
+.numeros { display: flex; flex-wrap: wrap; gap: 8px; }
+.numeros .bt { padding: 8px 16px; }
+.numeros .bt[aria-pressed="true"] { background: none; border-color: var(--lampada); color: var(--lampada); }
+.cabeca + .apoio { margin-top: 20px; }
+
+.planta { margin-top: clamp(36px, 5vw, 72px); }
+.planta svg { display: block; overflow: visible; }
+.planta path, .planta circle { fill: none; stroke: var(--neblina); stroke-width: 1.25; vector-effect: non-scaling-stroke; stroke-linejoin: round; pointer-events: none; }
+.planta .comodo { fill: rgba(255, 197, 130, 0); pointer-events: all; cursor: pointer; transition: fill .2s; }
+.planta .comodo.em { fill: rgba(255, 197, 130, .18); }
+.planta .comodo:focus { outline: none; box-shadow: none; }
+.planta .comodo:focus-visible { stroke: var(--lampada); stroke-width: 3; }
+.planta .movel { stroke-width: 1; opacity: .5; }
+.planta .corte { fill: var(--noite); stroke: none; }
+.planta .arco { stroke-width: 1; opacity: .6; }
+.ficha { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 96px); margin-top: clamp(32px, 4vw, 56px); }
+.ficha .atual { font-size: clamp(28px, 3vw, 44px); font-weight: 500; letter-spacing: -.04em; line-height: 1.08; min-height: 2.16em; }
+.ficha .atual span { display: block; color: var(--ardosia); }
+.ficha .apoio { margin-top: 20px; }
+.comodos { columns: 2; column-gap: clamp(24px, 3vw, 48px); }
+.comodos li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--fio); break-inside: avoid; }
+.comodos li span:last-child { color: var(--ardosia); text-align: right; }
+.comodos li.em span:first-child { color: var(--lampada); }
+
+.filtro { display: flex; flex-wrap: wrap; gap: 8px; }
+table { width: 100%; margin-top: clamp(32px, 4vw, 56px); border-collapse: collapse; text-align: left; }
+th { padding: 0 16px 14px 0; font-weight: 400; color: var(--ardosia); }
+td { padding: 16px 16px 16px 0; border-top: 1px solid var(--fio); font-variant-numeric: tabular-nums; }
+td:last-child { padding-right: 0; text-align: right; }
+td.num { font-size: 26px; font-weight: 500; letter-spacing: -.03em; line-height: 1.2; }
+tr.em td.num { color: var(--lampada); }
+.resultado { margin-top: 20px; }
+
+.secao h2.frase-grande { font-size: clamp(30px, 4.2vw, 56px); line-height: 1.06; max-width: 19em; }
+.tempo { position: relative; height: 232px; margin-top: clamp(48px, 6vw, 88px); }
+.tempo::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--neblina); }
+.tempo li { position: absolute; left: calc(var(--t) / 15 * 100%); bottom: 50%; height: 92px; padding-left: 14px; border-left: 1px solid var(--neblina); line-height: 1.3; white-space: nowrap; }
+.tempo li:nth-child(even) { bottom: auto; top: 50%; display: flex; flex-direction: column; justify-content: flex-end; }
+.tempo b { display: block; font-size: 24px; font-weight: 500; letter-spacing: -.03em; }
+.tempo li.ponta { height: auto; bottom: auto; top: calc(50% + 12px); left: 0; display: block; border: 0; padding: 0; color: var(--ardosia); }
+.tempo li.ponta.ultima { left: auto; right: 0; }
+.bairro .apoio { margin-top: 36px; }
+
+.marcar { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px clamp(40px, 8vw, 140px); margin-top: clamp(36px, 5vw, 72px); }
+.campo { border: 0; min-width: 0; margin-bottom: 26px; }
+.campo label, .campo legend { display: block; padding: 0; margin-bottom: 8px; }
+.campo input:not([type="radio"]), .campo select { display: block; width: 100%; min-width: 0; height: 52px; padding: 0 16px; border: 1px solid var(--fio); border-radius: 4px; background-color: var(--noite); -webkit-appearance: none; appearance: none; text-align: left; }
+.campo select { padding-right: 44px; }
+.campo .com-seta { position: relative; }
+.campo .com-seta::after { content: ''; position: absolute; right: 20px; top: 19px; width: 9px; height: 9px; border: solid var(--neblina); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
+.campo input:hover, .campo select:hover { border-color: var(--ardosia); }
+.campo [aria-invalid="true"] { border-color: var(--neblina) !important; }
+.erro { margin-top: 8px; }
+.periodos { display: flex; flex-wrap: wrap; gap: 8px; }
+.campo .periodos label { position: relative; margin: 0; }
+.periodos input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.periodos input:checked + span { background: var(--neblina); color: var(--noite); }
+.periodos input:focus-visible + span { outline: 2px solid var(--neblina); outline-offset: 3px; }
+.previa { border-top: 1px solid var(--fio); padding-top: 20px; overflow-wrap: anywhere; }
+.previa p + p { margin-top: 14px; max-width: 46ch; }
+
+footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 48px; margin: var(--vao) var(--m) 0; padding: 32px 0 40px; border-top: 1px solid var(--fio); color: var(--ardosia); }
+footer .nome { color: var(--neblina); font-size: 24px; font-weight: 600; letter-spacing: -.04em; line-height: 1.2; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--neblina); text-underline-offset: 5px; }
+footer .fina { max-width: 46ch; }
+
+@media (max-width: 759px) {
+  .ficha, .marcar { grid-template-columns: minmax(0, 1fr); }
+  .comodos { columns: 1; }
+  .planta svg { margin-inline: auto; }
+  table, tbody { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 22px 0 26px; border-top: 1px solid var(--fio); }
+  td, td:last-child { display: block; padding: 0; border: 0; text-align: left; }
+  td[data-r]::before { content: attr(data-r); display: block; color: var(--ardosia); font-size: 17px; font-weight: 400; letter-spacing: 0; line-height: 1.4; }
+  td.acao { grid-column: 1 / -1; padding-top: 6px; }
+  td.acao .bt { width: 100%; }
+  .tempo { height: 560px; }
+  .tempo::before { left: 0; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 1px solid var(--neblina); }
+  .tempo li, .tempo li:nth-child(even) { left: 0; top: calc(var(--t) / 15 * 100%); bottom: auto; height: 28px; margin-top: -14px; padding-left: 28px; border: 0; display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; }
+  .tempo li::before { content: ''; position: absolute; left: 0; top: 50%; width: 16px; border-top: 1px solid var(--neblina); }
+  .tempo b { font-size: 20px; min-width: 66px; }
+  .tempo li.ponta { display: flex; left: 0; top: 0; height: 28px; padding-left: 28px; }
+  .tempo li.ponta.ultima { right: auto; left: 0; top: 100%; }
+  footer { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px">Esta página precisa de JavaScript para mostrar o prédio. Para marcar uma visita, <a href="https://wa.me/5500000000000">fale conosco pelo WhatsApp</a>.</p></noscript>
+<main>
+<section class="palco" id="predio" aria-label="O prédio e a visita">
+  <div class="quadro" id="quadro">
+    <canvas id="tela" aria-hidden="true"></canvas>
+    <canvas id="foto-predio" aria-hidden="true" hidden></canvas>
+    <div class="reserva" id="reserva" aria-hidden="true" hidden><svg></svg></div>
+
+    <nav class="menu" aria-label="Principal">
+      <a class="nome" href="#predio">Aceso</a>
+      <div>
+        <a class="larga" href="#apartamentos">Apartamentos</a>
+        <a class="larga" href="#planta">Planta</a>
+        <a class="larga" href="#bairro">Bairro</a>
+        <a class="cel" href="#apartamentos">Ver a lista</a>
+        <a href="#visita">Visita</a>
+      </div>
+    </nav>
+
+    <div class="titulo" id="titulo">
+      <h1>Aceso</h1>
+      <p id="frase">Role até anoitecer. As luzes que acendem são os apartamentos à venda.</p>
+    </div>
+    <div class="contagem" id="contagem" inert>
+      <p class="frase" id="c-frase" role="status"></p>
+      <p class="ultima" id="c-dados"></p>
+    </div>
+
+    <div class="janelas" id="janelas" role="group" aria-label="Janelas acesas"></div>
+    <div class="etiqueta" id="etiqueta" aria-hidden="true" hidden></div>
+
+    <div class="painel" id="painel" inert>
+      <h2>Escolha uma janela</h2>
+      <p class="dados" id="p-dados"></p>
+      <p class="preco" id="p-preco"></p>
+      <div class="acoes">
+        <button class="bt cheio" id="entrar" type="button"></button>
+        <button class="bt seta" id="anterior" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H2M8 3L2 9l6 6"/></svg><span>Anterior</span></button>
+        <button class="bt seta" id="proxima" type="button"><span>Próxima</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h14M10 3l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+
+    <div class="visita-cena" id="visita-cena">
+      <p class="legenda" id="legenda" role="status"></p>
+      <div class="fim" id="fim" hidden>
+        <a class="bt cheio" id="marcar-cena" href="#visita"></a>
+        <button class="bt" id="proximo-cena" type="button">Ver o próximo</button>
+      </div>
+    </div>
+    <div class="olhar" id="olhar" inert>
+      <button class="bt esq" type="button" data-v="-1" aria-label="Olhar para a esquerda"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12 3L6 9l6 6"/></svg></button>
+      <button class="bt dir" type="button" data-v="1" aria-label="Olhar para a direita"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l6 6-6 6"/></svg></button>
+    </div>
+    <a class="pular" href="#apartamentos">Ver a lista</a>
+  </div>
+
+  <figure class="sala" id="sala" hidden>
+    <canvas id="foto-sala" role="img"></canvas>
+    <figcaption><span id="sala-texto"></span><a class="bt cheio" id="marcar-sala" href="#visita"></a></figcaption>
+  </figure>
+</section>
+
+<section class="secao" id="planta" aria-labelledby="t-planta">
+  <div class="cabeca">
+    <h2 id="t-planta"></h2>
+    <div class="numeros" id="numeros" role="group" aria-label="Escolher o apartamento da planta"></div>
+  </div>
+  <p class="apoio" id="planta-dados"></p>
+  <div class="planta" id="desenho"></div>
+  <div class="ficha">
+    <div>
+      <p class="atual" id="comodo-atual" aria-live="polite"></p>
+      <p class="apoio">Uma porta de correr, ao lado da estante, liga a sala aos outros cômodos. Ela tem a cor da parede e fica fechada durante a visita. As medidas são internas, e a área total inclui a varanda e as paredes.</p>
+    </div>
+    <ul class="comodos" id="comodos"></ul>
+  </div>
+</section>
+
+<section class="secao" id="apartamentos" aria-labelledby="t-lista">
+  <div class="cabeca">
+    <h2 id="t-lista">Apartamentos à venda</h2>
+    <div class="filtro" id="filtro" role="group" aria-label="Filtrar por quartos">
+      <button class="bt" type="button" data-q="0" aria-pressed="true">Todos</button>
+      <button class="bt" type="button" data-q="1" aria-pressed="false">1 quarto</button>
+      <button class="bt" type="button" data-q="2" aria-pressed="false">2 quartos</button>
+      <button class="bt" type="button" data-q="3" aria-pressed="false">3 quartos</button>
+    </div>
+  </div>
+  <table role="table" aria-labelledby="t-lista">
+    <thead role="rowgroup"><tr role="row">
+      <th scope="col" role="columnheader">Apartamento</th><th scope="col" role="columnheader">Andar</th><th scope="col" role="columnheader">Área</th><th scope="col" role="columnheader">Quartos</th><th scope="col" role="columnheader">Vaga</th><th scope="col" role="columnheader">Preço</th><th scope="col" role="columnheader"><span class="so-leitor">Visita</span></th>
+    </tr></thead>
+    <tbody id="linhas" role="rowgroup"></tbody>
+  </table>
+  <p class="apoio resultado"><span id="resultado" role="status"></span> As áreas incluem a varanda.</p>
+</section>
+
+<section class="secao bairro" id="bairro" aria-labelledby="t-bairro">
+  <h2 class="frase-grande" id="t-bairro">O que dá para fazer a pé, saindo pela portaria.</h2>
+  <ol class="tempo" aria-label="Tempo a pé a partir da portaria, de 0 a 15 minutos">
+    <li style="--t:3"><b>3 min</b>Padaria</li>
+    <li style="--t:4"><b>4 min</b>Ponto de ônibus</li>
+    <li style="--t:6"><b>6 min</b>Praça</li>
+    <li style="--t:9"><b>9 min</b>Escola</li>
+    <li style="--t:12"><b>12 min</b>Mercado</li>
+    <li class="ponta" aria-hidden="true">0, portaria</li>
+    <li class="ponta ultima" aria-hidden="true">15 min</li>
+  </ol>
+  <p class="apoio">Os tempos desta linha são de exemplo e precisam ser trocados pelos reais antes da publicação.</p>
+</section>
+
+<section class="secao" id="visita" aria-labelledby="t-visita">
+  <h2 id="t-visita">Venha ver ao vivo</h2>
+  <div class="marcar">
+    <form id="pedido" novalidate>
+      <div class="campo"><label for="f-apto">Apartamento</label><div class="com-seta"><select id="f-apto" name="apartamento"></select></div></div>
+      <div class="campo"><label for="f-dia">Dia</label><input id="f-dia" name="dia" type="date" required aria-describedby="e-dia"><p class="erro" id="e-dia" role="alert"></p></div>
+      <fieldset class="campo"><legend>Período</legend><div class="periodos">
+        <label><input type="radio" name="periodo" value="pela manhã" checked><span class="bt">Manhã</span></label>
+        <label><input type="radio" name="periodo" value="à tarde"><span class="bt">Tarde</span></label>
+        <label><input type="radio" name="periodo" value="no começo da noite"><span class="bt">Começo da noite</span></label>
+      </div></fieldset>
+      <div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" required aria-describedby="e-nome"><p class="erro" id="e-nome" role="alert"></p></div>
+      <button class="bt cheio" type="submit">Marcar pelo WhatsApp</button>
+    </form>
+    <div class="previa">
+      <p class="apoio">A mensagem que vai pelo WhatsApp</p>
+      <p id="previa"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><p class="nome">Aceso</p><p>Alto da Glória, Curitiba, Paraná</p><p>2027</p></div>
+  <div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a><p>[CRECI e registro da incorporação]</p></div>
+  <p class="fina">Imagens ilustrativas. Móveis e decoração não fazem parte da venda.</p>
+</footer>
+
+<script type="x-shader/x-fragment" id="imagem">
+precision highp float;
+uniform vec2 R;     // tamanho do canvas em pixels
+uniform vec3 O;     // onde está a câmera, em metros
+uniform vec2 D;     // para onde ela olha: x gira para os lados, y para cima
+uniform float F;    // zoom
+uniform float K;    // 0 = entardecer, 1 = noite
+uniform vec3 L[6];  // apartamentos à venda: coluna, andar e quanto a luz já acendeu
+uniform float Q;    // 1 = quadro parado, com mais detalhe; 0 = em movimento
+
+float h(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }
+float cx(vec3 p, vec3 c, vec3 b, float r){ p = abs(p - c) - b + r; return length(max(p, 0.)) + min(max(p.x, max(p.y, p.z)), 0.) - r; }
+float ci(vec3 p, vec3 c, float r, float a){ p -= c; vec2 q = vec2(length(p.xz) - r, abs(p.y) - a); return length(max(q, 0.)) + min(max(q.x, q.y), 0.); }
+// cada apartamento ocupa 5,6 x 3,2 m; os vizinhos são espelhados
+vec2 qual(vec3 p){ return vec2(clamp(floor(p.x / 5.6 + 2.5), 0., 4.), clamp(floor((p.y - 4.) / 3.2), 0., 11.)); }
+vec3 dentro(vec3 p, vec2 c){ p.x -= (c.x - 2.) * 5.6; p.y -= 4. + c.y * 3.2; if (mod(c.x + c.y, 2.) > .5) p.x = -p.x; return p; }
+float m;            // material do ponto mais próximo
+void u(inout float d, float a, float k){ if (a < d) { d = a; m = k; } }
+float copa(vec3 p){ p.x += 2.7; float i = floor(p.x / 5.2); vec3 q = p; q.x = p.x - (i + .5) * 5.2 - .7 * sin(i * 9.); q.y -= 3.3 + .9 * sin(i * 3.); q.z += 9. + 1.5 * sin(i * 5.);
+  float r = length(q * vec3(.85, 1.05, .9)) - 1.75 - .35 * sin(i * 7.) - .30 * sin(q.x * 2.7 + i) * sin(q.y * 3.1 + i * 2.) * sin(q.z * 2.9) - .13 * sin(q.x * 7. + q.y * 3.) * sin(q.y * 8. + i) * sin(q.z * 7.);
+  return min(r * .6, max(length(q.xz) - .11, q.y)); }
+float moveis(vec3 q){
+  float d = 1e3;
+  // sala
+  u(d, cx(q, vec3(-2.05, .34, 2.6), vec3(.52, .13, 1.2), .07), 3.); u(d, cx(q, vec3(-2.52, .56, 2.6), vec3(.15, .36, 1.2), .08), 3.);
+  u(d, cx(q, vec3(-2.08, .44, 2.6 + 1.24 * sign(q.z - 2.6)), vec3(.52, .24, .11), .07), 3.);
+  vec3 a = q - vec3(-2.27, .66, 2.6 + .82 * sign(q.z - 2.6)); a.xy = mat2(.94, -.34, .34, .94) * a.xy; u(d, cx(a, vec3(0.), vec3(.08, .22, .24), .08), 4.);
+  u(d, cx(q, vec3(-1.35, .125, 2.6), vec3(1.25, .012, 1.65), .01), 5.);
+  u(d, ci(q, vec3(-.95, .42, 2.6), .46, .02), 6.); u(d, ci(q, vec3(-.95, .26, 2.6), .07, .15), 7.); u(d, cx(q, vec3(-1.03, .455, 2.52), vec3(.15, .02, .11), .01), 4.);
+  u(d, ci(q, vec3(-2.3, .9, 4.35), .014, .8), 7.); u(d, ci(q, vec3(-2.3, .13, 4.35), .15, .015), 7.); u(d, ci(q, vec3(-2.3, 1.68, 4.35), .2 - .12 * (q.y - 1.68), .16), 8.);
+  // mesa de jantar
+  u(d, ci(q, vec3(1.35, .84, 4.4), .72, .02), 6.); u(d, ci(q, vec3(1.35, .45, 4.4), .06, .38), 7.); u(d, ci(q, vec3(1.35, .13, 4.4), .3, .015), 7.);
+  vec3 s = q - vec3(1.35, 0., 4.4); s.xz = abs(s.x) > abs(s.z) ? vec2(abs(s.x), s.z) : vec2(abs(s.z), s.x);
+  u(d, cx(s, vec3(.92, .55, 0.), vec3(.21, .02, .21), .02), 6.); u(d, cx(s, vec3(1.13, .82, 0.), vec3(.018, .16, .2), .015), 6.);
+  u(d, max(length(abs(s.xz - vec2(.92, 0.)) - .18) - .014, s.y - .54), 7.);
+  vec3 l = q - vec3(1.35, 1.93, 4.4); u(d, max(abs(length(l) - .27) - .012, -l.y), 9.); u(d, length(l - vec3(0., .07, 0.)) - .07, 8.); u(d, max(length(l.xz) - .007, -l.y + .25), 7.);
+  u(d, length((q - vec3(1.35, .93, 4.4)) * vec3(1., 1.3, 1.)) - .11, 4.);
+  // estante, quadro e planta
+  float e = cx(q, vec3(-1.45, 1.2, 5.82), vec3(.95, 1.08, .18), .01), v = max(abs(mod(q.y - .14, .53) - .265) - .245, abs(mod(q.x + 2.4, .95) - .475) - .455);
+  u(d, max(e, -max(v, 5.98 - q.z > .34 ? -1. : q.z - 5.93)), 6.);
+  u(d, cx(q, vec3(-1.45, 1.2, 5.86), vec3(.9, 1.02, .1), .01), 10.);
+  u(d, cx(q, vec3(2.68, 1.62, 2.3), vec3(.025, .52, .75), .01), 11.);
+  vec3 g = q - vec3(2.2, 0., 1.05); u(d, ci(g, vec3(0., .32, 0.), .2 + .05 * (g.y - .3), .2), 12.);
+  float w = atan(g.z, g.x), y = g.y - .5, rr = length(g.xz);
+  u(d, max(max(abs(rr - .22 * sqrt(max(y, 0.)) - .1 * y * sin(floor(w * 1.9) * 7.)) - .02, abs(fract(w * 1.9) - .5) * rr - .09 * sin(clamp(y / 1.05, 0., 1.) * 3.14)), abs(y - .55) - .5) * .5, 13.);
+  return d;
+}
+float mapa(vec3 p){
+  m = 0.; float d = p.y; if (p.z < -4.) { u(d, copa(p), 14.); }
+  float cxa = cx(p, vec3(0., 21.4, 2.25), vec3(14.25, 21.5, 4.1), 0.); if (cxa > .8) { if (cxa < d) d = cxa; return d; }
+  if (p.y < 3.88) { vec3 q = p; q.x = mod(p.x, 5.6) - 2.8; u(d, max(length(q.xz - vec2(0., -.4)) - .24, p.y - 4.), 1.); u(d, cx(p, vec3(0., 2., 4.), vec3(8.2, 2., 2.), .02), 15.); u(d, 3.88 - p.y, 1.); return d; }
+  vec2 c = qual(p); vec3 q = dentro(p, c); float fz = max(-1.72 - p.z, p.z - 6.2), fx = abs(p.x) - 14.12;
+  u(d, max(max(min(abs(q.y), abs(q.y - 3.2)) - .12, fz), max(fx, p.y - 42.52)), 1.);
+  u(d, max(max(2.72 - abs(q.x), max(-1.35 - p.z, p.z - 6.2)), max(fx, p.y - 42.5)), 2.);
+  if (p.y < 42.4) {
+    u(d, max(5.98 - p.z, p.z - 6.3), 2.);
+    float v = max(abs(p.z) - .035, min(min(2.66 - abs(q.x), 2.74 - q.y), abs(abs(q.x) - .95) - .025)); u(d, v, 7.);
+    u(d, cx(q, vec3(0., 1.15, -1.62), vec3(2.8, .02, .025), .01), 7.);
+    if (p.z > -.1) { float g = m, w = moveis(q); if (w < d) d = w; else m = g; }
+  }
+  return d;
+}
+vec3 sol = normalize(vec3(-.75, .16, -.55));
+vec3 ceu(vec3 d){
+  float y = max(d.y, 0.), s = max(dot(d, normalize(vec3(-.55, .02, .8))), 0.);
+  vec3 a = mix(vec3(.93, .56, .42), vec3(.22, .30, .52), smoothstep(-.05, .55, y)); a = mix(a, vec3(1., .66, .40), .55 * pow(s, 5.) * exp(-y * 4.));
+  vec3 b = mix(vec3(.105, .115, .20), vec3(.016, .024, .060), smoothstep(0., .5, y));
+  return mix(a, b, smoothstep(0., .85, K));
+}
+// a cidade vista da varanda (d.z < 0) e a silhueta atrás do prédio
+vec3 cidade(vec3 d){
+  vec3 c = ceu(d); float a = atan(d.x, abs(d.z)), e = d.y / length(d.xz), atras = step(0., d.z);
+  for (int i = 0; i < 4; i++) {
+    float f = float(i), w = 7. + 5. * (3. - f), x = a * w + f * 7.3, k = floor(x), al = (.02 + .16 * pow(h(vec2(k, f + 2.)), 2.2)) * (1.2 - .2 * f) - .035 * f;
+    if (e < al) {
+      vec3 b = mix(ceu(vec3(d.x, .02, d.z)), mix(vec3(.16, .15, .22), vec3(.018, .022, .042), K), .45 + .17 * f);
+      float nj = floor(5. + 6. * h(vec2(k, f))); vec2 g = vec2(fract(x) * nj, (al - e) * w * nj * 1.1), id = floor(g); vec2 t = abs(fract(g) - .5);
+      float ac = step(.70, h(id + k * 3.1 + f * 17.)) * smoothstep(.40, .28, t.x) * smoothstep(.38, .26, t.y) * step(.5, id.x) * step(id.x, nj - 1.5) * step(.6, id.y);
+      b += mix(vec3(1., .62, .30), vec3(.75, .82, 1.), step(.8, h(id + 9.))) * ac * K * (1. - atras) * (.32 + .2 * f);
+      c = b;
+    }
+  }
+  if (e < -.05) { // ruas lá embaixo
+    vec2 p = d.xz / -d.y * 5.; float l = min(abs(fract(p.x * .5) - .5), abs(fract(p.y * .36) - .5)); vec2 g = fract(p * 3.) - .5;
+    c = mix(c, mix(vec3(.13, .12, .17), vec3(.014, .017, .032), K) + vec3(1., .55, .22) * K * smoothstep(.0, .35, -e) * (.22 * smoothstep(.05, .0, l) + .5 * step(.78, h(floor(p * 3.))) * smoothstep(.2, .05, length(g))), smoothstep(-.05, -.10, e));
+  }
+  return c;
+}
+float ao(vec3 p, vec3 N){ float a = 0., w = 1.; for (int i = 1; i < 6; i++) { float r = float(i) * float(i) * .022; a += (r - mapa(p + N * r)) * w; w *= .7; } return clamp(1. - 1.5 * a, 0., 1.); }
+float sombra(vec3 p, vec3 l, float f){ float s = 1., k = .03 + .05 * h(gl_FragCoord.xy); for (int i = 0; i < 44; i++) { float w = mapa(p + l * k); s = min(s, 9. * w / k); if (s < .01) break; k += clamp(w * .55, .02, .16); if (k > f) break; } return smoothstep(0., 1., clamp(s, 0., 1.)); }
+vec3 cena(vec2 px){
+  vec2 v = (px * 2. - R) / min(R.x, R.y);
+  vec3 d = normalize(vec3(v, F)); float a = cos(D.y), b = sin(D.y); d.yz = vec2(a * d.y + b * d.z, a * d.z - b * d.y); a = cos(D.x); b = sin(D.x); d.xz = vec2(a * d.x + b * d.z, a * d.z - b * d.x);
+  float t = .02, e = 0.; bool ok = false;
+  for (int i = 0; i < 190; i++) { e = mapa(O + d * t); if (e < .0007 * t + .0004) { ok = true; break; } t += e * .92; if (t > 130.) break; }
+  vec3 fundo = cidade(d); if (!ok) return fundo;
+  vec3 p = O + d * t; mapa(p); float mt = m; vec2 E = vec2(max(.0008 * t, .001), 0.);
+  vec3 N = normalize(vec3(mapa(p + E.xyy) - mapa(p - E.xyy), mapa(p + E.yxy) - mapa(p - E.yxy), mapa(p + E.yyx) - mapa(p - E.yyx)));
+  vec2 c = qual(p); vec3 q = dentro(p, c), Nq = N; float esp = 1.; if (mod(c.x + c.y, 2.) > .5) { Nq.x = -Nq.x; esp = -1.; }
+  float luz = 0.; if (p.y > 3.9) for (int i = 0; i < 6; i++) if (abs(L[i].x - c.x) + abs(L[i].y - c.y) < .5) luz = L[i].z;
+  float h1 = h(c + 3.), h2 = h(c + 11.), casa = step(-.04, p.z) * step(3.9, p.y);
+  vec3 k = vec3(.42, .41, .42) * (.88 + .24 * n(p.xy * 1.3) * n(p.zy * 3. + 4.) + .06 * n(p.xy * 14.)); float br = 0.;
+  if (mt == 0.) k = vec3(.10, .10, .11);
+  if (mt == 2.) k = mix(k, mix(vec3(.80, .74, .66), h1 > .6 ? vec3(.42, .50, .47) : h1 > .3 ? vec3(.70, .46, .34) : vec3(.78, .72, .64), step(5.9, q.z)), casa);
+  if (mt == 1. && casa > .5) {
+    k = vec3(.80, .76, .70);
+    if (N.y > .5) { vec2 g = vec2(q.x / .19, q.z / 1.7 + h(vec2(floor(q.x / .19), 1.)) * 5.); float r = h(floor(g)); k = mix(vec3(.36, .20, .105), vec3(.54, .33, .18), r) * (.82 + .3 * n(vec2(q.x * 60., q.z * 3. + r * 9.))); k *= 1. - .5 * smoothstep(.46, .5, abs(fract(g.x) - .5)); br = .22; }
+  }
+  if (mt == 3.) k = h2 > .5 ? vec3(.20, .30, .30) : vec3(.62, .54, .44); if (mt == 3.) k *= .9 + .2 * n(q.zy * 60.);
+  if (mt == 4.) k = h1 > .5 ? vec3(.74, .30, .13) : vec3(.80, .56, .18);
+  if (mt == 5.) k = mix(vec3(.66, .60, .52), vec3(.30, .16, .13), smoothstep(.02, .0, abs(max(abs(q.x + 1.35) - 1.05, abs(q.z - 2.6) - 1.45)) - .02)) * (.8 + .4 * n(q.xz * 40.));
+  if (mt == 6.) { k = vec3(.40, .235, .13) * (.8 + .4 * n(vec2(q.x * 5., q.z * 50. + q.y * 50.))); br = .12; }
+  if (mt == 7.) { k = vec3(.045); br = .2; }
+  if (mt == 9.) k = vec3(.10, .16, .15);
+  if (mt == 10.) { float i = floor(q.x / .055), r = h(vec2(i, floor((q.y - .14) / .53) + 5.)); k = r > .75 ? vec3(.66, .24, .13) : r > .5 ? vec3(.80, .74, .62) : r > .28 ? vec3(.16, .25, .28) : vec3(.72, .52, .22); k *= .5 + .5 * smoothstep(.5, .36, abs(fract(q.x / .055) - .5)); float y = mod(q.y - .14, .53); if (y > .27 + .16 * h(vec2(i, floor((q.y - .14) / .53))) || h(vec2(floor(i / 3.), floor((q.y - .14) / .53) + 40.)) < .16) k = vec3(.075, .05, .035); }
+  if (mt == 11.) { vec2 g = vec2(q.z - 2.3, q.y - 1.62); k = vec3(.86, .82, .74); k = mix(k, vec3(.74, .28, .14), smoothstep(.01, 0., length(g - vec2(.12, .1)) - .22)); k = mix(k, vec3(.14, .22, .25), smoothstep(.01, 0., g.y + .14 - .1 * sin(g.x * 5.))); if (max(abs(g.x) - .7, abs(g.y) - .47) > 0.) k = vec3(.07, .05, .04); }
+  if (mt == 12.) k = vec3(.72, .68, .62);
+  if (mt == 13.) k = vec3(.09, .21, .10) * (.7 + .6 * n(q.xy * 20.));
+  if (mt == 14.) k = vec3(.055, .085, .06) * (.6 + .8 * n(p.xy * 6.));
+  float A = ao(p, N), claro = 1. - smoothstep(0., .85, K);
+  vec3 r = ceu(vec3(0., .5, 0.)) * (.55 + .45 * N.y) * mix(.55, 1.15, claro) + ceu(normalize(vec3(-.5, .05, -.8))) * max(dot(N, normalize(vec3(-.45, .25, -.85))), 0.) * mix(.35, .95, claro);
+  r *= A * mix(1., exp(-max(p.z, 0.) * .75) * .5, casa);
+  vec3 quente = vec3(1., .60, .29);
+  if (luz > 0.) {
+    vec3 l1 = vec3(1.35, 1.86, 4.4) - q, l2 = vec3(-2.3, 1.68, 4.35) - q, l3 = vec3(0., 2.5, 1.9) - q; vec3 f = vec3(esp, 1., 1.);
+    float i1 = max(dot(Nq, normalize(l1)), 0.) / (.5 + dot(l1, l1)), i2 = (.25 + .75 * max(dot(Nq, normalize(l2)), 0.)) / (.45 + dot(l2, l2)), i3 = (.35 + .65 * max(dot(Nq, normalize(l3)), 0.)) / (2.2 + dot(l3, l3));
+    i1 *= mix(1., .22, smoothstep(1.75, 2.25, q.y));
+    if (casa > .5 && t < 22.) { i1 *= .12 + .88 * sombra(p + N * .01, normalize(l1 * f), length(l1) - .35); if (Q > .5) i3 *= .4 + .6 * sombra(p + N * .01, normalize(l3 * f), length(l3) - .1); }
+    r += quente * luz * (i1 * 3.6 + i2 * 1.5 + i3 * mix(2.4, 3.4, casa) + .16 * casa) * (.35 + .65 * A);
+  }
+  vec3 cor = k * r;
+  if (mt == 8.) cor = mix(k * r * .6, vec3(1.9, 1.35, .78), luz);
+  if (mt == 15.) { float g = smoothstep(.06, .03, abs(mod(p.x, 1.4) - .7)); cor = mix(vec3(.10, .11, .14), vec3(.36, .28, .21), K) * (.5 + .5 * smoothstep(0., 3.8, p.y)) * (1. - .6 * g); }
+  if (br > 0.) { float fr = br * (.12 + .88 * pow(1. - max(dot(N, -d), 0.), 4.)); vec3 w = reflect(d, N); cor += fr * mix(ceu(w) * .5, quente * .55 * luz, casa) * A; }
+  if (mt == 0.) cor += vec3(.30, .20, .12) * K * exp(-length(vec2(max(abs(p.x) - 8., 0.), p.z - 1.) * .16)) * .5;
+  // vidro das portas e do guarda-corpo
+  if (O.z < 0. && p.z > .04 && p.y > 4.) { vec3 g = O + d * (-O.z / d.z); vec3 s = dentro(g, qual(g)); if (abs(s.x) > .95) { float fr = .07 + .6 * pow(1. - abs(d.z), 3.); cor = mix(cor, ceu(reflect(d, vec3(0., 0., -1.))), fr * mix(.5, 1.3, claro)); } }
+  float tz = (-1.62 - O.z) / d.z; if (tz > 0. && tz < t) { vec3 g = O + d * tz; vec3 s = dentro(g, qual(g)); if (g.y > 4. && g.y < 42. && abs(g.x) < 14. && s.y < 1.14) cor = mix(cor, ceu(reflect(d, vec3(0., 0., -1.))) * .9 + .01, .10 + .10 * claro); }
+  if (O.z > 0. && d.z < 0. && p.z < -2.) cor = mix(cor, fundo, .4);
+  return mix(cor, ceu(vec3(d.x, .03, d.z)), 1. - exp(-t * t * .000022));
+}
+void main(){
+  vec2 f = gl_FragCoord.xy; vec3 c = cena(f);
+  if (Q > .5) c = (c + cena(f + vec2(.5, .25)) + cena(f + vec2(.25, -.5))) / 3.;
+  c = c * (1. + c * .18) / (1. + c * .62) * 1.22; c = pow(clamp(c, 0., 1.), vec3(.80)); c += (h(f) - .5) * .014;
+  gl_FragColor = vec4(c, 1.);
+}
+</script>
+
+<script>
+// Câmera do prédio. k: rolagem do lado de fora, de 0 a 1. e: visita, de 0 a 1. cel: [coluna, andar]. alta: tela mais alta que larga.
+function camera(k, e, cel, alta, olhar = [0, 0]) {
+  const s = (a, b, x) => (x = Math.min(1, Math.max(0, (x - a) / (b - a))), x * x * (3 - 2 * x)), m = (a, b, t) => a + (b - a) * t
+  const [c, j] = cel, x = (c - 2) * 5.6, y = 4 + j * 3.2, v = (c + j) % 2 ? -1 : 1
+  // passos da visita: rua, diante da varanda, porta, meio da sala, fundo da sala olhando a cidade
+  const P = [
+    [0, alta ? 0 : m(-13, -11, k), m(17, 23, k), alta ? -50 : m(-54, -50, k), 0, alta ? m(-.03, -.07, k) : m(.05, 0, k), alta ? 2.55 : 1.92],
+    [.34, x, y + 1.9, -8.5, 0, -.02, 1.75],
+    [.52, x, y + 1.72, -1.2, 0, -.04, 1.35],
+    [.68, x + .1 * v, y + 1.62, .9, .1 * v, -.09, 1.15],
+    [.84, x + .15 * v, y + 1.6, 3.1, 1.75 * v, -.12, 1.05],
+    [1, x - .1 * v, y + 1.58, 5.2, Math.PI * v, -.07, 1.1]]
+  let i = 0; while (i < 4 && e > P[i + 1][0]) i++
+  const A = P[i], B = P[i + 1], q = Math.min(1, Math.max(0, (e - A[0]) / (B[0] - A[0])))
+  const antes = P[Math.max(i - 1, 0)], depois = P[Math.min(i + 2, 5)]
+  const r = A.map((a, n) => { // curva suave que passa por todos os passos
+    const h = B[0] - A[0], u = i ? (B[n] - antes[n]) / (B[0] - antes[0]) * h : 0, w = i < 4 ? (depois[n] - a) / (depois[0] - A[0]) * h : 0
+    return (2 * q ** 3 - 3 * q * q + 1) * a + (q ** 3 - 2 * q * q + q) * u + (3 * q * q - 2 * q ** 3) * B[n] + (q ** 3 - q * q) * w
+  })
+  return { O: [r[1], r[2], r[3]], D: [r[4] + olhar[0], r[5] + olhar[1]], F: r[6] }
+}
+// Ponto do prédio -> posição na tela, em pixels CSS. Devolve null se estiver atrás da câmera.
+function naTela([x, y, z], cam, larg, alt) {
+  let a = x - cam.O[0], b = y - cam.O[1], c = z - cam.O[2], s = Math.sin(cam.D[0]), k = Math.cos(cam.D[0]);
+  [a, c] = [a * k - c * s, c * k + a * s]; s = Math.sin(cam.D[1]); k = Math.cos(cam.D[1]);
+  [b, c] = [b * k - c * s, c * k + b * s]
+  if (c < .1) return null
+  const m = Math.min(larg, alt) / 2
+  return [larg / 2 + a / c * cam.F * m, alt / 2 - b / c * cam.F * m]
+}
+</script>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- dados: a única lista ---------- */
+  const APTOS = [
+    { n: 1002, cel: [1, 9], andar: 10, area: 74, quartos: 2, vagas: 1, preco: 690 },
+    { n: 804, cel: [3, 7], andar: 8, area: 74, quartos: 2, vagas: 1, preco: 665 },
+    { n: 601, cel: [0, 5], andar: 6, area: 92, quartos: 3, vagas: 2, preco: 840 },
+    { n: 1105, cel: [4, 10], andar: 11, area: 92, quartos: 3, vagas: 2, preco: 910 },
+    { n: 403, cel: [2, 3], andar: 4, area: 64, quartos: 1, vagas: 1, preco: 520 },
+    { n: 204, cel: [3, 1], andar: 2, area: 74, quartos: 2, vagas: 1, preco: 610 }
+  ];
+  const WHATS = 'https://wa.me/5500000000000';
+
+  const $ = id => document.getElementById(id), raiz = document.documentElement;
+  const lim01 = x => Math.min(1, Math.max(0, x)), entre = (x, a, b) => Math.min(b, Math.max(a, x));
+  const pl = (n, s) => `${n}\u00a0${s}${n > 1 ? 's' : ''}`;
+  const andar = a => `${a.andar}º\u00a0andar`, area = a => `${a.area}\u00a0m²`, preco = a => `R$\u00a0${a.preco}\u00a0mil`;
+  const resumo = a => `${andar(a)}, ${area(a)}, ${pl(a.quartos, 'quarto')}`;
+
+  const palco = $('predio'), quadro = $('quadro'), tela = $('tela'), painel = $('painel'), etiqueta = $('etiqueta');
+  let atual = 1, destino = 1, escolheu = false;
+
+  /* ---------- estado da cena ---------- */
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)');
+  let animado = !reduz.matches, temGL = true;
+  let larg = 1, alt = 1, alta = false, topo = 0, total = 1;
+  let P = 0, T = 0, olh = [0, 0], olhT = [0, 0], arraste = null, pulso = 0;
+  let rodando = false, raf = 0, ultimo = null, quieto = null, visivel = true, nitida = '';
+  let rolagem = null, limite = matchMedia('(pointer: coarse)').matches ? 480 : 720, amostras = [];
+  const kDe = p => lim01(p / .4), eDe = p => lim01((p - .54) / .46);
+  const brilhos = k => APTOS.map((_, i) => lim01((k - .15 - .12 * i) / .1));
+
+  /* ---------- WebGL ---------- */
+  let gl = null, prog = null, U = {};
+  function semGL() {
+    temGL = false; animado = false; prog = null; parar();
+    tela.hidden = true; $('foto-predio').hidden = true; $('sala').hidden = true;
+    entrarParado();
+  }
+  function prepararGL(pronto) {
+    prog = null;
+    const p = gl.createProgram(), partes = [
+      [gl.VERTEX_SHADER, 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }'],
+      // os comentários têm acentos; alguns navegadores só aceitam ASCII, então saem antes de compilar
+      [gl.FRAGMENT_SHADER, $('imagem').textContent.replace(/\/\/.*/g, '').trim()]];
+    for (const [tipo, fonte] of partes) { const s = gl.createShader(tipo); gl.shaderSource(s, fonte); gl.compileShader(s); gl.attachShader(p, s); }
+    gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p);
+    const ext = gl.getExtension('KHR_parallel_shader_compile');
+    const ver = () => {
+      if (gl.isContextLost()) return;
+      if (ext && !gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR)) return void setTimeout(ver, 40);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return semGL();
+      gl.useProgram(p);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      for (const n of 'RODFKLQ') U[n] = gl.getUniformLocation(p, n);
+      prog = p; pronto();
+    };
+    ver();
+  }
+  // desenha um quadro; mudar o tamanho do canvas apaga a imagem, por isso o desenho vem logo em seguida
+  function pintar(q, cam, k, luzes, w, h) {
+    if (!prog || gl.isContextLost()) return false;
+    const dpr = window.devicePixelRatio || 1, esc = Math.min(dpr, (q ? 1400 : limite) / Math.max(w, h));
+    const cw = Math.max(1, Math.round(w * esc)), ch = Math.max(1, Math.round(h * esc));
+    if (tela.width !== cw || tela.height !== ch) { tela.width = cw; tela.height = ch; }
+    gl.viewport(0, 0, cw, ch);
+    gl.uniform2f(U.R, cw, ch); gl.uniform3fv(U.O, cam.O); gl.uniform2fv(U.D, cam.D); gl.uniform1f(U.F, cam.F);
+    gl.uniform1f(U.K, Math.min(1, k * 1.15)); gl.uniform1f(U.Q, q);
+    gl.uniform3fv(U.L, new Float32Array(APTOS.flatMap((a, i) => [a.cel[0], a.cel[1], luzes[i]])));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    return true;
+  }
+
+  /* ---------- laço ---------- */
+  function medir() {
+    larg = quadro.clientWidth || 1; alt = quadro.clientHeight || 1; alta = larg < 1.1 * alt;
+    raiz.classList.toggle('alta', alta);
+    topo = palco.offsetTop; total = Math.max(1, palco.offsetHeight - alt);
+  }
+  function lerAlvo() { T = lim01((window.scrollY - topo) / total); }
+  function ligar() {
+    if (!animado || !visivel || document.hidden) return;
+    lerAlvo(); quieto = null;
+    if (rodando) return;
+    rodando = true; ultimo = null; amostras = []; raf = requestAnimationFrame(passo);
+  }
+  function parar() { rodando = false; cancelAnimationFrame(raf); }
+  function desenharCena(q) {
+    const k = kDe(P), e = eDe(P), luzes = brilhos(k), cam = camera(k, e, APTOS[atual].cel, alta, olh);
+    const ok = pintar(q, cam, k, luzes, larg, alt);
+    sincronizar(cam, k, e, luzes);
+    return ok;
+  }
+  const chave = () => [P, olh, atual, larg, alt, window.devicePixelRatio].join();
+  function passo(ts) {
+    if (!rodando) return;
+    const iv = ultimo === null ? 0 : ts - ultimo; ultimo = ts;
+    if (iv > 0 && iv <= 250) {
+      amostras.push(iv);
+      if (amostras.length === 10) {
+        if (amostras.reduce((a, b) => a + b) / 10 > 40) limite = Math.max(320, Math.round(limite * .75));
+        amostras = [];
+      }
+    }
+    if (rolagem) passoRolagem(ts);
+    lerAlvo();
+    const dt = Math.min(iv, 250) / 1000;
+    P += (T - P) * (1 - Math.exp(-dt * 6.5));
+    if (eDe(P) <= .6 && (olhT[0] || olhT[1])) { soltar(); }
+    const ritmo = 1 - Math.exp(-dt * (arraste ? 16 : olhT[0] ? 5 : 1.8));
+    olh = olh.map((o, i) => o + (olhT[i] - o) * ritmo);
+    // só para quando cada valor chegou ao alvo atual
+    const chegou = !rolagem && Math.abs(T - P) < .0005 && olh.every((o, i) => Math.abs(olhT[i] - o) < .0005);
+    if (chegou) {
+      P = T; olh = olhT.slice(); if (quieto === null) quieto = ts;
+      if (ts - quieto >= 150) {
+        if (nitida !== chave() && desenharCena(1)) nitida = chave();
+        rodando = false; return;
+      }
+      if (nitida !== chave()) desenharCena(0);
+    } else { quieto = null; nitida = ''; desenharCena(0); }
+    raf = requestAnimationFrame(passo);
+  }
+  function rolarAte(p, ms) { rolagem = { de: window.scrollY, para: topo + total * p, ms, t0: null, y: null }; ligar(); }
+  function passoRolagem(ts) {
+    const r = rolagem;
+    if (r.t0 === null) r.t0 = ts;
+    if (r.y !== null && Math.abs(window.scrollY - r.y) > 6) { rolagem = null; return; } // a pessoa mexeu na barra
+    const t = Math.min(1, (ts - r.t0) / r.ms);
+    window.scrollTo(0, r.de + (r.para - r.de) * (.5 - .5 * Math.cos(Math.PI * t)));
+    r.y = window.scrollY;
+    if (t >= 1) rolagem = null;
+  }
+  for (const g of ['wheel', 'touchstart', 'pointerdown', 'keydown']) window.addEventListener(g, () => { rolagem = null; ligar(); }, { capture: true, passive: true });
+  window.addEventListener('scroll', ligar, { passive: true });
+  document.addEventListener('visibilitychange', () => document.hidden ? parar() : ligar());
+
+  /* ---------- a página acompanha a cena ---------- */
+  const NUM = ['Uma janela acesa', 'Duas janelas acesas', 'Três janelas acesas', 'Quatro janelas acesas', 'Cinco janelas acesas', 'Seis janelas acesas'];
+  const texto = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  const mostrar = (el, on) => { if (el.classList.contains('on') !== on) { el.classList.toggle('on', on); el.inert = !on; } };
+
+  const botoes = APTOS.map((a, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.hidden = true; b.innerHTML = '<i></i>';
+    b.setAttribute('aria-label', `Apartamento ${a.n}, ${resumo(a)}, ${preco(a)}`);
+    b.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse') { sobre = i; etiquetar(); } });
+    b.addEventListener('pointerleave', () => { if (sobre === i) sobre = -1; etiquetar(); });
+    b.addEventListener('focus', () => { foco = b.matches(':focus-visible') ? i : -1; etiquetar(); });
+    b.addEventListener('blur', () => { foco = -1; etiquetar(); });
+    b.addEventListener('click', () => { escolheu = true; escolher(i); if (animado && P < .42) rolarAte(.47, 1500); });
+    $('janelas').append(b);
+    return b;
+  });
+  let sobre = -1, foco = -1, ret = [], etqLarg = 0;
+
+  function cantos(cel, cam) {
+    const x = (cel[0] - 2) * 5.6, y = 4 + cel[1] * 3.2;
+    const c = [[x - 2.7, y + .1], [x + 2.7, y + .1], [x + 2.7, y + 2.8], [x - 2.7, y + 2.8]].map(([a, b]) => naTela([a, b, 0], cam, larg, alt));
+    return c.includes(null) ? null : c;
+  }
+  function posicionar(cam, acesa) {
+    ret = APTOS.map((a, i) => {
+      const c = acesa[i] && cantos(a.cel, cam); if (!c) return null;
+      const xs = c.map(p => p[0]), ys = c.map(p => p[1]), r = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+      return r.x1 < 0 || r.x0 > larg || r.y1 < 0 || r.y0 > alt ? null : r;
+    });
+    const alvos = ret.map(r => {
+      if (!r) return null;
+      const w = Math.max(44, r.x1 - r.x0) / 2, h = Math.max(44, r.y1 - r.y0) / 2, cx = (r.x0 + r.x1) / 2, cy = (r.y0 + r.y1) / 2;
+      return { x0: cx - w, x1: cx + w, y0: cy - h, y1: cy + h };
+    });
+    // alvos que se encostam cedem, cada um, até o meio do caminho
+    for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) {
+      const a = alvos[i], b = alvos[j]; if (!a || !b) continue;
+      const sx = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), sy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+      if (sx <= 0 || sy <= 0) continue;
+      const [u, v] = sy <= sx ? ['y0', 'y1'] : ['x0', 'x1'], [p, q] = a[u] + a[v] < b[u] + b[v] ? [a, b] : [b, a];
+      p[v] = q[u] = (p[v] + q[u]) / 2;
+    }
+    botoes.forEach((b, i) => {
+      const r = ret[i], a = alvos[i];
+      if (b.hidden !== !r) b.hidden = !r;
+      if (!r) return;
+      b.style.transform = `translate(${a.x0.toFixed(1)}px,${a.y0.toFixed(1)}px)`;
+      b.style.width = (a.x1 - a.x0).toFixed(1) + 'px'; b.style.height = (a.y1 - a.y0).toFixed(1) + 'px';
+      const m = b.firstChild.style;
+      m.left = (r.x0 - a.x0).toFixed(1) + 'px'; m.top = (r.y0 - a.y0).toFixed(1) + 'px';
+      m.width = (r.x1 - r.x0).toFixed(1) + 'px'; m.height = (r.y1 - r.y0).toFixed(1) + 'px';
+    });
+    etiquetar();
+  }
+  function etiquetar() {
+    const marca = !animado || P >= .4 || escolheu ? atual : -1;
+    botoes.forEach((b, i) => b.classList.toggle('marca', i === marca));
+    const i = [sobre, foco, marca].find(j => j >= 0 && ret[j]);
+    if (i === undefined) { etiqueta.hidden = true; return; }
+    etiqueta.hidden = false;
+    if (etiqueta.dataset.i !== String(i)) { etiqueta.dataset.i = i; etiqueta.textContent = `${APTOS[i].n}, ${preco(APTOS[i])}`; etqLarg = etiqueta.offsetWidth; }
+    const r = ret[i], x = entre((r.x0 + r.x1 - etqLarg) / 2, 8, Math.max(8, larg - etqLarg - 8));
+    let y = r.y0 - 31; if (y < 62) y = r.y1 + 5;
+    etiqueta.style.transform = `translate(${x.toFixed(1)}px,${entre(y, 8, alt - 34).toFixed(1)}px)`;
+  }
+
+  const legendas = () => ['Varanda com 1,6 m de profundidade', 'Sala de 5,6 por 6 metros', 'Luz da manhã nesta parede', `A cidade vista do ${andar(APTOS[atual])}`];
+  let legAtual = -1, legTempo = 0;
+  function legendar(i) {
+    if (i === legAtual) return;
+    legAtual = i;
+    const el = $('legenda'); el.classList.remove('on'); clearTimeout(legTempo);
+    if (i !== 3) $('fim').hidden = true;
+    if (i < 0) return;
+    legTempo = setTimeout(() => { el.textContent = legendas()[i]; el.classList.add('on'); $('fim').hidden = i !== 3; }, 180);
+  }
+
+  function sincronizar(cam, k, e, luzes) {
+    $('titulo').style.opacity = (1 - lim01((P - .01) / .06)).toFixed(3);
+    const n = luzes.filter(b => b >= .5).length;
+    if (n) { texto($('c-frase'), NUM[n - 1]); texto($('c-dados'), `Apartamento ${APTOS[n - 1].n}, ${resumo(APTOS[n - 1])}`); }
+    mostrar($('contagem'), n > 0 && P >= .08 && P < .4);
+    mostrar(painel, P >= .4 && e < .015);
+    posicionar(cam, luzes.map(b => b >= .5 && e < .08));
+    legendar(e < .42 ? -1 : e < .58 ? 0 : e < .77 ? 1 : e < .93 ? 2 : 3);
+    mostrar($('olhar'), e > .6); tela.classList.toggle('gira', e > .6);
+  }
+
+  /* ---------- olhar em volta ---------- */
+  function soltar() { arraste = null; clearTimeout(pulso); olhT = [0, 0]; }
+  tela.addEventListener('pointerdown', ev => {
+    if (!animado || ev.button || !ev.isPrimary || eDe(P) <= .6) return;
+    clearTimeout(pulso); arraste = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, o: olh.slice(), mouse: ev.pointerType !== 'touch' };
+    olhT = olh.slice(); tela.setPointerCapture(ev.pointerId);
+  });
+  tela.addEventListener('pointermove', ev => {
+    if (!arraste || ev.pointerId !== arraste.id) return;
+    const f = 2 / (1.1 * Math.min(larg, alt));
+    olhT = [entre(arraste.o[0] - (ev.clientX - arraste.x) * f, -.5, .5), arraste.mouse ? entre(arraste.o[1] + (ev.clientY - arraste.y) * f, -.15, .15) : 0];
+    ligar();
+  });
+  for (const f of ['pointerup', 'pointercancel', 'lostpointercapture']) tela.addEventListener(f, () => { if (arraste) { soltar(); ligar(); } });
+  $('olhar').addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    clearTimeout(pulso); olhT = [entre(olhT[0] + .25 * b.dataset.v, -.5, .5), 0]; ligar();
+    pulso = setTimeout(() => { olhT = [0, 0]; ligar(); }, 2600);
+  });
+
+  /* ---------- escolha do apartamento ---------- */
+  let troca = 0;
+  function escolher(i, ja) {
+    i = (i + 6) % 6; destino = i; clearTimeout(troca);
+    if (!ja && animado && visivel && eDe(P) > 0) {
+      tela.classList.add('some');
+      troca = setTimeout(() => { aplicar(destino); desenharCena(0); tela.classList.remove('some'); }, 250);
+    } else { tela.classList.remove('some'); aplicar(i); }
+  }
+  function aplicar(i) {
+    const mudou = i !== atual; atual = i; preencher();
+    if (animado) ligar();
+    else { etiquetar(); if (mudou) agendarFotos(true); }
+  }
+  function irParaVisita(i) {
+    escolher(i, true);
+    if (!temGL) return $('planta').scrollIntoView();
+    if (!animado) return $('sala').scrollIntoView();
+    // salto direto para a rua, já de noite: rolar para trás passaria a visita ao contrário
+    window.scrollTo(0, topo + total * .54); visivel = true; lerAlvo(); P = T; nitida = '';
+    desenharCena(0); ligar(); $('entrar').focus({ preventScroll: true });
+  }
+  $('entrar').addEventListener('click', () => {
+    if (!temGL) $('planta').scrollIntoView();
+    else if (!animado) $('sala').scrollIntoView();
+    else rolarAte(1, 9000);
+  });
+  $('anterior').addEventListener('click', () => { escolheu = true; escolher(destino - 1); });
+  $('proxima').addEventListener('click', () => { escolheu = true; escolher(destino + 1); });
+  $('proximo-cena').addEventListener('click', () => escolher(destino + 1));
+
+  /* ---------- planta ---------- */
+  // Metros. x: largura, de -2,8 a 2,8. z: profundidade, com a varanda em z < 0 e os outros cômodos depois de z = 6.
+  // portas: [eixo da parede, posição, de, até, dobradiça, para que lado abre]
+  const cama = (x0, z0, x1, z1, eixo) => eixo === 'x' ? [[x0, z0, x1, z1], [x1 - .5, z0 + .12, x1 - .1, z1 - .12]] : [[x0, z0, x1, z1], [x0 + .12, z1 - .5, x1 - .12, z1 - .1]];
+  const PLANTAS = {
+    1: {
+      fim: 9.7, correr: [-.45, .25],
+      comodos: [['Quarto', .4, 6.1, 2.8, 9.7], ['Cozinha', -2.8, 7.3, -1.1, 9.7], ['Banheiro', -1, 7.3, .3, 9.7], ['Circulação', -2.8, 6.1, .3, 7.2]],
+      portas: [['x', -2.85, 6.25, 7.05, 6.25, 1], ['x', .35, 6.25, 6.95, 6.25, 1], ['z', 7.25, -2.05, -1.35, -1.35, 1], ['z', 7.25, -.9, -.2, -.9, 1]],
+      janelas: [['z', 9.7, .9, 2.3], ['z', 9.7, -2.4, -1.5], ['z', 9.7, -.65, -.05]],
+      moveis: [...cama(.85, 7.7, 2.8, 9.1, 'x'), [-2.8, 7.3, -2.2, 9.7], [-2.7, 7.7, -2.3, 8.2], [-2.7, 8.6, -2.3, 9.1], [-1, 8.8, .3, 9.7], [-.25, 8.1, .3, 8.5], [-.1, 7.45, .3, 7.85]]
+    },
+    2: {
+      fim: 11.5, correr: [-.45, .4],
+      comodos: [['Quarto 1', -.25, 8.8, 2.8, 11.5], ['Quarto 2', -2.8, 8.8, -.35, 11.5], ['Cozinha', .6, 6.1, 2.8, 8.7], ['Banheiro', -2.8, 6.1, -.7, 7.6],
+        ['Circulação', [[-.6, 6.1], [.5, 6.1], [.5, 8.7], [-2.8, 8.7], [-2.8, 7.7], [-.6, 7.7]], 5.06]],
+      portas: [['x', -2.85, 7.8, 8.6, 7.8, 1], ['z', 8.75, -.2, .5, -.2, 1], ['z', 8.75, -1.2, -.5, -.5, 1], ['x', .55, 6.6, 7.4, 6.6, 1], ['x', -.65, 6.25, 6.95, 6.25, -1]],
+      janelas: [['z', 11.5, .4, 2.2], ['z', 11.5, -2.2, -1]],
+      moveis: [...cama(.85, 9.6, 2.8, 11, 'x'), ...cama(-2.8, 9.5, -1.9, 11.45, 'z'), [2.2, 6.1, 2.8, 8.7], [2.3, 6.6, 2.7, 7.1], [2.3, 7.6, 2.7, 8.1], [-2.8, 6.1, -1.9, 7.6], [-1.75, 7.05, -1.4, 7.6], [-1.25, 7.2, -.8, 7.6]]
+    },
+    3: {
+      fim: 14.7, correr: [-.45, .4],
+      comodos: [['Quarto 1', -.25, 11.6, 2.8, 14.7], ['Quarto 2', -2.8, 11.6, -.35, 14.7], ['Quarto 3', .6, 8.5, 2.8, 11.5], ['Cozinha', .6, 6.1, 2.8, 8.4], ['Banheiro', -2.8, 8.2, -.7, 10.4], ['Lavanderia', -2.8, 6.1, -.7, 8.1],
+        ['Circulação', [[-.6, 6.1], [.5, 6.1], [.5, 11.5], [-2.8, 11.5], [-2.8, 10.5], [-.6, 10.5]], 8.14]],
+      portas: [['x', -2.85, 10.6, 11.4, 10.6, 1], ['z', 11.55, -.2, .5, -.2, 1], ['z', 11.55, -1.2, -.5, -.5, 1], ['x', .55, 8.65, 9.35, 8.65, 1], ['x', .55, 6.6, 7.4, 6.6, 1], ['x', -.65, 8.35, 9.05, 8.35, -1], ['x', -.65, 6.25, 6.95, 6.25, -1]],
+      janelas: [['z', 14.7, .4, 2.2], ['z', 14.7, -2.2, -1], ['x', 2.8, 6.8, 7.8], ['x', 2.8, 9.4, 10.9]],
+      moveis: [...cama(.85, 12.5, 2.8, 13.9, 'x'), ...cama(-2.8, 12.65, -1.9, 14.6, 'z'), ...cama(1.9, 9.5, 2.8, 11.45, 'z'), [2.2, 6.1, 2.8, 8.4], [2.3, 6.4, 2.7, 6.9], [2.3, 7.5, 2.7, 8], [-2.8, 8.2, -1.9, 10.4], [-1.75, 9.85, -1.4, 10.4], [-1.25, 10, -.8, 10.4], [-2.8, 6.1, -2.2, 8.1], [-2.75, 6.2, -2.25, 6.8]]
+    }
+  };
+  const SALA = [['Sala', -2.8, 0, 2.8, 6], ['Varanda', -2.8, -1.6, 2.8, 0]];
+  // os mesmos móveis e as mesmas posições da imagem
+  const MOVEIS_SALA = [[-2.67, 1.25, -1.53, 3.95], [-2.67, 1.25, -2.37, 3.95], [-2.6, .95, -.1, 4.25], [-2.4, 5.64, -.5, 6], [-1.45, 5.64, -1.45, 6], [2.655, 1.55, 2.705, 3.05],
+    [.22, 4.19, .64, 4.61], [2.06, 4.19, 2.48, 4.61], [1.14, 3.27, 1.56, 3.69], [1.14, 5.11, 1.56, 5.53]];
+  const CIRCULOS = [[-.95, 2.6, .46], [-2.3, 4.35, .2], [-2.3, 4.35, .06], [1.35, 4.4, .72], [2.2, 1.05, .22], [2.2, 1.05, .4]];
+
+  const num = (x, c = 2) => x.toLocaleString('pt-BR', { maximumFractionDigits: c });
+  const estreita = matchMedia('(max-width: 759px)');
+  let comodo = 0, lista = [];
+  function desenharPlanta() {
+    const a = APTOS[atual], pt = PLANTAS[a.quartos], esp = (a.cel[0] + a.cel[1]) % 2 ? -1 : 1, deitada = !estreita.matches; // células ímpares são espelhadas, como na imagem
+    const ponto = (x, z) => (deitada ? [z, x * esp] : [x * esp, -z]).map(v => +v.toFixed(3)).join(' ');
+    const via = (pts, fecha = true) => 'M' + pts.map(p => ponto(...p)).join('L') + (fecha ? 'Z' : '');
+    const cx = (x0, z0, x1, z1) => via([[x0, z0], [x1, z0], [x1, z1], [x0, z1]]);
+    const tr = (d, c = '') => `<path class="${c}" d="${d}"/>`;
+    const parede = (eixo, pos, de, ate, t) => eixo === 'x' ? [pos - t, de, pos + t, ate] : [de, pos - t, ate, pos + t];
+    const batentes = (eixo, pos, de, ate) => [de, ate].map(v => tr(eixo === 'x' ? via([[pos - .05, v], [pos + .05, v]], false) : via([[v, pos - .05], [v, pos + .05]], false))).join('');
+
+    lista = [...SALA, ...pt.comodos].map(c => {
+      if (Array.isArray(c[1])) return { nome: c[0], d: via(c[1]), medida: `${num(c[2], 1)}\u00a0m²` };
+      const l = c[3] - c[1], p = c[4] - c[2];
+      return { nome: c[0], d: cx(...c.slice(1)), medida: `${num(l)} por ${num(p)}\u00a0m, ${num(l * p, 1)}\u00a0m²` };
+    });
+    let s = tr(cx(-2.9, -1.7, 2.9, pt.fim + .1));
+    s += lista.map((c, i) => `<path class="comodo" data-i="${i}" tabindex="0" role="button" aria-label="${c.nome}, ${c.medida}" d="${c.d}"/>`).join('');
+    s += [...MOVEIS_SALA, ...pt.moveis].map(r => tr(cx(...r), 'movel')).join('');
+    s += CIRCULOS.map(([x, z, r]) => { const [u, v] = ponto(x, z).split(' '); return `<circle class="movel" cx="${u}" cy="${v}" r="${r}"/>`; }).join('');
+    // porta de vidro da varanda: folhas fixas dos lados e passagem no meio
+    s += tr(cx(-.95, -.06, .95, .06), 'corte') + tr(cx(-2.66, -.035, -.95, .035)) + tr(cx(.95, -.035, 2.66, .035));
+    // porta de correr, fechada
+    const [c0, c1] = pt.correr, meio = (c0 + c1) / 2;
+    s += tr(cx(c0, 5.985, c1, 6.115), 'corte') + batentes('z', 6.05, c0, c1) + tr(cx(c0, 6.005, meio + .05, 6.04)) + tr(cx(meio - .05, 6.06, c1, 6.095));
+    for (const [eixo, pos, de, ate, dob, lado] of pt.portas) {
+      const w = ate - de, face = pos + .05 * lado, fim = dob === de ? ate : de, g = .5523 * w, sen = Math.sign(fim - dob);
+      const f = eixo === 'x' ? (u, v) => ponto(face + u * lado, dob + v * sen) : (u, v) => ponto(dob + v * sen, face + u * lado);
+      s += tr(cx(...parede(eixo, pos, de, ate, .065)), 'corte') + batentes(eixo, pos, de, ate);
+      s += tr(`M${f(0, 0)}L${f(w, 0)}`) + tr(`M${f(w, 0)}C${f(w, g)} ${f(g, w)} ${f(0, w)}`, 'arco');
+    }
+    for (const [eixo, pos, de, ate] of pt.janelas) s += batentes(eixo, pos + .05, de, ate) + tr(eixo === 'x' ? via([[pos + .05, de], [pos + .05, ate]], false) : via([[de, pos + .05], [ate, pos + .05]], false));
+
+    const comp = pt.fim + 2, maior = PLANTAS[3].fim + 2; // mesma escala para as três plantas
+    $('desenho').innerHTML = `<svg role="group" aria-label="Planta baixa do apartamento ${a.n}" viewBox="${deitada ? `-1.8 -3 ${comp} 6` : `-3 ${-(pt.fim + .2)} 6 ${comp}`}" style="width:${deitada ? (comp / maior * 100).toFixed(2) + '%' : 'min(100%, 380px)'}">${s}</svg>`;
+    $('comodos').innerHTML = lista.map((c, i) => `<li data-i="${i}"><span>${c.nome}</span><span>${c.medida}</span></li>`).join('');
+    focarComodo(0);
+  }
+  function focarComodo(i) {
+    comodo = i;
+    document.querySelectorAll('#desenho .comodo, #comodos li').forEach(el => el.classList.toggle('em', +el.dataset.i === i));
+    const c = lista[i], p = $('comodo-atual'), m = document.createElement('span');
+    m.textContent = c.medida; p.replaceChildren(c.nome, m);
+  }
+  for (const id of ['desenho', 'comodos']) for (const ev of ['pointerover', 'focusin', 'click']) $(id).addEventListener(ev, e => {
+    const el = e.target.closest('[data-i]'); if (el && +el.dataset.i !== comodo) focarComodo(+el.dataset.i);
+  });
+  $('desenho').addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.i) { e.preventDefault(); focarComodo(+e.target.dataset.i); }
+  });
+  estreita.addEventListener('change', desenharPlanta);
+
+  /* ---------- lista, números e formulário ---------- */
+  APTOS.forEach((a, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bt'; b.textContent = a.n; b.setAttribute('aria-label', `Apartamento ${a.n}`);
+    b.addEventListener('click', () => { escolheu = true; escolher(i); }); $('numeros').append(b);
+  });
+  $('linhas').innerHTML = APTOS.map((a, i) => `<tr role="row" data-i="${i}">
+    <td role="cell" class="num" data-r="Apartamento">${a.n}</td><td role="cell" data-r="Andar">${a.andar}º</td><td role="cell" data-r="Área">${area(a)}</td>
+    <td role="cell" data-r="Quartos">${a.quartos}</td><td role="cell" data-r="Vaga">${a.vagas}</td><td role="cell" data-r="Preço">${preco(a)}</td>
+    <td role="cell" class="acao"><button class="bt" type="button" aria-label="Ver por dentro o ${a.n}">Ver por dentro</button></td></tr>`).join('');
+  $('linhas').addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (b) { escolheu = true; irParaVisita(+b.closest('tr').dataset.i); }
+  });
+  function filtrar(q) {
+    let n = 0;
+    $('linhas').querySelectorAll('tr').forEach(tr => { const ok = !q || APTOS[tr.dataset.i].quartos === q; tr.hidden = !ok; n += ok; });
+    $('filtro').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.q === q));
+    $('resultado').textContent = `${pl(n, 'apartamento')} na lista.`;
+  }
+  $('filtro').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) filtrar(+b.dataset.q); });
+
+  const fApto = $('f-apto'), fDia = $('f-dia'), fNome = $('f-nome'), pedido = $('pedido');
+  fApto.innerHTML = APTOS.map((a, i) => `<option value="${i}">${a.n}, ${andar(a)}, ${preco(a)}</option>`).join('');
+  const hoje = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
+  fDia.min = hoje();
+  function mensagem() {
+    const a = APTOS[atual], periodo = pedido.elements.periodo.value, nome = fNome.value.trim().replace(/\s+/g, ' ') || '(seu nome)';
+    let dia = '(dia da visita)';
+    if (fDia.value && fDia.validity.valid) {
+      const [y, m, d] = fDia.value.split('-').map(Number), data = new Date(y, m - 1, d);
+      dia = (data.getDay() % 6 ? 'na ' : 'no ') + data.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(/, 1 de /, ', 1º de ');
+    }
+    return `Olá. Meu nome é ${nome} e gostaria de visitar o apartamento ${a.n} do Aceso, no Alto da Glória, em Curitiba. É o do ${andar(a)}, com ${area(a)}, ${pl(a.quartos, 'quarto')} e ${pl(a.vagas, 'vaga')}, por ${preco(a)}. Posso ir ${dia}, ${periodo}. Esse horário está disponível?`.replace(/\u00a0/g, ' ');
+  }
+  function erro(campo, id, t) { texto($(id), t); campo.setAttribute('aria-invalid', t ? 'true' : 'false'); return !t; }
+  function conferirDia() {
+    fDia.min = hoje();
+    return erro(fDia, 'e-dia', !fDia.value ? 'Escolha o dia da visita.' : fDia.value < hoje() ? 'Esse dia já passou. Escolha de hoje em diante.' : fDia.validity.valid ? '' : 'Confira a data escolhida.');
+  }
+  const conferirNome = () => erro(fNome, 'e-nome', fNome.value.trim() ? '' : 'Escreva o seu nome.');
+  const previa = () => texto($('previa'), mensagem());
+  fApto.addEventListener('change', () => { escolheu = true; escolher(+fApto.value, true); });
+  fDia.addEventListener('change', () => { if (fDia.value) conferirDia(); });
+  fNome.addEventListener('input', () => { if (fNome.value.trim()) conferirNome(); });
+  pedido.addEventListener('input', previa); pedido.addEventListener('change', previa);
+  pedido.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const dia = conferirDia(), nome = conferirNome();
+    if (!dia || !nome) return (dia ? fNome : fDia).focus();
+    window.open(`${WHATS}?text=${encodeURIComponent(mensagem())}`, '_blank', 'noopener');
+  });
+
+  // tudo o que mostra o apartamento escolhido
+  function preencher() {
+    const a = APTOS[atual];
+    $('p-dados').innerHTML = `<span class="longo">Apartamento </span>${a.n}, ${resumo(a)}<span class="longo">, ${pl(a.vagas, 'vaga')}</span>`;
+    texto($('p-preco'), preco(a)); texto($('entrar'), `Entrar no ${a.n}`);
+    texto($('marcar-cena'), `Marcar uma visita ao ${a.n}`); texto($('marcar-sala'), `Marcar uma visita ao ${a.n}`);
+    texto($('sala-texto'), `A sala do ${a.n}, com 5,6 por 6 metros.`); $('foto-sala').setAttribute('aria-label', `Sala do apartamento ${a.n}, com as luzes acesas`);
+    texto($('t-planta'), `O ${a.n} por dentro`);
+    texto($('planta-dados'), `${resumo(a)}, ${pl(a.vagas, 'vaga')}, ${preco(a)}.`);
+    if (legAtual === 3) texto($('legenda'), legendas()[3]);
+    botoes.forEach((b, i) => b.setAttribute('aria-pressed', i === atual));
+    [...$('numeros').children].forEach((b, i) => b.setAttribute('aria-pressed', i === atual));
+    $('linhas').querySelectorAll('tr').forEach((tr, i) => tr.classList.toggle('em', i === atual));
+    fApto.value = atual; previa(); desenharPlanta();
+  }
+
+  /* ---------- imagens paradas ---------- */
+  let fotoTempo = 0, faltaPredio = false;
+  function entrarParado() {
+    raiz.classList.add('parado');
+    texto($('frase'), 'As janelas acesas são os apartamentos à venda.');
+    $('titulo').style.opacity = 1; mostrar($('contagem'), false); mostrar($('olhar'), false); legendar(-1);
+    $('visita-cena').hidden = true; painel.inert = false; painel.classList.add('on');
+    if (temGL) { tela.hidden = true; $('foto-predio').hidden = false; $('sala').hidden = false; }
+    else { $('reserva').hidden = false; $('foto-sala').hidden = true; }
+    arrumarParado();
+  }
+  function arrumarParado() {
+    medir();
+    const cabe = !alta && alt >= 760; raiz.classList.toggle('cabe', cabe);
+    if (cabe && painel.parentNode !== quadro) $('visita-cena').before(painel);
+    if (!cabe && painel.parentNode !== palco) $('sala').before(painel);
+    const cam = camera(1, 0, APTOS[atual].cel, alta);
+    posicionar(cam, APTOS.map(() => true));
+    if (temGL) agendarFotos(false); else fachada(cam);
+  }
+  function agendarFotos(soSala) {
+    if (!temGL) return;
+    if (!soSala) faltaPredio = true;
+    clearTimeout(fotoTempo); fotoTempo = setTimeout(fotografar, 60);
+  }
+  function fotografar() {
+    if (!prog) return;
+    if (faltaPredio) { faltaPredio = false; copiar($('foto-predio'), 1, 0); fotoTempo = setTimeout(fotografar, 30); return; }
+    copiar($('foto-sala'), 1, .68);
+  }
+  function copiar(cv, k, e) {
+    const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+    if (!pintar(1, camera(k, e, APTOS[atual].cel, w < 1.1 * h), k, APTOS.map(() => 1), w, h)) return;
+    cv.width = tela.width; cv.height = tela.height; cv.getContext('2d').drawImage(tela, 0, 0);
+  }
+  function fachada(cam) {
+    const d = pts => 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L') + 'Z', venda = new Set(APTOS.map(a => a.cel.join()));
+    const corpo = [[-14.2, 0], [14.2, 0], [14.2, 42.7], [-14.2, 42.7]].map(([x, y]) => naTela([x, y, 0], cam, larg, alt));
+    let s = `<path d="${d(corpo)}" fill="#e6e8f0" fill-opacity=".04" stroke="#e6e8f0" stroke-opacity=".4"/><path d="M0 ${corpo[0][1].toFixed(1)}H${larg}" stroke="#e6e8f0" stroke-opacity=".16"/>`;
+    for (let c = 0; c < 5; c++) for (let j = 0; j < 12; j++) {
+      const q = cantos([c, j], cam), on = venda.has([c, j].join());
+      if (q) s += `<path d="${d(q)}" ${on ? 'fill="#ffc582"' : 'fill="#e6e8f0" fill-opacity=".05" stroke="#e6e8f0" stroke-opacity=".16"'}/>`;
+    }
+    const svg = $('reserva').firstElementChild; svg.setAttribute('viewBox', `0 0 ${larg} ${alt}`); svg.innerHTML = s;
+  }
+
+  /* ---------- começo ---------- */
+  medir(); lerAlvo(); P = T; preencher(); filtrar(0);
+  if (!animado) entrarParado();
+
+  new ResizeObserver(() => {
+    if (!animado) return arrumarParado();
+    medir(); lerAlvo(); nitida = '';
+    if (visivel) desenharCena(0);
+    ligar();
+  }).observe(quadro);
+  new IntersectionObserver(([x]) => {
+    const antes = visivel; visivel = x.isIntersecting;
+    if (!animado) return;
+    lerAlvo();
+    if (!visivel) { P = T; rolagem = null; soltar(); olh = [0, 0]; parar(); }
+    else { if (!antes) P = T; ligar(); }
+  }).observe(quadro);
+  window.addEventListener('resize', ligar);
+  reduz.addEventListener('change', () => location.reload());
+  if (document.fonts) document.fonts.ready.then(() => { delete etiqueta.dataset.i; etiquetar(); });
+
+  try { gl = tela.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' }); } catch (_) { gl = null; }
+  if (!gl) semGL();
+  else {
+    const pronto = () => { nitida = ''; if (animado) { if (visivel) desenharCena(0); ligar(); } else agendarFotos(false); };
+    tela.addEventListener('webglcontextlost', ev => { ev.preventDefault(); prog = null; });
+    tela.addEventListener('webglcontextrestored', () => prepararGL(pronto));
+    // deixa o texto aparecer antes de compilar a imagem
+    requestAnimationFrame(() => setTimeout(() => prepararGL(pronto), 0));
+  }
+})();
+</script>
+</body>
+</html>

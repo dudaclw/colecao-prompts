@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="pt-BR" class="estatico">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miolo, pães de fermentação natural em Paraty</title>
+<meta name="description" content="Pães de fermentação natural, assados de madrugada em três fornadas por dia. Rua da Praia, Paraty. De terça a domingo, das 6h às 19h.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&amp;family=Young+Serif&amp;display=swap">
+<script>
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.remove('estatico');
+</script>
+<style>
+:root {
+  --noite: #13161f; --manha: #dee0de; --farinha: #f1efe9; --crosta: #2a140b; --crosta-clara: #6a5347;
+  --contorno: rgba(42, 20, 11, .18);
+  --serifa: 'Young Serif', Georgia, serif;
+  --sans: 'Albert Sans', system-ui, sans-serif;
+  --m: clamp(20px, 5vw, 88px);
+  --vao: clamp(96px, 13vw, 200px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--manha); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font: 400 18px/1.6 var(--sans); color: var(--crosta); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ol, ul, dl, dd, fieldset { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3 { font-family: var(--serifa); font-weight: 400; letter-spacing: -.025em; line-height: 1.04; text-wrap: balance; }
+fieldset { border: 0; min-width: 0; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+section:focus { outline: none; }
+
+/* A madrugada */
+.madrugada {
+  --fundo: #13161f; --texto: #f1efe9; --apoio: rgba(241, 239, 233, .74); --fio: rgba(241, 239, 233, .18);
+  position: relative; height: 820vh; height: 820svh; background: var(--fundo); color: var(--texto);
+}
+.quadro { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; touch-action: pan-y; }
+#cena { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .6s; }
+#cena.vista { opacity: 1; }
+#reserva { position: absolute; transform: translate(-50%, -50%); overflow: visible; }
+
+.menu { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 68px; padding: 0 var(--m); display: flex; align-items: center; justify-content: space-between; }
+.menu a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; text-decoration: none; }
+.menu a:hover, .pular:hover, .rodape a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.menu .nome-casa { font-family: var(--serifa); font-size: 24px; letter-spacing: -.025em; }
+.menu ul { display: flex; gap: clamp(20px, 2.6vw, 40px); }
+@media (max-width: 639px) { .menu li:not(:last-child) { display: none; } }
+
+.inicio, .narra { position: absolute; z-index: 2; left: var(--m); right: var(--m); bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
+.inicio h1 { font-size: clamp(84px, 16vw, 260px); line-height: .98; width: fit-content; margin-left: -.035em; }
+.inicio p { width: fit-content; max-width: 34ch; text-wrap: balance; margin-top: 8px; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.5; color: var(--apoio); }
+.pular { position: absolute; z-index: 3; left: var(--m); bottom: calc(8px + env(safe-area-inset-bottom, 0px)); min-height: 44px; display: inline-flex; align-items: center; font-size: 17px; color: var(--apoio); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+
+.narra { opacity: 0; }
+.relogio { font-family: var(--serifa); font-size: clamp(56px, min(8vw, 15vh), 120px); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; display: flex; width: 2.96em; margin-left: -.05em; }
+.relogio span { flex: 0 0 .66em; text-align: center; }
+.relogio .pontos { flex-basis: .32em; }
+.etapas { display: grid; margin-top: 6px; }
+.etapa { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }
+.etapa.ativa { opacity: 1; visibility: visible; transition: opacity .15s .15s, visibility 0s .15s; }
+.etapa h2 { font-size: clamp(28px, 3.2vw, 48px); line-height: 1.1; }
+.etapa p { font-size: clamp(17px, 1.35vw, 20px); max-width: 46ch; color: var(--apoio); }
+.etapa h2 + p { margin-top: 4px; }
+.etapa .temp { margin-top: 4px; font-size: 17px; font-variant-numeric: tabular-nums; color: var(--texto); }
+.etapa .hora-fixa, .linha .nome { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.etapa .foto { display: none; }
+
+/* A linha do tempo */
+.linha { position: absolute; z-index: 3; top: 60px; left: calc(var(--m) - 14px); right: calc(var(--m) - 14px); height: 44px; }
+.linha ol { display: flex; justify-content: space-between; height: 100%; }
+.linha button { position: relative; display: block; width: 44px; height: 44px; }
+.linha button:focus-visible { outline-offset: -6px; }
+.linha button::before { content: ''; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: var(--texto); }
+.linha .fio { position: absolute; left: 22px; right: 22px; top: 50%; height: 1px; margin-top: -.5px; background: var(--fio); }
+.linha .traco { position: absolute; left: calc(22px + var(--t, 0) * (100% - 44px)); top: 50%; width: 2px; height: 20px; margin: -10px -1px; background: var(--texto); pointer-events: none; }
+
+@media (min-width: 900px) and (min-aspect-ratio: 13/10) {
+  .inicio { right: auto; bottom: 32px; }
+  .inicio p { margin-top: 12px; }
+  .pular { left: auto; right: 42px; bottom: 28px; }
+  .narra { right: auto; width: clamp(280px, 29vw, 440px); top: 68px; bottom: 68px; display: flex; flex-direction: column; justify-content: center; }
+  .etapas { margin-top: 14px; }
+  .etapa h2 + p { margin-top: 12px; }
+  .etapa .temp { margin-top: 12px; }
+  .linha { left: auto; right: 20px; width: 44px; top: 50%; height: clamp(264px, 52vh, 440px); transform: translateY(-50%); }
+  .linha ol { flex-direction: column; }
+  .linha .fio { left: 50%; right: auto; top: 22px; bottom: 22px; width: 1px; height: auto; margin: 0 0 0 -.5px; }
+  .linha .traco { left: 50%; top: calc(22px + var(--t, 0) * (100% - 44px)); width: 20px; height: 2px; margin: -1px -10px; }
+  .linha.nomes .nome { clip-path: none; width: auto; height: auto; overflow: visible; right: 42px; top: 50%; transform: translateY(-50%); font-size: 17px; line-height: 1; color: var(--apoio); }
+  .linha.nomes [aria-current] .nome, .linha.nomes button:hover .nome { color: var(--texto); }
+}
+/* telefone deitado: relógio e texto lado a lado */
+@media (max-height: 520px) and (min-width: 600px) and (max-width: 899px) {
+  .menu li:not(:last-child) { display: none; }
+  .linha { top: 12px; left: 50%; right: auto; width: 280px; margin-left: -140px; }
+  .narra { display: grid; grid-template-columns: auto 1fr; column-gap: 32px; align-items: start; bottom: 54px; }
+  .etapas { margin-top: 0; }
+  .etapa p { max-width: none; }
+  .pular { left: auto; right: var(--m); }
+  .inicio { bottom: 14px; }
+  .inicio p { max-width: calc(100% - 250px); margin-top: 0; }
+}
+
+/* Sem movimento: as seis etapas, uma abaixo da outra */
+.estatico .madrugada { height: auto; }
+.estatico .quadro { position: static; height: auto; overflow: visible; touch-action: auto; }
+.estatico #cena, .estatico .linha, .estatico .relogio { display: none; }
+.estatico .menu { position: relative; }
+.estatico .inicio { position: static; padding: 12vh var(--m) 0; }
+.estatico .pular { position: static; margin: 24px var(--m) 8vh; }
+.estatico .narra { position: static; display: block; width: auto; opacity: 1; }
+.estatico .etapas { display: block; margin: 0; }
+.estatico .etapa { opacity: 1; visibility: visible; transition: none; display: grid; gap: 24px clamp(24px, 5vw, 88px); align-items: center; padding: clamp(40px, 6vw, 88px) var(--m); background: var(--fundo); color: var(--texto); }
+.estatico .etapa .hora-fixa { position: static; width: auto; height: auto; clip-path: none; overflow: visible; font-family: var(--serifa); font-size: clamp(56px, 8vw, 120px); line-height: 1; color: var(--texto); margin-bottom: 14px; }
+.estatico .etapa .foto { display: block; width: 100%; aspect-ratio: 8 / 5; }
+@media (min-width: 800px) { .estatico .etapa { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+
+/* A manhã */
+.manha { background: var(--manha); color: var(--crosta); padding: 0 var(--m); position: relative; }
+.manha > section { padding-top: var(--vao); max-width: 1480px; margin: 0 auto; }
+.manha h2 { font-size: clamp(40px, 6.6vw, 104px); line-height: 1; max-width: 14ch; }
+.apoio { color: var(--crosta-clara); }
+
+.frase { margin-top: clamp(20px, 2.4vw, 36px); font-size: clamp(20px, 1.9vw, 28px); line-height: 1.4; max-width: 44ch; }
+.dia { position: relative; height: 680px; margin: 72px 0 40px; }
+.dia::before { content: ''; position: absolute; left: 72px; top: 0; bottom: 0; width: 1px; background: var(--contorno); }
+.dia li.fornada { position: absolute; left: 100px; top: calc(var(--x) * 100%); margin-top: -21px; }
+.dia li.fornada::before { content: ''; position: absolute; left: -32px; top: 17px; width: 9px; height: 9px; border-radius: 50%; background: var(--manha); border: 1px solid var(--crosta); }
+.dia li.proxima::before { background: var(--crosta); }
+.dia h3 { font-size: clamp(38px, 4.2vw, 64px); line-height: 1.1; margin-bottom: 8px; }
+.dia .fim { position: absolute; left: 100px; bottom: -14px; line-height: 28px; }
+.agora { position: absolute; left: 0; width: 84px; top: calc(var(--x) * 100%); font-size: 17px; line-height: 1.25; font-weight: 500; font-variant-numeric: tabular-nums; }
+.agora span { display: block; transform: translateY(-50%); }
+.agora::after { content: ''; position: absolute; right: 0; top: -1px; width: 24px; height: 2px; background: var(--crosta); }
+@media (min-width: 900px) {
+  .dia { height: 260px; margin: 112px 0 0; }
+  .dia::before { left: 0; right: 0; width: auto; bottom: auto; height: 1px; }
+  .dia li.fornada { left: calc(var(--x) * 100%); top: 0; margin: 0; padding-top: 32px; }
+  .dia li.fornada::before { left: 0; top: -4px; }
+  .dia .fim { left: auto; right: 0; bottom: auto; top: 32px; }
+  .agora { width: 0; top: 0; left: calc(var(--x) * 100%); }
+  .agora span { position: absolute; bottom: 22px; left: 0; white-space: nowrap; transform: translateX(calc(var(--x) * -100%)); }
+  .agora span br { display: none; }
+  .agora::after { left: -1px; right: auto; top: -12px; width: 2px; height: 24px; }
+}
+
+.lista-paes { margin-top: clamp(40px, 6vw, 88px); border-bottom: 1px solid var(--contorno); }
+.lista-paes li { border-top: 1px solid var(--contorno); }
+.pao { display: grid; gap: 8px 24px; padding: 20px 0 32px; text-decoration: none; }
+.pao .imagem { position: relative; display: block; aspect-ratio: 8 / 5; width: 100%; }
+.pao canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
+.pao canvas.inteiro.ok { opacity: 1; }
+.pao:focus-visible canvas.fatia.ok, .aberto .pao canvas.fatia.ok { opacity: 1; }
+@media (hover: hover) { .pao:hover canvas.fatia.ok { opacity: 1; } }
+.pao h3 { font-size: clamp(34px, 4.4vw, 68px); }
+.pao .texto p { margin-top: 10px; font-size: clamp(18px, 1.5vw, 21px); }
+.pao .conta { display: flex; gap: 24px; font-size: clamp(18px, 1.5vw, 21px); font-variant-numeric: tabular-nums; }
+@media (min-width: 800px) {
+  .pao { grid-template-columns: minmax(0, 44fr) minmax(0, 40fr) minmax(0, 14fr); column-gap: clamp(24px, 4vw, 72px); align-items: center; padding: 16px 0; }
+  .pao .conta { flex-direction: column; gap: 0; text-align: right; }
+}
+
+#guardar h2 { font-size: clamp(30px, 4.2vw, 56px); line-height: 1.1; max-width: 21ch; }
+#guardar dl { margin-top: clamp(36px, 5vw, 72px); }
+#guardar dl div { padding: 20px 0; border-top: 1px solid var(--contorno); }
+#guardar dt { font-weight: 500; }
+@media (min-width: 800px) { #guardar dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; } }
+
+#impede, #aviso, dd { max-width: 44ch; }
+form { margin-top: clamp(40px, 6vw, 88px); display: grid; gap: 48px clamp(40px, 7vw, 128px); }
+@media (min-width: 960px) { form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.campos { display: grid; gap: 40px; min-width: 0; }
+legend, .rotulo { padding: 0; margin-bottom: 12px; font-weight: 500; display: block; }
+.item { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--contorno); }
+.item:last-child { border-bottom: 1px solid var(--contorno); }
+.item .qual { flex: 1; min-width: 0; line-height: 1.3; }
+.item .qual b { display: block; font: 400 clamp(21px, 2vw, 28px)/1.2 var(--serifa); letter-spacing: -.025em; }
+.passo { display: flex; align-items: center; }
+.passo button { width: 44px; height: 44px; border: 1px solid var(--contorno); border-radius: 50%; position: relative; }
+.passo button::before, .passo button.mais::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; margin: -.75px -7px; background: currentColor; }
+.passo button.mais::after { transform: rotate(90deg); }
+.passo button[aria-disabled="true"] { cursor: default; }
+.passo button[aria-disabled="true"]::before, .passo button[aria-disabled="true"]::after { opacity: .3; }
+.passo output { width: 44px; text-align: center; font-size: 20px; font-variant-numeric: tabular-nums; }
+.opcoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 8px; }
+.opcoes label { position: relative; display: block; cursor: pointer; }
+.opcoes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opcoes span { display: flex; flex-direction: column; justify-content: center; min-height: 64px; padding: 8px 14px; border: 1px solid var(--contorno); line-height: 1.3; font-size: 17px; transition: background-color .2s, color .2s; }
+.opcoes small { font-size: 17px; color: var(--crosta-clara); transition: color .2s; }
+.opcoes input:checked + span { background: var(--crosta); color: var(--manha); }
+.opcoes input:checked + span small { color: inherit; }
+.opcoes input:focus-visible + span { outline: 2px solid var(--crosta); outline-offset: 3px; }
+#nome { width: 100%; height: 56px; padding: 0; font-size: 21px; background: none; border: 0; border-bottom: 1px solid var(--crosta-clara); border-radius: 0; }
+#nome:focus-visible { outline: none; border-bottom: 2px solid var(--crosta); box-shadow: 0 1px 0 var(--crosta); }
+.total { display: flex; justify-content: space-between; align-items: baseline; }
+.total output { font: 400 clamp(38px, 4vw, 60px)/1.1 var(--serifa); letter-spacing: -.025em; }
+.enviar { width: 100%; min-height: 64px; padding: 14px 24px; background: var(--crosta); color: var(--farinha); font-weight: 500; }
+.enviar:hover { background: #3a2015; }
+.enviar:focus-visible { outline-color: var(--crosta); }
+#aviso { margin-top: 12px; min-height: 1.6em; }
+
+.rodape { max-width: 1480px; margin: var(--vao) auto 0; padding: 20px 0 28px; border-top: 1px solid var(--contorno); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; font-size: 17px; }
+.rodape strong { font: 400 22px/1.2 var(--serifa); letter-spacing: -.025em; }
+.rodape a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="madrugada" id="madrugada">
+  <div class="quadro" id="quadro">
+    <canvas id="cena" aria-hidden="true"></canvas>
+    <svg id="reserva" hidden aria-hidden="true" viewBox="0 0 400 240">
+      <ellipse id="reserva-pao" cx="200" cy="120" rx="198" ry="112"/>
+      <path id="reserva-talho" d="M52 122 Q200 44 348 104 Q200 78 52 122Z"/>
+    </svg>
+
+    <nav class="menu" aria-label="Principal">
+      <a class="nome-casa" href="#madrugada">Miolo</a>
+      <ul>
+        <li><a href="#fornadas">Fornadas</a></li>
+        <li><a href="#paes">Pães</a></li>
+        <li><a href="#encomenda">Encomenda</a></li>
+      </ul>
+    </nav>
+
+    <div class="inicio" id="inicio">
+      <h1>Miolo</h1>
+      <p>São dez da noite. Role devagar: o pão fica pronto às seis.</p>
+    </div>
+
+    <a class="pular" href="#fornadas">Ir para as fornadas de hoje</a>
+
+    <nav class="linha" id="linha" aria-label="Etapas da madrugada">
+      <div class="fio"></div>
+      <ol>
+        <li><button type="button" title="A massa"><span class="nome">A massa</span></button></li>
+        <li><button type="button" title="O descanso"><span class="nome">O descanso</span></button></li>
+        <li><button type="button" title="O corte"><span class="nome">O corte</span></button></li>
+        <li><button type="button" title="O forno"><span class="nome">O forno</span></button></li>
+        <li><button type="button" title="A casca"><span class="nome">A casca</span></button></li>
+        <li><button type="button" title="A manhã"><span class="nome">A manhã</span></button></li>
+      </ol>
+      <div class="traco"></div>
+    </nav>
+
+    <div class="narra" id="narra">
+      <div class="relogio" id="relogio" aria-hidden="true"><span>2</span><span>2</span><span class="pontos">:</span><span>0</span><span>0</span></div>
+      <div class="etapas" id="etapas">
+        <article class="etapa ativa">
+          <div><p class="hora-fixa">22:00</p><h2>A massa</h2><p>Farinha, água, sal e o fermento que alimentamos todo dia. Nada mais.</p></div>
+          <canvas class="foto" aria-hidden="true"></canvas>
+        </article>
+        <article class="etapa">
+          <div><p class="hora-fixa">23:00</p><h2>O descanso</h2><p>Agora é esperar. Ela cresce devagar, e é na espera que o sabor aparece.</p></div>
+          <canvas class="foto" aria-hidden="true"></canvas>
+        </article>
+        <article class="etapa">
+          <div><p class="hora-fixa">04:30</p><h2>O corte</h2><p>Um talho comprido, com a lâmina quase deitada. É por ali que o pão vai abrir.</p></div>
+          <canvas class="foto" aria-hidden="true"></canvas>
+        </article>
+        <article class="etapa">
+          <div><p class="hora-fixa">04:50</p><h2>O forno</h2><p>Duzentos e cinquenta graus. O vapor segura a casca enquanto ele termina de crescer.</p><p class="temp">Forno a 250 graus, centro do pão a <span>24</span></p></div>
+          <canvas class="foto" aria-hidden="true"></canvas>
+        </article>
+        <article class="etapa">
+          <div><p class="hora-fixa">05:20</p><h2>A casca</h2><p>O açúcar da massa escurece. A gente tira pelo som: o fundo tem que soar oco.</p><p class="temp">Forno a 250 graus, centro do pão a <span>96</span></p></div>
+          <canvas class="foto" aria-hidden="true"></canvas>
+        </article>
+        <article class="etapa">
+          <div><p class="hora-fixa">06:00</p><h2>A manhã</h2><p>Quarenta minutos de descanso, faca de serra e a porta aberta.</p></div>
+          <canvas class="foto" aria-hidden="true"></canvas>
+        </article>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="manha">
+  <section id="fornadas" tabindex="-1" aria-labelledby="t-fornadas">
+    <h2 id="t-fornadas">O que sai, e a que horas</h2>
+    <p class="frase" id="proxima">São três fornadas por dia, de terça a domingo: às 6h, às 11h e às 16h30.</p>
+    <div class="dia">
+      <ol>
+        <li class="fornada" style="--x:0"><h3>6h</h3><ul><li>Pão da casa</li><li>Baguete</li><li>Redondo</li></ul></li>
+        <li class="fornada" style="--x:.3846"><h3>11h</h3><ul><li>Baguete</li><li>Broa de milho</li></ul></li>
+        <li class="fornada" style="--x:.8077"><h3>16h30</h3><ul><li>Pão da casa</li><li>Redondo</li><li>Baguete</li></ul></li>
+      </ol>
+      <p class="fim apoio">19h</p>
+      <p class="agora" id="agora" hidden><span>agora<br> <time id="agora-hora"></time></span></p>
+    </div>
+  </section>
+
+  <section id="paes" tabindex="-1" aria-labelledby="t-paes">
+    <h2 id="t-paes">Quatro pães, e só</h2>
+    <ul class="lista-paes" id="lista-paes">
+      <li><a class="pao" href="#encomenda">
+        <span class="imagem"><canvas class="inteiro" aria-hidden="true"></canvas><canvas class="fatia" aria-hidden="true"></canvas></span>
+        <div class="texto"><h3>Pão da casa</h3><p class="apoio">casca grossa, talho comprido</p></div>
+        <div class="conta"><span class="apoio">900 g</span><span>R$ 28</span></div></a></li>
+      <li><a class="pao" href="#encomenda">
+        <span class="imagem"><canvas class="inteiro" aria-hidden="true"></canvas><canvas class="fatia" aria-hidden="true"></canvas></span>
+        <div class="texto"><h3>Baguete</h3><p class="apoio">fina, para o mesmo dia</p></div>
+        <div class="conta"><span class="apoio">300 g</span><span>R$ 11</span></div></a></li>
+      <li><a class="pao" href="#encomenda">
+        <span class="imagem"><canvas class="inteiro" aria-hidden="true"></canvas><canvas class="fatia" aria-hidden="true"></canvas></span>
+        <div class="texto"><h3>Broa de milho</h3><p class="apoio">fubá, casca rachada</p></div>
+        <div class="conta"><span class="apoio">600 g</span><span>R$ 19</span></div></a></li>
+      <li><a class="pao" href="#encomenda">
+        <span class="imagem"><canvas class="inteiro" aria-hidden="true"></canvas><canvas class="fatia" aria-hidden="true"></canvas></span>
+        <div class="texto"><h3>Redondo</h3><p class="apoio">trigo integral, corte em cruz</p></div>
+        <div class="conta"><span class="apoio">800 g</span><span>R$ 26</span></div></a></li>
+    </ul>
+  </section>
+
+  <section id="guardar" tabindex="-1" aria-labelledby="t-guardar">
+    <h2 id="t-guardar">Pão de verdade dura. É só não pôr na geladeira.</h2>
+    <dl>
+      <div><dt>No mesmo dia</dt><dd class="apoio">Em pano, com o corte para baixo.</dd></div>
+      <div><dt>Em até quatro dias</dt><dd class="apoio">No pano, e com um minuto de forno antes de comer.</dd></div>
+      <div><dt>Depois disso</dt><dd class="apoio">Em fatias, no congelador.</dd></div>
+    </dl>
+  </section>
+
+  <section id="encomenda" tabindex="-1" aria-labelledby="t-encomenda">
+    <h2 id="t-encomenda">Deixe separado</h2>
+    <p class="frase">Escolha os pães, o dia e a fornada. A retirada é vinte minutos depois que o pão sai do forno.</p>
+    <form id="pedido" novalidate>
+      <fieldset>
+        <legend>Pães</legend>
+        <div id="itens"></div>
+      </fieldset>
+      <div class="campos">
+        <fieldset>
+          <legend>Dia</legend>
+          <div class="opcoes" id="dias"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Fornada</legend>
+          <div class="opcoes" id="horas"></div>
+          <p id="impede" class="apoio" aria-live="polite"></p>
+        </fieldset>
+        <div>
+          <label class="rotulo" for="nome">Seu nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" maxlength="60" aria-describedby="aviso">
+        </div>
+        <div>
+          <p class="total"><span>Total</span><output id="total" aria-live="polite">R$ 0</output></p>
+        </div>
+        <div>
+          <button class="enviar" type="submit">Encomendar pelo WhatsApp</button>
+          <p id="aviso" aria-live="polite"></p>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <footer class="rodape">
+    <strong>Miolo</strong>
+    <span>Rua da Praia, Paraty, Rio de Janeiro</span>
+    <span>De terça a domingo, das 6h às 19h</span>
+    <span>2027</span>
+    <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a>
+  </footer>
+</main>
+
+<script type="x-shader/x-fragment" id="codigo-pao">
+precision highp float;
+uniform vec2 R;   // tamanho do canvas em pixels
+uniform float K;  // o tempo do pão: 0 massa, .20 a .40 descanso, .42 a .52 corte, .55 a .85 forno, 1 pronto
+uniform float B;  // 0 = pão inteiro, 1 = aberto, com o miolo à mostra
+uniform float M;  // tipo: 0 pão da casa, 1 baguete, 2 broa de milho, 3 redondo
+uniform float G;  // giro, em radianos
+uniform vec2 C;   // centro do pão na tela, de -1 a 1 no menor lado
+uniform float Z;  // zoom
+uniform vec3 W;   // cor do fundo da página
+uniform float Q;  // 1 = quadro parado, com mais detalhe; 0 = em movimento
+
+float h(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * f * (f * (f * 6. - 15.) + 10.); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }
+float n3(vec3 p){ float i = floor(p.y), f = fract(p.y); f = f * f * (3. - 2. * f); return mix(n(p.xz + i * 17.3), n(p.xz + (i + 1.) * 17.3), f); }
+float fb(vec2 p){ float a = 0., b = .5; for (int i = 0; i < 4; i++) { a += b * n(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 3.7; b *= .5; } return a; }
+vec2 gira(vec2 p, float a){ float c = cos(a), s = sin(a); return vec2(c * p.x - s * p.y, s * p.x + c * p.y); }
+float passo(float a, float b){ return smoothstep(a, b, K); }
+vec2 vor(vec2 p){ vec2 i = floor(p), f = fract(p); float a = 8., b = 8.; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(float(x), float(y)), o = vec2(h(i + g), h(i + g + 31.)); float d = length(g + o - f); if (d < a) { b = a; a = d; } else b = min(b, d); } return vec2(a, b); }
+vec3 raio(){ // tamanho do pão em cada momento
+  vec3 f = M < .5 ? vec3(1.22, .72, .92) : M < 1.5 ? vec3(1.75, .40, .40) : M < 2.5 ? vec3(.92, .66, .92) : vec3(1.02, .74, 1.02);
+  float cresce = passo(.12, .40), forno = passo(.57, .74); return f * mix(vec3(.80, .52, .84), vec3(1.), .62 * cresce + .38 * forno) * mix(vec3(1.), vec3(1., .86, 1.), cresce * (1. - forno));
+}
+vec3 F; // raio atual
+// corte: x = distância com sinal até a linha do corte, y = meia abertura, z = quanto deste corte existe aqui
+vec3 corte(vec2 p){
+  float c = passo(.42, .52), ab = mix(.16, 1., passo(.58, .76)) * c; vec3 r = vec3(9., .01, 0.); vec2 q = p / F.xz;
+  if (M < .5) {
+    float x = q.x, d = p.y - .13 + .26 * x * x + .05 * x; r = vec3(d, .19 * ab * sqrt(max(1. - x * x * 1.35, 0.)) + .004, step(abs(x), .86) * smoothstep(-.9 + 1.9 * (1. - c), -.8 + 1.9 * (1. - c), -x + .0) * step(.01, c));
+    float s = p.x * 4.6 + .5, i = floor(s), f = fract(s) - .5; vec2 e = vec2(f / 4.6 - (p.y + .42) * .45, p.y + .42); float g = abs(e.x) + .0; // folhas
+    if (p.y < -.20 && p.y > -.62 && abs(q.x) < .62 && g < abs(r.x)) r = vec3(e.x, .030 * ab * sqrt(max(1. - pow(abs(p.y + .41) / .21, 2.), 0.)) + .003, step(.5, c) * .55);
+  } else if (M < 1.5) { float s = (p.x + p.y * 1.7) * 1.75, f = fract(s) - .5; r = vec3(f * .30 + p.y * .10, .085 * ab * sqrt(max(1. - pow(abs(p.y) / .30, 2.), 0.)) + .003, step(abs(q.x), .86) * step(abs(p.y), .30) * c); }
+  else if (M < 2.5) { vec2 v = vor(p * 2.7 + 3. + .25 * n(p * 5.)); r = vec3((v.y - v.x) * .30, .055 * ab * smoothstep(1., .5, length(q)) + .002, c * .8); }
+  else { float a = p.x, b = p.y; float d = abs(a) < abs(b) ? a : b, l = max(abs(a), abs(b)); r = vec3(d, .13 * ab * sqrt(max(1. - pow(l / .84, 2.), 0.)) + .003, step(l, .84) * c); }
+  return r;
+}
+float casca(vec3 p){ // a superfície de fora
+  float mole = 1. - passo(.10, .34), forno = passo(.58, .80); vec3 q = p; q.y -= .26 * F.y; vec3 r = F; r.y *= .76;
+  r.xz *= 1. + .07 * mole * sin(atan(p.z, p.x) * 3. + 1.) + .02 * sin(atan(p.z, p.x) * 2. + .5);
+  float a = length(q / r), b = length(q / (r * r)), d = a * (a - 1.) / b; float y = -p.y + .004, k = .16; float hh = max(k - abs(d - y), 0.) / k; d = max(d, y) + hh * hh * k * .25;
+  d += mole * .060 * (n3(p * 3.1 + 5.) - .5) + forno * .030 * (n3(p * 4.3) - .5) * smoothstep(.02, .3, p.y);
+  if (p.y > .1) { vec3 c = corte(p.xz); float t = c.x / c.y, dentro = smoothstep(1.05, .75, abs(t)) * c.z, u = clamp(p.y / F.y, 0., 1.);
+    d += dentro * min(.02 + c.y * .42, .075) * (1. - .45 * t * t) * u; if (M < .5) d -= c.z * forno * .055 * exp(-pow(abs(c.x - c.y * 1.12) / .045, 2.)) * u * smoothstep(.02, .15, c.y);
+    if (M > .5 && M < 1.5) d -= c.z * forno * .020 * exp(-pow(abs(c.x - c.y * 1.1) / .03, 2.)); }
+  return d;
+}
+const float X0 = .12; // onde o pão é aberto
+vec3 metade(vec3 p){ p.x -= X0 + B * .74; p.z -= B * .22; p.xz = gira(p.xz, B * 1.12); p.x += X0; return p; }
+float lado, fora; // 1 = metade da direita; distância até a casca
+float mapa(vec3 p){
+  if (B < .001) { lado = 0.; return fora = casca(p); }
+  float a = casca(p), da = max(a, p.x - X0); vec3 q = metade(p); float b = casca(q), db = max(b, X0 - q.x);
+  if (da < db) { lado = 0.; fora = a; return da; } lado = 1.; fora = b; return db;
+}
+float buracos(vec2 p){ p += .10 * vec2(n(p * 5.), n(p * 5. + 9.)); vec2 a = vor(p * vec2(4.2, 5.4)), b = vor(p * vec2(10., 12.) + 5.), c = vor(p * 26.);
+  float g = n(p * 2.3 + 2.); return max(max(smoothstep(.40, .16, a.x) * smoothstep(.46, .62, g + .2 * h(floor(p * 4.))), smoothstep(.40, .12, b.x) * .75 * smoothstep(.25, .5, n(p * 4. + 7.))), smoothstep(.42, .15, c.x) * .38); }
+vec3 cena(vec2 px){
+  vec2 u = ((px * 2. - R) / min(R.x, R.y) - C) / Z; F = raio();
+  float noite = 1. - passo(.50, .60), manha = passo(.86, .98), fogo = passo(.50, .60) * (1. - manha);
+  vec3 o = vec3(0., 3.75, 4.5), alvo = vec3(.30 * B, .26, 0.), w = normalize(alvo - o), ux = normalize(cross(w, vec3(0., 1., 0.))), uy = cross(ux, w), d = normalize(w * 3.1 + ux * u.x + uy * u.y);
+  vec3 ro = o; ro.xz = gira(ro.xz, G); vec3 rd = d; rd.xz = gira(rd.xz, G);
+  // a mesa, que se dissolve no fundo da página
+  float t = 0.; bool ok = false; float tm = -ro.y / rd.y; vec3 m = ro + rd * tm; t = 3.4; float e = 0.;
+  for (int i = 0; i < 110; i++) { e = mapa(ro + rd * t); if (e < .0008) { ok = true; break; } t += e * .62; if (t > tm + .05 || t > 9.) break; }
+  vec3 L = normalize(mix(mix(vec3(-.55, .75, .42), vec3(.80, .34, -.10), fogo), vec3(-.80, .62, .10), manha)); L.xz = gira(L.xz, G);
+  vec3 cl = mix(mix(vec3(1.25, 1.02, .78), vec3(1.75, .72, .20), fogo), vec3(1.42, 1.32, 1.18), manha), am = mix(mix(vec3(.26, .27, .34), vec3(.40, .13, .045), fogo), vec3(.50, .52, .56), manha);
+  if (!ok) {
+    vec3 c = W; float sh = 1., k = .03; vec3 p = vec3(m.x, .0, m.z); float r = length(p.xz / vec2(2.5, 2.1));
+    for (int i = 0; i < 26; i++) { float s = mapa(p + L * k); sh = min(sh, 5. * s / k); if (sh < .01) break; k += clamp(s * .8, .03, .25); if (k > 3.) break; }
+    float oc = clamp(mapa(p + vec3(0., .16, 0.)) / .16, 0., 1.) * clamp(.25 + mapa(p + vec3(0., .5, 0.)) / .5, 0., 1.); sh = mix(1., smoothstep(0., 1., clamp(sh, 0., 1.)), .60) * mix(.42, 1., oc);
+    float fa = smoothstep(.50, .74, fb(p.xz * 2.4 + 8.) + .20 * n(p.xz * 34.) - .10 * r) * smoothstep(1.25, .35, r) * (.55 + .45 * n(p.xz * 90.)); // farinha na mesa
+    c = mix(c, vec3(.93, .91, .88) * (cl * .55 + am), fa * mix(.62, .40, manha) * (1. - .75 * fogo));
+    c += fogo * vec3(.62, .20, .04) * exp(-1.6 * length((p.xz - gira(vec2(1.5, -.3), G)) * vec2(.7, 1.)));
+    return c * mix(1., sh, smoothstep(2.1, .6, r));
+  }
+  vec3 p = ro + rd * t; mapa(p); float ld = lado, ex = fora; vec3 q = ld > .5 ? metade(p) : p; bool corta = B > .001 && ex < -.004;
+  vec2 E = vec2(.0022, 0.); vec3 N = normalize(vec3(mapa(p + E.xyy) - mapa(p - E.xyy), mapa(p + E.yxy) - mapa(p - E.yxy), mapa(p + E.yyx) - mapa(p - E.yyx)));
+  float assa = passo(.60, .84), sh = 1., k = .03; for (int i = 0; i < 30; i++) { float s = mapa(p + N * .01 + L * k); sh = min(sh, 7. * s / k); if (sh < .01) break; k += clamp(s * .7, .02, .2); if (k > 2.5) break; } sh = smoothstep(0., 1., clamp(sh, 0., 1.));
+  float oc = 0., ww = 1.; for (int i = 1; i < 6; i++) { float r = float(i) * .06; oc += (r - min(mapa(p + N * r), (p + N * r).y + .02)) * ww; ww *= .65; } oc = clamp(1. - 1.6 * oc, 0., 1.);
+  vec3 c; float br = 0.;
+  if (corta) {
+    vec2 s = vec2(q.z, q.y); float b = buracos(s), bx = buracos(s + vec2(.008, 0.)) - b, by = buracos(s + vec2(0., .008)) - b; vec3 t1 = vec3(0., 0., 1.), t2 = vec3(0., 1., 0.); if (ld > .5) t1.xz = gira(t1.xz, -B * 1.12);
+    N = normalize(N + (t1 * bx + t2 * by) * 1.5); c = mix(vec3(.95, .86, .69), vec3(.90, .77, .56), fb(s * 6.)); if (M > 1.5 && M < 2.5) c = mix(vec3(.95, .76, .34), vec3(.90, .66, .24), fb(s * 6.));
+    c *= 1. - vec3(.38, .46, .56) * b; c = mix(c, vec3(.86, .60, .30), smoothstep(-.10, -.035, ex) * .55); c = mix(c, vec3(.40, .18, .06), smoothstep(-.040, -.012, ex)); sh = mix(sh, 1., .25);
+  } else {
+    vec3 k3 = corte(q.xz); float u2 = clamp(q.y / F.y, 0., 1.), t2 = abs(k3.x) / k3.y, dentro = smoothstep(1.08, .80, t2) * step(.01, k3.z) * smoothstep(.12, .2, q.y) * k3.z;
+    float mm = fb(q.xz * 3.2 + q.y * 2.), fino = fb(q.xz * 13. + q.y * 9.); vec3 cru = mix(vec3(.88, .80, .65), vec3(.94, .88, .76), mm);
+    float tom = assa * (.52 + .42 * mm + .35 * (fino - .5) + .26 * smoothstep(.3, 1., u2) - .10 * smoothstep(.35, .0, u2));
+    vec3 co = mix(cru, vec3(.90, .66, .34), smoothstep(.0, .30, tom)); co = mix(co, vec3(.72, .38, .13), smoothstep(.28, .58, tom)); co = mix(co, vec3(.42, .175, .055), smoothstep(.56, .84, tom)); co = mix(co, vec3(.20, .075, .03), smoothstep(.84, 1.05, tom));
+    if (M > 1.5 && M < 2.5) co = mix(co, vec3(.86, .56, .16), .5 * assa);
+    float borda = smoothstep(.20, .0, abs(t2 - 1.10)) * k3.z * step(.03, k3.y); co = mix(co, vec3(.17, .065, .025), borda * assa * .75);
+    vec3 pest = mix(vec3(.78, .69, .54), mix(vec3(.88, .69, .45), vec3(.76, .47, .23), smoothstep(.3, .7, fb(vec2(q.x * 5., k3.x * 34.)))), assa); co = mix(co, pest, dentro);
+    // farinha: os anéis do cesto onde a massa descansou
+    float rr = length(q.xz / F.xz), an = smoothstep(.10, .75, .5 + .5 * sin(rr * (M < 1.5 && M > .5 ? 9. : 47.) + 2.2 * n(q.xz * 2.6))), po = .55 + .45 * n(q.xz * 60. + q.y * 40.);
+    float fl = passo(.34, .42) * smoothstep(.16, .42, u2) * (1. - dentro) * po * (M > 1.5 && M < 2.5 ? smoothstep(.35, .55, fino) : an * smoothstep(.30, .62, mm + .30 * fino)) * mix(.75, .66, assa) * (1. - borda * assa);
+    co = mix(co, vec3(.95, .92, .86), fl); c = co; br = (1. - fl) * mix(.55 * (1. - passo(.2, .4)) + .06, .16, assa) * (1. - dentro);
+    vec3 v = vec3(n3(q * 46.), n3(q * 46. + 9.), n3(q * 46. + 21.)) - .5; N = normalize(N + v * mix(.08, .34, assa) * (1. + dentro));
+  }
+  vec3 V = -rd, H = normalize(L + V); float dl = max(dot(N, L), 0.); vec3 r = cl * dl * sh * 1.05 + am * (.45 + .55 * N.y) * oc + cl * .10 * oc;
+  r += fogo * vec3(.75, .24, .05) * oc * (.35 + .65 * max(dot(N, normalize(vec3(-.6, .1, .3))), 0.)) * .5; r += vec3(.9, .5, .25) * .10 * max(-N.y, 0.);
+  vec3 o2 = c * r + cl * sh * br * (pow(max(dot(N, H), 0.), 50.) * .9 + .35 * pow(max(dot(N, H), 0.), 9.));
+  return o2 / (1. + max(o2 - .72, 0.) * .75);
+}
+void main(){
+  vec2 f = gl_FragCoord.xy; vec3 c = cena(f); if (Q > .5) c = (c + cena(f + vec2(.5, .25)) + cena(f + vec2(.25, -.5))) / 3.;
+  gl_FragColor = vec4(clamp(c, 0., 1.) + (h(f) - .5) * .010, 1.);
+}
+</script>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const todos = (s, d = document) => [...d.querySelectorAll(s)];
+const limita = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const mistura = (a, b, t) => a + (b - a) * t;
+const suave = (a, b, x) => { const t = limita((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const dois = n => String(n).padStart(2, '0');
+
+/* ---------- cores e tempo ---------- */
+const NOITE = [19, 22, 31], BRASA = [23, 9, 5], MANHA = [222, 224, 222];
+const FARINHA = [241, 239, 233], CROSTA = [42, 20, 11];
+const mix3 = (a, b, t) => a.map((v, i) => mistura(v, b[i], t));
+const corDaHora = K => K < .7 ? mix3(NOITE, BRASA, suave(.48, .58, K)) : mix3(BRASA, MANHA, suave(.86, .97, K));
+const rgb = (c, a = 1) => `rgba(${c.map(v => Math.round(v)).join(', ')}, ${a})`;
+const luz = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+const LF = luz(FARINHA) + .05, LC = luz(CROSTA) + .05;
+function tintas(K) { // a cor do texto é a que tem mais contraste com o fundo
+  const f = corDaHora(K), l = luz(f) + .05, clara = LF / l > l / LC, t = clara ? FARINHA : CROSTA;
+  return { fundo: rgb(f), texto: rgb(t), fio: rgb(t, .18), apoio: K <= .86 ? rgb(t, .74) : K >= .97 ? '#6a5347' : rgb(t) };
+}
+function veste(el, K) {
+  const t = tintas(K);
+  for (const k in t) el.style.setProperty('--' + k, t[k]);
+  return t;
+}
+
+const KS = [0, .12, .42, .55, .76, 1], MIN = [0, 60, 390, 410, 440, 480];
+function trecho(K) { let i = 0; while (i < 4 && K >= KS[i + 1]) i++; return [i, limita((K - KS[i]) / (KS[i + 1] - KS[i]))]; }
+const centro = K => Math.round(24 + 72 * limita((K - .55) / .30));
+const tempoDe = K => .04 + .8 * K;
+const MEIOS = [.06, .27, .485, .655, .88].map(tempoDe).concat(.92);
+
+/* ---------- elementos ---------- */
+const raiz = document.documentElement, madrugada = $('madrugada'), quadro = $('quadro'), tela = $('cena');
+const reserva = $('reserva'), inicio = $('inicio'), narra = $('narra'), linha = $('linha'), etapasEl = $('etapas');
+const etapas = todos('.etapa'), marcas = todos('button', linha), digitos = todos('span:not(.pontos)', $('relogio'));
+const temps = todos('.temp span'), titulo = inicio.querySelector('h1'), pular = document.querySelector('.pular');
+const mqReduz = matchMedia('(prefers-reduced-motion: reduce)');
+const mqLargo = matchMedia('(min-width: 900px) and (min-aspect-ratio: 13/10)');
+
+/* ---------- WebGL ---------- */
+let gl = null, U = {}, pronto = false, semGL = false;
+function falhou() { pronto = false; semGL = true; tela.classList.remove('vista'); mostraReserva(); if (!estatico) aplica(); religa(); trabalha(); }
+function iniciaGL() {
+  pronto = false; semGL = false; mostraReserva();
+  try { gl = tela.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }); } catch (e) { gl = null; }
+  if (!gl) return falhou();
+  const paralelo = gl.getExtension('KHR_parallel_shader_compile');
+  const prog = gl.createProgram();
+  const junta = (tipo, texto) => { const s = gl.createShader(tipo); gl.shaderSource(s, texto); gl.compileShader(s); gl.attachShader(prog, s); };
+  junta(gl.VERTEX_SHADER, 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }');
+  junta(gl.FRAGMENT_SHADER, $('codigo-pao').textContent);
+  gl.bindAttribLocation(prog, 0, 'a');
+  gl.linkProgram(prog);
+  const confere = () => {
+    if (gl.isContextLost()) return;
+    if (paralelo && !gl.getProgramParameter(prog, paralelo.COMPLETION_STATUS_KHR)) return void setTimeout(confere, 30);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return falhou();
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    for (const u of 'RKBMGCZWQ') U[u] = gl.getUniformLocation(prog, u);
+    pronto = true; nitida = false;
+    if (!estatico) { desenha(0); religa(); }
+    trabalha();
+  };
+  confere();
+}
+function pinta(w, h, o, q) {
+  if (tela.width !== w) tela.width = w;
+  if (tela.height !== h) tela.height = h;
+  gl.viewport(0, 0, w, h);
+  gl.uniform2f(U.R, w, h); gl.uniform1f(U.K, o.K); gl.uniform1f(U.B, o.B); gl.uniform1f(U.M, o.M);
+  gl.uniform1f(U.G, o.G); gl.uniform2f(U.C, o.x, o.y); gl.uniform1f(U.Z, o.Z);
+  gl.uniform3f(U.W, o.W[0] / 255, o.W[1] / 255, o.W[2] / 255); gl.uniform1f(U.Q, q);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+tela.addEventListener('webglcontextlost', e => { e.preventDefault(); falhou(); });
+tela.addEventListener('webglcontextrestored', iniciaGL);
+
+/* ---------- lugar e tamanho do pão ---------- */
+let vw = 1, vh = 1, topo = 0, altura = 1, curso = 1;
+const lugar = { x0: 0, x1: 0, y: 0, Zi: 1, Z0: 1, Z1: .78 };
+
+// silhueta do pão da casa, com a mesma câmera do shader, em unidades de tela com Z = 1
+function silhueta(K, B, G) {
+  const cresce = suave(.12, .40, K), forno = suave(.57, .74, K), t = .62 * cresce + .38 * forno, mole = 1 - suave(.10, .34, K);
+  const fx = 1.22 * mistura(.8, 1, t), fy = .72 * mistura(.52, 1, t) * mistura(1, .86, cresce * (1 - forno)), fz = .92 * mistura(.84, 1, t);
+  const L = Math.hypot(.3 * B, 3.49, 4.5), w = [.3 * B / L, -3.49 / L, -4.5 / L], lu = Math.hypot(w[2], w[0]);
+  const ux = [-w[2] / lu, 0, w[0] / lu], uy = [-ux[2] * w[1], ux[2] * w[0] - ux[0] * w[2], ux[0] * w[1]];
+  const cg = Math.cos(-G), sg = Math.sin(-G), cb = Math.cos(B * 1.12), sb = Math.sin(B * 1.12), pts = [];
+  for (const la of [-.35, -.1, .15, .4, .7, 1, 1.35]) for (let i = 0; i < 48; i++) {
+    const a = i / 48 * Math.PI * 2;
+    let x = fx * Math.cos(la) * Math.cos(a), z = fz * Math.cos(la) * Math.sin(a);
+    const an = Math.atan2(z, x), e = 1.02 + .07 * mole * Math.sin(an * 3 + 1) + .02 * Math.sin(an * 2 + .5);
+    x *= e; z *= e;
+    const y = fy * (.26 + .76 * Math.sin(la));
+    if (B > 0 && x > .12) { const dx = x - .12, dz = z; x = cb * dx + sb * dz + .12 + B * .74; z = -sb * dx + cb * dz + B * .22; }
+    const vx = cg * x - sg * z, vz = sg * x + cg * z - 4.5, vy = y - 3.75;
+    const fundo = vx * w[0] + vy * w[1] + vz * w[2];
+    pts.push([3.1 * (vx * ux[0] + vz * ux[2]) / fundo, 3.1 * (vx * uy[0] + vy * uy[1] + vz * uy[2]) / fundo]);
+  }
+  return pts;
+}
+function livre(pts, z, cx, cy, caixas) {
+  const r = Math.min(vw, vh) / 2;
+  for (const p of pts) {
+    const x = vw / 2 + (cx + z * p[0]) * r, y = vh / 2 - (cy + z * p[1]) * r;
+    if (x < 16 || x > vw - 16) return false;
+    for (const c of caixas) if (x > c[0] - 24 && x < c[2] + 24 && y > c[1] - 24 && y < c[3] + 24) return false;
+  }
+  return true;
+}
+const abertura = a => ({ B: suave(0, 1, a), e: 1 - (1 - a) * (1 - a) }); // o zoom cai um pouco antes de o pão abrir
+const GIRO = K => -.25 + .35 * K;
+
+function mede() {
+  vw = quadro.clientWidth || 1; vh = quadro.clientHeight || 1;
+  topo = madrugada.offsetTop; altura = madrugada.offsetHeight; curso = Math.max(1, altura - vh);
+  const largo = mqLargo.matches, q = quadro.getBoundingClientRect();
+  const caixa = (el, folga = 0, tira = 0) => { const r = el.getBoundingClientRect(); return [r.left - q.left - folga, r.top - q.top - folga + tira, r.right - q.left + folga, r.bottom - q.top + folga]; };
+  linha.classList.remove('nomes');
+  const fio = caixa(linha.querySelector('.fio'), 8), fim = caixa(pular);
+  const texto = [caixa($('relogio')), caixa(etapasEl), fio, fim];
+  const abre = [caixa(titulo, 0, parseFloat(getComputedStyle(titulo).fontSize) * .16), caixa(inicio.querySelector('p')), fio, fim];
+  const x0 = largo ? .5 : 0, x1 = largo ? .42 : 0, y = largo ? -.05 : .28;
+  const fechados = [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1].map(K => silhueta(K, 0, GIRO(K)));
+  const abertos = [.15, .3, .5, .7, .85, 1].map(a => { const s = abertura(a); return { e: s.e, p: silhueta(1, s.B, mistura(.10, 0, s.e)) }; });
+  const cabeFechado = (z, c) => fechados.every(p => livre(p, z, x0, y, c));
+  const cabeAberto = (a, b, c) => abertos.every(s => livre(s.p, mistura(a, b, s.e), mistura(x0, x1, s.e), y, c));
+  let Z0 = largo ? 1.28 : 1.10;
+  while (Z0 > .3 && !cabeFechado(Z0, texto)) Z0 *= .985;
+  let Z1 = Z0 * .78;
+  while (Z0 > .3 && !cabeAberto(Z0, Z1, texto)) { Z1 *= .985; if (Z1 < Z0 * .62) { Z0 *= .97; Z1 = Z0 * .78; } }
+  let Zi = Z0;
+  while (Zi > .3 && !livre(fechados[0], Zi, x0, y, abre)) Zi *= .985;
+  Object.assign(lugar, { x0, x1, y, Zi, Z0, Z1 });
+  if (largo) { // os nomes das etapas só aparecem quando há espaço ao lado do pão
+    linha.classList.add('nomes');
+    const nomes = todos('.nome', linha).map(n => caixa(n));
+    if (!cabeFechado(Z0, nomes) || !cabeAberto(Z0, Z1, nomes)) linha.classList.remove('nomes');
+  }
+}
+
+/* ---------- a cena no instante p ---------- */
+let p = 0, alvo = 0, estatico = false, etapaAtual = -1, minutoAtual = -1, corAtual = '';
+const cena = { K: 0, B: 0, M: 0, G: -.25, x: 0, y: 0, Z: 1, W: NOITE };
+
+function aplica() {
+  const K = limita((p - .04) / .8), a = limita((p - .87) / .10), { B, e } = abertura(a);
+  cena.K = K; cena.B = B; cena.G = mistura(GIRO(K), 0, e); cena.W = corDaHora(K);
+  cena.x = mistura(lugar.x0, lugar.x1, e); cena.y = lugar.y;
+  cena.Z = a > 0 ? mistura(lugar.Z0, lugar.Z1, e) : mistura(lugar.Zi, lugar.Z0, suave(.03, .16, p));
+
+  const cor = tintas(K), chave = cor.fundo + cor.apoio;
+  if (chave !== corAtual) { corAtual = chave; veste(madrugada, K); raiz.style.backgroundColor = cor.fundo; }
+
+  const some = 1 - suave(.015, .035, p), surge = suave(.035, .05, p);
+  inicio.style.opacity = some; inicio.inert = some === 0;
+  narra.style.opacity = surge; narra.inert = surge === 0;
+
+  const [i, t] = trecho(K), min = Math.floor(mistura(MIN[i], MIN[i + 1], t) + 1e-4), n = K >= .9995 ? 5 : i;
+  if (min !== minutoAtual) {
+    minutoAtual = min;
+    const m = (22 * 60 + min) % 1440, s = dois(Math.floor(m / 60)) + dois(m % 60);
+    digitos.forEach((d, j) => { if (d.textContent !== s[j]) d.textContent = s[j]; });
+  }
+  linha.style.setProperty('--t', ((i + t) / 5).toFixed(4));
+  if (n !== etapaAtual) {
+    etapaAtual = n;
+    etapas.forEach((el, j) => { el.classList.toggle('ativa', j === n); el.inert = j !== n; });
+    marcas.forEach((b, j) => j === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+  }
+  const g = String(centro(K));
+  temps.forEach(s => { if (s.textContent !== g) s.textContent = g; });
+  if (semGL) desenhaReserva();
+}
+
+const corDoPao = K => mix3([232, 215, 180], [138, 74, 32], suave(.60, .84, K));
+const corDoTalho = K => mix3([196, 174, 136], [222, 178, 120], suave(.60, .84, K));
+function mostraReserva() { reserva.toggleAttribute('hidden', !semGL || estatico); }
+function desenhaReserva() {
+  const r = Math.min(vw, vh) / 2, cresce = mistura(.8, 1, .62 * suave(.12, .40, cena.K) + .38 * suave(.57, .74, cena.K));
+  reserva.style.left = vw / 2 + cena.x * r + 'px';
+  reserva.style.top = vh / 2 - cena.y * r + 'px';
+  reserva.style.width = 1.32 * cresce * cena.Z * r + 'px';
+  $('reserva-pao').style.fill = rgb(corDoPao(cena.K));
+  $('reserva-talho').style.fill = rgb(corDoTalho(cena.K));
+  $('reserva-talho').style.opacity = suave(.42, .52, cena.K);
+}
+
+/* ---------- o laço ---------- */
+let limite = matchMedia('(pointer: coarse)').matches ? 520 : 760;
+let quadroPedido = 0, ultimo = 0, paradoDesde = 0, nitida = false, visivel = true, saiu = false, ritmo = [];
+
+function desenha(q) {
+  if (!pronto || estatico) return;
+  const escala = Math.min(window.devicePixelRatio || 1, (q ? 1500 : limite) / Math.max(vw, vh));
+  pinta(Math.max(1, Math.round(vw * escala)), Math.max(1, Math.round(vh * escala)), cena, q);
+  tela.classList.add('vista');
+}
+function miraAlvo() {
+  const y = window.scrollY;
+  alvo = limita((y - topo) / curso);
+  visivel = y < topo + altura - 1;
+}
+function religa() {
+  if (estatico) return;
+  miraAlvo();
+  if (!visivel) { // fora da tela: deixa o último quadro certo e para
+    cancelAnimationFrame(quadroPedido); quadroPedido = 0;
+    if (!saiu || p !== alvo) { saiu = true; p = alvo; aplica(); desenha(0); nitida = false; }
+    trabalha();
+    return;
+  }
+  saiu = false;
+  if (document.hidden || quadroPedido || (p === alvo && nitida)) return;
+  ultimo = 0; paradoDesde = 0; ritmo = [];
+  quadroPedido = requestAnimationFrame(passa);
+}
+function passa(t) {
+  quadroPedido = 0;
+  if (estatico || document.hidden) return;
+  miraAlvo();
+  if (!visivel) return religa();
+  const intervalo = ultimo ? t - ultimo : 0;
+  ultimo = t;
+  if (p !== alvo) {
+    p += (alvo - p) * (1 - Math.exp(-(intervalo ? Math.min(intervalo, 100) : 16) / 140));
+    if (Math.abs(alvo - p) < .00004) p = alvo; // em B, que anda dez vezes mais rápido, ainda é menos que .0005
+    aplica(); desenha(0);
+    nitida = false; paradoDesde = 0;
+    if (intervalo > 0 && intervalo <= 250) ritmo.push(intervalo);
+    if (ritmo.length === 10) {
+      if (ritmo.reduce((a, b) => a + b) / 10 > 40) limite = Math.max(340, limite * .75);
+      ritmo = [];
+    }
+  } else {
+    if (!paradoDesde) paradoDesde = t;
+    if (t - paradoDesde >= 150) {
+      if (!nitida) { desenha(1); nitida = true; }
+      trabalha();
+      return;
+    }
+  }
+  quadroPedido = requestAnimationFrame(passa);
+}
+
+for (const ev of ['scroll', 'touchstart', 'touchmove', 'keydown']) window.addEventListener(ev, religa, { passive: true });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { cancelAnimationFrame(quadroPedido); quadroPedido = 0; } else { religa(); trabalha(); }
+});
+function remede() {
+  if (estatico) return;
+  mede(); miraAlvo(); aplica(); desenha(0); nitida = false; religa();
+}
+new ResizeObserver(remede).observe(quadro);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(remede);
+marcas.forEach((b, i) => b.addEventListener('click', () => window.scrollTo({ top: topo + MEIOS[i] * curso, behavior: 'smooth' })));
+
+/* ---------- imagens paradas, copiadas para canvas 2D ---------- */
+const receitas = new Map(), fila = [];
+let espera = 0;
+const FOTOS = [0, .30, .54, .68, .84, 1];
+etapas.forEach((el, i) => {
+  const K = FOTOS[i], B = i === 5 ? 1 : 0;
+  receitas.set(el.querySelector('.foto'), { K, B, M: 0, G: B ? 0 : GIRO(K), x: 0, y: 0, Z: 1.25 * (B ? .78 : 1), W: corDaHora(K) });
+});
+todos('#lista-paes > li').forEach((li, M) => {
+  const Z = M === 1 ? 1 : 1.25, base = { K: 1, M, G: 0, x: 0, y: 0, W: MANHA };
+  receitas.set(li.querySelector('.inteiro'), { ...base, B: 0, Z });
+  receitas.set(li.querySelector('.fatia'), { ...base, B: 1, Z: Z * .78 });
+});
+function fotografa(c, o) {
+  const css = c.clientWidth || 480, w = Math.round(limita(css * (window.devicePixelRatio || 1), 320, 1000)), h = Math.round(w * .625);
+  c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  if (semGL) return rabisca(x, w, h, o);
+  pinta(w, h, o, 1);
+  x.drawImage(tela, 0, 0);
+}
+function rabisca(x, w, h, o) { // sem WebGL, o mesmo pão oval em 2D
+  const raios = [[.66, .38], [.95, .20], [.52, .40], [.57, .43]][o.M], r = h / 2 * o.Z, rx = raios[0] * r, ry = raios[1] * r;
+  x.fillStyle = rgb(o.W); x.fillRect(0, 0, w, h);
+  x.translate(w / 2, h / 2);
+  x.fillStyle = rgb(corDoPao(o.K)); x.beginPath(); x.ellipse(0, 0, rx, ry, 0, 0, 7); x.fill();
+  if (o.B) { x.fillStyle = rgb([238, 214, 170]); x.beginPath(); x.ellipse(0, 0, rx * .9, ry * .82, 0, 0, 7); x.fill(); return; }
+  x.globalAlpha = suave(.42, .52, o.K); x.fillStyle = rgb(corDoTalho(o.K));
+  x.beginPath(); x.ellipse(0, -ry * .15, rx * .72, ry * .12, -.06, 0, 7); x.fill();
+  if (o.M === 3) { x.beginPath(); x.ellipse(0, 0, rx * .08, ry * .7, 0, 0, 7); x.fill(); }
+}
+function trabalha() { // uma imagem por vez, e nunca com a madrugada em movimento
+  if (espera || !fila.length || !(pronto || semGL) || document.hidden || quadroPedido) return;
+  espera = setTimeout(() => {
+    espera = 0;
+    if (quadroPedido || document.hidden || !(pronto || semGL)) return;
+    const c = fila.shift();
+    fotografa(c, receitas.get(c));
+    c.classList.add('ok');
+    if (!semGL) desenha(visivel && nitida ? 1 : 0); // devolve a cena no mesmo instante
+    trabalha();
+  }, 50);
+}
+const perto = new IntersectionObserver(itens => {
+  for (const it of itens) if (it.isIntersecting) { perto.unobserve(it.target); fila.push(it.target); }
+  trabalha();
+}, { rootMargin: '60% 0px' });
+receitas.forEach((_, c) => perto.observe(c));
+
+if (matchMedia('(hover: none)').matches) {
+  const meio = new IntersectionObserver(itens => itens.forEach(it => it.target.classList.toggle('aberto', it.isIntersecting)), { rootMargin: '-50% 0px -50% 0px' });
+  todos('#lista-paes > li').forEach(li => meio.observe(li));
+}
+
+/* ---------- com ou sem movimento ---------- */
+function escolheModo() {
+  estatico = mqReduz.matches;
+  raiz.classList.toggle('estatico', estatico);
+  mostraReserva();
+  corAtual = ''; etapaAtual = -1;
+  if (estatico) {
+    cancelAnimationFrame(quadroPedido); quadroPedido = 0;
+    inicio.style.opacity = narra.style.opacity = '';
+    inicio.inert = narra.inert = false;
+    raiz.style.backgroundColor = '';
+    veste(madrugada, 0);
+    etapas.forEach((el, i) => { el.inert = false; veste(el, FOTOS[i]); });
+    temps.forEach((s, i) => { s.textContent = centro(FOTOS[3 + i]); });
+    trabalha();
+  } else {
+    etapas.forEach(el => el.removeAttribute('style'));
+    mede(); miraAlvo(); p = alvo; aplica(); nitida = false; desenha(0); religa();
+  }
+}
+mqReduz.addEventListener('change', escolheModo);
+escolheModo();
+iniciaGL();
+
+/* ---------- as fornadas, no fuso de Brasília ---------- */
+const FORNADAS = [360, 660, 990];
+const horaCurta = m => Math.floor(m / 60) + 'h' + (m % 60 ? dois(m % 60) : '');
+const relogioBR = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
+function agoraBR() {
+  const o = {};
+  for (const parte of relogioBR.formatToParts(new Date())) o[parte.type] = +parte.value;
+  const dia = new Date(Date.UTC(o.year, o.month - 1, o.day, 12));
+  return { dia, semana: dia.getUTCDay(), min: (o.hour % 24) * 60 + o.minute };
+}
+const blocos = todos('.fornada');
+function atualizaFornadas() {
+  const { dia, semana, min } = agoraBR(), aberto = semana !== 1, prox = aberto ? FORNADAS.findIndex(f => min < f) : -1;
+  let frase;
+  if (!aberto) frase = 'Segunda-feira a padaria não abre. A próxima sai amanhã, terça-feira, às 6h.';
+  else if (prox === 0) frase = 'A padaria ainda está fechada. A próxima sai hoje, às 6h.';
+  else if (prox > 0) frase = `A próxima sai às ${horaCurta(FORNADAS[prox])}.`;
+  else frase = (min < 1140 ? 'A última de hoje já saiu. ' : 'Já fechamos por hoje. ') + (semana === 0 ? 'A próxima sai na terça-feira, às 6h.' : 'A próxima sai amanhã, às 6h.');
+  if ($('proxima').textContent !== frase) $('proxima').textContent = frase;
+  blocos.forEach((b, i) => b.classList.toggle('proxima', i === prox));
+  const dentro = aberto && min >= 360 && min <= 1140;
+  $('agora').hidden = !dentro;
+  if (dentro) { $('agora').style.setProperty('--x', ((min - 360) / 780).toFixed(4)); $('agora-hora').textContent = dois(Math.floor(min / 60)) + ':' + dois(min % 60); }
+  montaDias(dia);
+}
+
+/* ---------- a encomenda ---------- */
+const PAES = [
+  { nome: 'pão da casa', plural: 'pães da casa', artigo: 'o', preco: 28, sai: [360, 990] },
+  { nome: 'baguete', plural: 'baguetes', artigo: 'a', preco: 11, sai: [360, 660, 990] },
+  { nome: 'broa de milho', plural: 'broas de milho', artigo: 'a', preco: 19, sai: [660] },
+  { nome: 'redondo', plural: 'redondos', artigo: 'o', preco: 26, sai: [360, 990] }
+];
+const maiuscula = s => s[0].toUpperCase() + s.slice(1);
+const lista = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
+const reais = v => 'R$ ' + v.toLocaleString('pt-BR');
+const quantos = [0, 0, 0, 0];
+let primeiroDia = '', horasAtuais = null;
+
+$('itens').innerHTML = PAES.map((x, i) => `<div class="item" role="group" aria-label="${maiuscula(x.nome)}">
+  <p class="qual"><b>${maiuscula(x.nome)}</b><span class="apoio">${reais(x.preco)}</span></p>
+  <div class="passo"><button type="button" class="menos" data-i="${i}" data-d="-1" aria-label="Tirar ${x.artigo === 'a' ? 'uma' : 'um'} ${x.nome}"></button><output aria-live="polite">0</output><button type="button" class="mais" data-i="${i}" data-d="1" aria-label="Pôr mais ${x.artigo === 'a' ? 'uma' : 'um'} ${x.nome}"></button></div></div>`).join('');
+const saidas = todos('#itens output');
+
+const opcao = (grupo, valor, a, b, marcado) => `<label><input type="radio" name="${grupo}" value="${valor}"${marcado ? ' checked' : ''}><span>${a}<small>${b}</small></span></label>`;
+const escolhido = grupo => { const r = document.querySelector(`input[name="${grupo}"]:checked`); return r ? r.value : ''; };
+
+function montaDias(hoje) {
+  const chave = hoje.toISOString().slice(0, 10);
+  if (chave === primeiroDia) return;
+  primeiroDia = chave;
+  const antes = escolhido('dia'), dias = [];
+  for (let i = 1; dias.length < 6; i++) { const d = new Date(+hoje + i * 864e5); if (d.getUTCDay() !== 1) dias.push(d); }
+  $('dias').innerHTML = dias.map(d => {
+    const v = d.toISOString().slice(0, 10);
+    const semana = d.toLocaleDateString('pt-BR', { weekday: 'long', timeZone: 'UTC' }).replace('-feira', '');
+    return opcao('dia', v, maiuscula(semana), dois(d.getUTCDate()) + '/' + dois(d.getUTCMonth() + 1), v === antes);
+  }).join('');
+}
+
+function montaHoras() {
+  const sel = PAES.filter((_, i) => quantos[i]), servem = sel.length ? FORNADAS.filter(f => sel.every(x => x.sai.includes(f))) : [];
+  let recado = '';
+  if (!sel.length) recado = 'Escolha os pães primeiro. Aqui aparecem as fornadas que têm todos eles.';
+  else if (!servem.length) {
+    const raro = sel.slice().sort((a, b) => a.sai.length - b.sai.length)[0];
+    const contra = sel.filter(x => !x.sai.some(f => raro.sai.includes(f)));
+    const as = x => lista(x.sai.map(f => 'às ' + horaCurta(f)));
+    recado = `${maiuscula(raro.artigo)} ${raro.nome} só sai ${as(raro)}, e ${lista(contra.map(x => x.artigo + ' ' + x.nome))} só ${contra.length > 1 ? 'saem' : 'sai'} ${as(contra[0])}. Nenhuma fornada tem tudo: tire ${raro.artigo} ${raro.nome} ou faça dois pedidos.`;
+  }
+  if ($('impede').textContent !== recado) $('impede').textContent = recado;
+  const chave = servem.join();
+  if (chave === horasAtuais) return;
+  const antes = escolhido('hora');
+  horasAtuais = chave;
+  $('horas').innerHTML = servem.map(f => opcao('hora', f, horaCurta(f), 'retirada às ' + horaCurta(f + 20), servem.length === 1 || String(f) === antes)).join('');
+}
+const soma = () => PAES.reduce((s, x, i) => s + x.preco * quantos[i], 0);
+function atualizaPedido() {
+  saidas.forEach((o, i) => {
+    if (o.textContent !== String(quantos[i])) o.textContent = quantos[i];
+    const [menos, mais] = todos('button', o.parentNode);
+    menos.setAttribute('aria-disabled', quantos[i] === 0);
+    mais.setAttribute('aria-disabled', quantos[i] === 12);
+  });
+  $('total').textContent = reais(soma());
+  montaHoras();
+}
+$('itens').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const i = +b.dataset.i;
+  quantos[i] = limita(quantos[i] + +b.dataset.d, 0, 12);
+  atualizaPedido();
+});
+$('pedido').addEventListener('input', () => { $('aviso').textContent = ''; });
+$('pedido').addEventListener('click', e => { if (!e.target.closest('.enviar')) $('aviso').textContent = ''; });
+$('pedido').addEventListener('submit', e => {
+  e.preventDefault();
+  atualizaFornadas(); // se a meia-noite passou, os dias já mudaram
+  const dia = escolhido('dia'), hora = +escolhido('hora'), nome = $('nome').value.trim().replace(/\s+/g, ' ');
+  const falta = (texto, foco) => { $('aviso').textContent = texto; if (foco) foco.focus(); };
+  if (!soma()) return falta('Falta escolher pelo menos um pão.', document.querySelector('#itens .mais'));
+  if (!horasAtuais) return falta('Nenhuma fornada tem todos os pães escolhidos. Tire um deles para continuar.', document.querySelector('#itens .menos:not([aria-disabled="true"])'));
+  if (!dia) return falta('Falta escolher o dia.', document.querySelector('#dias input'));
+  if (!hora) return falta('Falta escolher a fornada.', document.querySelector('#horas input'));
+  if (!nome) return falta('Falta dizer o seu nome.', $('nome'));
+  const quando = new Date(dia + 'T12:00:00Z').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const itens = PAES.map((x, i) => quantos[i] ? `${quantos[i]} ${quantos[i] > 1 ? x.plural : x.nome}: ${reais(x.preco * quantos[i])}` : '').filter(Boolean);
+  const mensagem = ['Olá, Miolo. Gostaria de deixar uma encomenda separada.', '', ...itens, '',
+    `Retirada: ${quando}, às ${horaCurta(hora + 20)}, da fornada das ${horaCurta(hora)}.`,
+    `Nome: ${nome}.`, `Total: ${reais(soma())}.`, '', 'Podem confirmar, por favor?'].join('\n');
+  window.open('https://wa.me/5500000000000?text=' + encodeURIComponent(mensagem), '_blank', 'noopener');
+});
+
+atualizaFornadas();
+atualizaPedido();
+setInterval(atualizaFornadas, 20000);
+})();
+</script>
+</body>
+</html>

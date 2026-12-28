@@ -1,0 +1,77 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modelo 1, Lente</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"><link rel="stylesheet" href="base.css"><style>
+body{font-family:"Funnel Display",sans-serif}
+.topo{position:absolute;z-index:3;inset:0 0 auto;padding:18px var(--lado);display:flex;align-items:center;gap:28px;font-size:16px;opacity:var(--v,1)}.topo .marca{margin-right:auto;font-weight:600;font-size:19px}.topo a:not(.marca){min-height:44px;display:inline-flex;align-items:center}.topo a:hover{color:var(--verde)}
+.heroi{height:230vh;position:relative}.preso{position:sticky;top:0;height:100svh;overflow:hidden;touch-action:pan-y}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.preso::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000b,#0000 18%),radial-gradient(90% 85% at 0 100%,#000 20%,#000a 48%,#0000 75%);opacity:var(--v,1)}
+.fala{position:absolute;z-index:2;left:var(--lado);bottom:clamp(92px,12vh,130px);max-width:720px;opacity:var(--v,1);pointer-events:none}.fala>*{pointer-events:auto}
+h1{font-size:clamp(44px,6.2vw,92px);line-height:.96;letter-spacing:-.035em;font-weight:500}
+.fala p{margin:22px 0 28px;max-width:30em;font-size:clamp(17px,1.35vw,20px);color:#d5dad8}.acoes{display:flex;gap:12px 28px;flex-wrap:wrap}.botao{border-radius:4px}
+.chegada{position:absolute;z-index:2;left:0;right:0;bottom:84px;padding:0 var(--lado);display:grid;justify-items:end;text-align:right;gap:20px;opacity:var(--c,0);visibility:hidden}.chegada.on{visibility:visible}.chegada p{font-size:clamp(22px,2.2vw,32px);line-height:1.15;max-width:17em;text-shadow:0 1px 20px #000}
+section{padding:clamp(90px,11vw,160px) var(--lado) 0}h2{font-size:clamp(34px,4vw,60px);line-height:1.02;letter-spacing:-.03em;font-weight:500;max-width:15em}
+.laminas{display:flex;gap:4px;height:min(64vh,640px);margin-top:44px}.laminas a{position:relative;flex:1;overflow:hidden;border-radius:3px;transition:flex-grow .7s var(--ease)}.laminas a.on{flex-grow:9}
+.laminas img{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;min-width:100%;object-fit:cover;translate:-50% 0;filter:brightness(.5) saturate(.6);transition:filter .5s}.laminas a.on img{filter:none}
+.laminas span{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 16px;font-size:20px;font-weight:500;white-space:nowrap;background:linear-gradient(#0000,#000c);opacity:0;transition:opacity .3s}.laminas a.on span{opacity:1;transition-delay:.25s}.laminas small{font-size:16px;font-weight:400;color:#dde2e0;margin-left:10px}
+.preco{display:grid;grid-template-columns:1.1fr 1fr;gap:40px 8vw;align-items:end;padding-bottom:170px}.tabela{display:grid}.tabela a{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:24px 0;border-top:1px solid #ffffff2e;transition:padding .4s var(--ease),background .3s}.tabela a:hover{padding-inline:20px;background:#0d1211}.tabela b{font-size:26px;font-weight:500}.tabela strong{font-size:26px;font-weight:500;font-variant-numeric:tabular-nums}.tabela small{grid-column:1/-1;font-size:16px;color:var(--t2)}
+@media(max-width:760px){.topo a.some{display:none}.preso::after{background:linear-gradient(#000b,#0000 18%),linear-gradient(#0000 30%,#000d 62%,#000)}.laminas{flex-direction:column;height:auto}.laminas a{flex:none;height:58px;transition:height .6s var(--ease)}.laminas a.on{height:58vw}.laminas img{width:100%;height:58vw}.laminas a span{opacity:1;padding:14px 16px}.preco{grid-template-columns:1fr}.chegada{justify-items:start;text-align:left;padding-top:90px;background:linear-gradient(#0000,#000b 40%);bottom:0;padding-bottom:84px}}
+</style></head><body>
+<div class="heroi" id="heroi"><div class="preso"><canvas aria-hidden="true"></canvas>
+<header class="topo"><a class="marca" href="lente.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 21 10.200 3h3.600L21 21h-4.300L12 8.400 9.900 14h3.500l1.300 3.400H8.600L7.300 21Z"/></svg> Acervo</a><a class="some" href="#sites">Sites</a><a class="some" href="#preco">Preço</a><a href="/totalidade/">Teste grátis</a></header>
+<div class="fala"><h1>O site está embaixo do texto.</h1><p><span id="gesto">Passe o mouse</span> sobre o prompt para descobrir o que ele cria. Você cola o texto na sua IA e ela constrói.</p><div class="acoes"><a class="botao" href="#sites">Ver os sites</a><a class="liso" href="/totalidade/">Testar este prompt grátis</a></div></div>
+<div class="chegada"><p>Totalidade, um site de festival criado inteiro por aquele texto.</p><button class="botao" data-abrir="totalidade">Abrir o site</button></div>
+</div></div>
+<section id="sites"><h2>Nove sites prontos para você abrir e testar</h2><div class="laminas"></div></section>
+<section class="preco" id="preco"><h2>Você paga uma vez e usa em todos os seus projetos</h2><div class="tabela"><a href="/planos/"><b>A coleção inteira</b><strong>R$&nbsp;97</strong><small>Todos os prompts, para os seus sites e os dos seus clientes.</small></a><a href="/loja/"><b>Um prompt avulso</b><strong>R$&nbsp;39</strong><small>Para quem já sabe qual site quer fazer.</small></a><a href="/totalidade/"><b>Totalidade</b><strong>Grátis</strong><small>O prompt inteiro, para testar antes de comprar.</small></a></div></section>
+<script type="module">
+import { ITENS, gl, foto, laco, calmo } from './base.js'
+const N = 9, area = document.querySelector('.heroi'), preso = document.querySelector('.preso'), c = document.querySelector('canvas'), chegada = document.querySelector('.chegada')
+const w = gl(c, `uniform vec2 R;uniform float T,G,E;uniform vec3 M[${N}];uniform sampler2D X,F;
+float sm(float a,float b){float k=.16,h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float d(vec2 u){float v=9.;for(int i=0;i<${N};i++)v=sm(v,length(u-M[i].xy)-M[i].z);
+ v=min(v,length(u-M[0].xy)-G);return v+.011*sin(u.x*9.+T*1.1)*sin(u.y*8.-T*.9);}
+vec3 site(vec2 q){float a=R.x/R.y;vec2 s=a>1.6?vec2(1.,1.6/a):vec2(a/1.6,1.);return texture2D(F,(q/R-.5)*s+vec2(a>1.?.5:.72,.5)).rgb;}
+void main(){vec2 f=gl_FragCoord.xy,u=f/R.y;float v=d(u),e=.002;vec2 n=vec2(d(u+vec2(e,0))-v,d(u+vec2(0,e))-v)/e;
+ float t=texture2D(X,f/R).r,perto=exp(-max(v,0.)*7.);
+ vec3 fora=vec3(.62,.72,.69)*t*(.30+.85*perto)+vec3(.03,.05,.045)*perto*.5;
+ float k=clamp(-v/.13,0.,1.),b=pow(1.-k,3.);vec2 o=-n*b*.16*R.y;
+ vec3 den=vec3(site(f+o*1.12).r,site(f+o).g,site(f+o*.88).b);
+ float luz=pow(max(dot(normalize(n+1e-5),normalize(vec2(-.5,.85))),0.),3.)+.5*pow(max(dot(normalize(n+1e-5),normalize(vec2(.6,-.8))),0.),5.);
+ den=den*(1.-.35*b)+vec3(.9,1.,.97)*smoothstep(.016,.0,abs(v+.008))*(.12+.8*luz);
+ gl_FragColor=vec4(mix(fora,den,smoothstep(.0015,-.0015,v)),1.);}`)
+const P = Array.from({ length: N }, () => [0, 0]), M = new Float32Array(N * 3)
+let T = 0, alvo = null, texto = ''
+function escreve() {
+  const D = Math.min(devicePixelRatio || 1, 2), L = c.clientWidth, H = c.clientHeight, t = document.createElement('canvas'); t.width = L * D; t.height = H * D
+  const x = t.getContext('2d'), corpo = L < 760 ? 12 : 13.5, linha = corpo * 1.65, vao = 40, cols = Math.max(1, Math.round(L / 470)), larg = (L + vao) / cols - vao - 36 / cols
+  x.scale(D, D); x.fillStyle = '#000'; x.fillRect(0, 0, L, H); x.fillStyle = '#fff'; x.font = `400 ${corpo}px "Geist Mono",monospace`
+  const max = Math.floor(larg / x.measureText('m').width), linhas = []
+  for (const par of texto.split('\n')) { if (!par) { linhas.push(''); continue } let l = ''; for (const p of par.split(' ')) { if ((l + p).length > max) { linhas.push(l); l = '' } l += p + ' ' } linhas.push(l) }
+  const porCol = Math.ceil(H / linha); let i = 0
+  for (let k = 0; k < cols; k++) for (let y = 0; y < porCol; y++) x.fillText(linhas[i++ % linhas.length], 18 + k * (larg + vao), 14 + y * linha)
+  return t
+}
+function mede() {
+  const D = Math.min(devicePixelRatio || 1, 2); c.width = c.clientWidth * D; c.height = c.clientHeight * D
+  w.g.viewport(0, 0, c.width, c.height); w.g.uniform2f(w.u('R'), c.width, c.height); w.textura(0, escreve()); if (calmo.matches) passo(0)
+}
+function passo(dt) {
+  T += dt; const a = c.clientWidth / c.clientHeight, alto = a < 1, p = Math.min(1, Math.max(0, scrollY / (area.offsetHeight - innerHeight)))
+  const casa = alto ? [a * .56 + Math.sin(T * .5) * a * .17, .7 + Math.sin(T * .8) * .05] : [a * .69 + Math.sin(T * .42) * .14, .56 + Math.sin(T * .7) * .11], [x, y] = alvo || casa
+  P.forEach((q, i) => { if (!q[0]) { q[0] = casa[0]; q[1] = casa[1] } const [ox, oy] = i ? P[i - 1] : [x, y], k = dt ? 1 - Math.exp(-dt * (i ? 13 : 9)) : 1; q[0] += (ox - q[0]) * k; q[1] += (oy - q[1]) * k; M.set([...q, (alto ? .15 : .25) * (1 - i * .085)], i * 3) })
+  const g = Math.max(0, p - .06) / .72; w.g.uniform1f(w.u('G'), g * g * (a + 1.2)); w.g.uniform1f(w.u('T'), T); w.g.uniform3fv(w.u('M'), M); w.pinta()
+  preso.style.setProperty('--v', Math.max(0, 1 - p * 3.2)); preso.style.setProperty('--c', Math.max(0, (p - .75) * 5)); chegada.classList.toggle('on', p > .75)
+  for (const e of document.querySelectorAll('.fala,.topo')) e.style.visibility = p > .32 ? 'hidden' : ''
+}
+if (w) {
+  const [t, f] = await Promise.all([fetch('totalidade.txt').then(r => r.text()), foto('/demos/totalidade-larga.jpg'), document.fonts.load('13px "Geist Mono"')])
+  texto = t.replace(/^#+ /gm, '').replace(/`|\*\*/g, ''); w.textura(1, f); w.g.uniform1i(w.u('X'), 0); w.g.uniform1i(w.u('F'), 1)
+  new ResizeObserver(mede).observe(c); laco(preso, passo); if (calmo.matches) addEventListener('scroll', () => passo(0), { passive: true })
+  preso.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); alvo = [(e.clientX - r.left) / r.height, 1 - (e.clientY - r.top) / r.height]; if (calmo.matches) passo(0) })
+  preso.addEventListener('pointerleave', () => alvo = null)
+}
+if (matchMedia('(hover:none)').matches) document.querySelector('#gesto').textContent = 'Deslize o dedo'
+const l = document.querySelector('.laminas'); l.innerHTML = ITENS.map((x, i) => `<a href="/${x.id}/" class="${i ? '' : 'on'}"><img src="${x.capa}" alt=""><span>${x.nome}<small>${x.tipo}</small></span></a>`).join('')
+const liga = a => { l.querySelector('.on').classList.remove('on'); a.classList.add('on') }
+for (const [i, a] of [...l.children].entries()) { a.onpointerenter = e => e.pointerType === 'mouse' && liga(a); a.onfocus = () => a.matches(':focus-visible') && liga(a); a.onclick = async e => { e.preventDefault(); if (!a.classList.contains('on')) return liga(a); (await import('./base.js')).abrir(ITENS[i].id) } }
+</script></body></html>

@@ -10,7 +10,7 @@ O nome na tela, **Acervo Prompts**, é provisório. Ele fica em um lugar só: `M
 |---|---|
 | Página inicial, `/loja/` e `/planos/` | Prontas, no computador e no celular |
 | Totalidade (festival e eclipse), grátis | Pronto: prompt, site gerado e página com formulário e botão de copiar |
-| Elo (joalheria), Vão (arquitetura), Cimo (roupa de frio) e Véu (moda autoral), pagos | Prontos: prompt, site gerado e página que mostra só o começo do prompt |
+| Elo (joalheria), Vão (arquitetura), Cimo (roupa de frio), Véu (moda autoral), Redonda (pizzaria), Miolo (padaria) e Aceso (imobiliária), pagos | Prontos: prompt, site gerado e página que mostra só o começo do prompt |
 | Remonta (produto em 3D), pago | Em revisão. O site veio antes do prompt, e a página do item diz isso (`antes: true` em `dados.ts`). Usa Three.js, GSAP e Lenis pelo jsDelivr |
 | Comparador, na página inicial | Pronto: pedido comum de um lado, Totalidade do outro |
 | Personalizar antes de copiar | Pronto: na página do item grátis e no arquivo entregue ao comprador |
@@ -47,7 +47,9 @@ site/                      a loja
   components/personalizar.mjs  troca os dados da marca no prompt (loja, pacote e testes)
   components/Personalizar.tsx  formulário da página do item grátis
   components/Comparador.tsx    compara o pedido comum com o Totalidade
-  components/Fluido.tsx    textura animada do topo, que reage ao mouse
+  components/Galeria.tsx   abertura: a porta e a caminhada pela galeria, ligadas à rolagem
+  components/Filme.tsx     gravação do site em uso, nos cartões da grade
+  components/salao.ts      o desenho 3D da sala (shader)
   components/cenas.ts      texturas paradas das miniaturas
   components/Cena.tsx      desenha uma textura parada na tela
   public/demos/            sites gerados e suas imagens de capa
@@ -79,7 +81,9 @@ Para se afastar da referência, a cor da marca passou de roxo e rosa para verde-
 - pausa fora da tela ou com a aba oculta;
 - fica parada para quem pede menos movimento no sistema.
 
-A cor do topo está em `<Fluido pal={[...]}>`, na página inicial. As demais ficam nas variáveis do começo de `globals.css`.
+Cada site da galeria tem duas gravações, `<item>.mp4` e `<item>-p.mp4`, em `site/public/demos/`. Para criar ou refazer, acrescente o roteiro do item em `testes/gravar.mjs` e rode `node testes/gravar.mjs <item>` (precisa do Google Chrome e do ffmpeg).
+
+A ordem dos sites e as frases da galeria estão em `GALERIA`, em `dados.ts`. As cores ficam nas variáveis do começo de `globals.css`.
 
 O que já foi descartado: ilustração chapada, blocos de cor berrante e letra condensada gigante.
 

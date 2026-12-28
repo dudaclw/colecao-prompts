@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Redonda | Pizza em casa, em Santa Tereza, BH</title>
+<meta name="description" content="Pizza de massa de longa fermentação, assada em forno a lenha e entregue em casa. Santa Tereza, Belo Horizonte, de terça a domingo, das 18h às 23h.">
+<meta name="theme-color" content="#1d4a2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231d4a2e'/%3E%3Cpath d='M16 28 7 9q9-6 18 0z' fill='%23fff6e3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@400;600&display=swap">
+<style>
+:root {
+  --farinha: #fff6e3;
+  --forno: #1c0f0a;
+  --linha: rgb(255 246 227 / .28);
+  --fundo: #1d4a2e;
+  --m: clamp(20px, 4vw, 64px);
+  --gorda: "Bagel Fat One", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--fundo); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--fundo); color: var(--farinha); font: 400 17px/1.5 Onest, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, dl, dd, ul, fieldset { margin: 0; padding: 0; }
+h1, h2, h3, .gorda { font-family: var(--gorda); font-weight: 400; letter-spacing: -.02em; line-height: .94; }
+p { max-width: 52ch; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--farinha); outline-offset: 3px; }
+::selection { background: var(--farinha); color: var(--forno); }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; z-index: 20; top: 12px; left: 12px; padding: 12px 20px; border-radius: 99px; background: var(--farinha); color: var(--forno); font-weight: 600; transform: translateY(-200%); }
+.pular:focus { transform: none; }
+
+#tela { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* ---------- Capa ---------- */
+.capa { position: sticky; top: min(0px, calc(100svh - 620px)); z-index: 1; height: 100svh; min-height: 620px; overflow: hidden; }
+.capa h1 { position: absolute; z-index: 1; left: 0; top: 0; width: 100%; text-align: center; font-size: clamp(72px, 19vw, 330px); line-height: 1; white-space: nowrap; pointer-events: none; }
+.base { display: inline-block; width: 0; height: 0; }
+.alca, .forno, .reserva { position: absolute; left: var(--cx, 50%); top: var(--cy, 62%); width: calc(var(--r, 260px) * 2); height: calc(var(--r, 260px) * 2); transform: translate(-50%, -50%); }
+.alca { z-index: 2; border-radius: 50%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.alca.pegou { cursor: grabbing; }
+.forno { z-index: 1; display: grid; place-items: center; pointer-events: none; }
+.forno svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg); }
+.forno circle { fill: none; stroke: var(--farinha); stroke-width: 1; }
+.forno circle + circle { stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.forno circle:first-child { stroke: var(--linha); }
+.forno p { font-size: 28px; }
+.reserva { z-index: 0; pointer-events: none; }
+.reserva svg, .mini svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.seta { position: absolute; z-index: 4; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; display: grid; place-items: center; border: 1px solid var(--linha); border-radius: 50%; background: var(--fundo); }
+.seta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.pilula { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 0; border-radius: 99px; background: var(--farinha); color: var(--forno); font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+.painel { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; }
+.nome { font-size: 40px; }
+.nome span { white-space: nowrap; display: block; }
+.preco { font-size: 40px; white-space: nowrap; }
+.horario { display: none; }
+
+.chave { position: relative; display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.chave input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.trilho { flex: none; width: 52px; height: 30px; padding: 4px; border: 1px solid var(--farinha); border-radius: 99px; }
+.trilho::before { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--farinha); transition: transform .2s; }
+.chave input:checked + .trilho { background: var(--farinha); }
+.chave input:checked + .trilho::before { background: var(--fundo); transform: translateX(22px); }
+.chave input:focus-visible + .trilho { outline: 3px solid var(--farinha); outline-offset: 3px; }
+
+.sabores { position: relative; display: flex; gap: 8px; min-width: 0; padding-block: 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.sabores::-webkit-scrollbar { display: none; }
+.sabores button { flex: none; min-height: 46px; padding: 0 var(--pad, 14px); border: 1px solid var(--linha); border-radius: 99px; background: none; font-family: var(--gorda); font-size: 18px; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+.sabores button[aria-checked="true"] { background: var(--farinha); border-color: var(--farinha); color: var(--forno); }
+.sabores button:focus-visible { outline-offset: 2px; }
+[aria-busy="true"] { cursor: progress; animation: espera .7s ease-in-out infinite alternate; }
+@keyframes espera { to { opacity: .45; } }
+
+.metades { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; width: 100%; }
+.metade label { display: block; font-weight: 600; white-space: nowrap; }
+.seletor { position: relative; display: block; }
+.seletor::after { content: ""; position: absolute; right: 14px; top: 50%; width: 8px; height: 8px; margin-top: -7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
+select { appearance: none; -webkit-appearance: none; width: 100%; height: 48px; padding: 0 26px 0 12px; border: 1px solid var(--linha); border-radius: 14px; background: var(--fundo); font-size: 16px; }
+option { background: var(--farinha); color: var(--forno); }
+option:disabled { color: #8b7b70; }
+
+@media (max-width: 599px) {
+  .painel { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(50px, auto); column-gap: 14px; padding: 0 var(--m) max(8px, env(safe-area-inset-bottom)); }
+  .ficha, .compra, .faixa { display: contents; }
+  .nome { grid-area: 1 / 1; align-self: end; align-self: last baseline; padding-bottom: 6px; }
+  .preco { grid-area: 1 / 2; align-self: end; align-self: last baseline; padding-bottom: 6px; }
+  .nota { grid-area: 2 / 1 / 3 / -1; justify-self: end; }
+  .ingr { grid-area: 3 / 1 / 4 / -1; min-height: 3em; }
+  .frase { grid-area: 4 / 1 / 5 / -1; }
+  .quero { grid-area: 5 / 1 / 6 / -1; justify-self: start; margin-top: 6px; padding: 0 22px; }
+  .painel .chave { grid-area: 5 / 1 / 6 / -1; justify-self: end; align-self: center; margin-top: 6px; }
+  .sabores { grid-area: 6 / 1 / 7 / -1; margin-inline: calc(var(--m) * -1); padding-inline: var(--m); }
+  .painel .metades { grid-area: 6 / 1 / 7 / -1; padding-top: 2px; }
+  .capa.meio .ingr { display: none; }
+}
+@media (max-width: 599px) and (max-height: 699px) {
+  .capa:not(.meio) .nota { display: none; }
+}
+@media (min-width: 600px) {
+  .painel { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 28px; padding-top: 16px; }
+  .painel.sobre { background: var(--fundo); border-top: 1px solid var(--linha); }
+  .ficha, .compra { display: contents; }
+  .nome { grid-area: 1 / 1; align-self: center; padding-left: var(--m); }
+  .preco { grid-area: 1 / 2; align-self: center; }
+  .quero { grid-area: 1 / 3; align-self: center; margin-right: var(--m); }
+  .ingr { grid-area: 2 / 1; padding: 6px 0 0 var(--m); }
+  .nota { grid-area: 2 / 2 / 3 / 4; padding: 6px var(--m) 0 0; }
+  .frase { grid-area: 3 / 1 / 4 / -1; padding-left: var(--m); }
+  .faixa { grid-area: 4 / 1 / 5 / -1; min-width: 0; display: flex; align-items: center; gap: 24px; margin-top: 14px; padding: 8px var(--m) max(10px, env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); }
+  .faixa .chave { flex: none; }
+  .sabores { flex: 1; padding-inline: 5px; }
+}
+@media (min-width: 1100px) and (orientation: landscape) {
+  .painel, .painel.sobre { position: static; display: block; padding: 0; border: 0; background: none; }
+  .ficha, .compra { position: absolute; z-index: 3; display: block; top: var(--lado-y, 280px); }
+  .ficha { left: var(--m); width: var(--col, 220px); }
+  .compra { right: var(--m); width: var(--col, 220px); text-align: right; }
+  .nome { width: max-content; max-width: var(--nome-l, 260px); padding: 0; line-height: .96; }
+  .nome span { display: inline; white-space: normal; }
+  .preco { display: flex; justify-content: flex-end; line-height: .96; }
+  .ingr, .nota { padding: 12px 0 0; }
+  .frase { padding: 10px 0 0; font-weight: 600; }
+  .quero { margin: 18px 0 0; }
+  .horario { display: block; padding-top: 16px; }
+  .faixa { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 84px; margin: 0; padding: 0 var(--m); justify-content: space-between; background: var(--fundo); }
+  .sabores { flex: 0 1 auto; }
+  .sabores button { font-size: 20px; padding: 0 16px; }
+  .faixa .metades { width: auto; display: flex; gap: 28px; }
+  .faixa .metade { display: flex; align-items: center; gap: 12px; }
+  .faixa .seletor { width: 190px; }
+}
+@media (max-height: 699px) { .frase, .horario { display: none !important; } }
+@media (min-width: 1700px) { .ingr, .frase, .nota, .horario { font-size: 19px; } }
+
+/* ---------- Resto da página ---------- */
+.resto, .rodape { position: relative; z-index: 2; background: var(--fundo); }
+.resto > section { border-top: 1px solid var(--linha); padding: clamp(72px, 11vw, 168px) var(--m); }
+.titulo { font-size: clamp(48px, 9vw, 140px); line-height: .9; text-wrap: balance; }
+
+.massa h2 { font-size: clamp(40px, 7.6vw, 110px); line-height: .94; max-width: 13.5em; }
+.massa h2 span { display: block; }
+.fatos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(56px, 9vw, 132px); border-top: 1px solid var(--linha); }
+.fatos div { padding: 28px clamp(16px, 2.4vw, 40px) 0; border-left: 1px solid var(--linha); }
+.fatos div:first-child { padding-left: 0; border-left: 0; }
+.fatos dt { font-size: clamp(26px, 3.7vw, 64px); }
+.fatos dd { margin-top: 12px; max-width: 30ch; }
+@media (max-width: 719px) {
+  .fatos { grid-template-columns: 1fr; }
+  .fatos div, .fatos div:first-child { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--linha); }
+  .fatos dt { font-size: 44px; }
+  .fatos dd { margin-top: 6px; }
+}
+
+/* ---------- Pedido ---------- */
+.pedido form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; margin-top: clamp(36px, 5vw, 80px); }
+fieldset { min-width: 0; border: 0; }
+.grupo { padding: 28px 0 32px; border-top: 1px solid var(--linha); }
+legend, .grupo > .rotulo { display: block; padding: 0; margin: 0 0 16px; font-family: var(--gorda); font-size: 26px; letter-spacing: -.02em; line-height: 1; }
+.opcoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.opcoes.iguais { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.op { position: relative; display: flex; }
+.op input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.op > span { flex: 1; display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 8px 20px; border: 1px solid var(--linha); border-radius: 26px; }
+.op input:checked + span { background: var(--farinha); border-color: var(--farinha); color: var(--forno); }
+.op input:focus-visible + span { outline: 3px solid var(--farinha); outline-offset: 3px; }
+.op b { display: block; font-weight: 600; }
+.op i { margin-left: auto; font-style: normal; font-weight: 600; white-space: nowrap; }
+.op svg { flex: none; width: 70px; height: 70px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.op.disco > span { padding: 14px 20px 14px 14px; line-height: 1.35; }
+.grupo .chave { margin-top: 14px; }
+.grupo .metades { gap: 12px; }
+.grupo .metade label { margin-bottom: 6px; }
+
+.conta { display: inline-flex; align-items: center; border: 1px solid var(--linha); border-radius: 99px; }
+.conta button { width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; }
+.conta button[aria-disabled="true"] { opacity: .35; cursor: default; }
+.conta svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+.conta output { min-width: 48px; text-align: center; font-family: var(--gorda); font-size: 32px; line-height: 1; }
+
+.campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; margin-top: 24px; }
+.campo.inteiro { grid-column: 1 / -1; }
+.campo label { display: block; margin-bottom: 6px; font-weight: 600; }
+.campo input, .campo textarea { display: block; width: 100%; min-height: 54px; padding: 12px 16px; border: 1px solid var(--linha); border-radius: 14px; background: none; font-size: 17px; line-height: 1.5; }
+.campo textarea { min-height: 104px; resize: vertical; }
+.campo input:focus-visible, .campo textarea:focus-visible { outline-offset: 0; border-color: var(--farinha); }
+.campo [aria-invalid="true"] { border: 2px solid var(--farinha); }
+.dica { margin-top: 6px; }
+.erro { width: fit-content; margin-top: 8px; padding: 4px 12px; border-radius: 10px; background: var(--farinha); color: var(--forno); font-weight: 600; }
+@media (max-width: 519px) { .campos { grid-template-columns: minmax(0, 1fr); } }
+
+.resumo { border-top: 1px solid var(--linha); padding-top: 28px; }
+.mini { width: clamp(150px, 30vh, 260px); aspect-ratio: 1; margin: 0 auto 20px; transition: transform .35s; }
+.mini canvas { display: block; width: 100%; height: 100%; }
+.mini.media { transform: scale(.857); }
+.resumo h3 { font-size: 34px; margin-bottom: 14px; }
+.linhas > div { display: flex; justify-content: space-between; gap: 20px; padding: 9px 0; border-bottom: 1px solid var(--linha); }
+.linhas dd { white-space: nowrap; font-weight: 600; }
+.linhas .total { align-items: baseline; padding: 16px 0 20px; border: 0; font-family: var(--gorda); letter-spacing: -.02em; line-height: 1; }
+.linhas .total dt { font-size: 28px; }
+.linhas .total dd { font-weight: 400; font-size: 52px; }
+.resumo .pilula { width: 100%; font-size: 18px; }
+@media (min-width: 960px) {
+  .pedido form { grid-template-columns: minmax(0, 1fr) clamp(320px, 30vw, 460px); gap: clamp(48px, 7vw, 128px); align-items: start; }
+  .resumo { position: sticky; top: 20px; }
+}
+
+/* ---------- Perguntas ---------- */
+.antes { display: grid; gap: 40px; }
+details { border-top: 1px solid var(--linha); }
+details:last-child { border-bottom: 1px solid var(--linha); }
+summary { position: relative; display: flex; align-items: center; min-height: 76px; padding: 16px 52px 16px 0; font-family: var(--gorda); font-size: clamp(23px, 2.4vw, 36px); letter-spacing: -.02em; line-height: 1; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before, summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 22px; height: 3px; margin-top: -1.5px; border-radius: 3px; background: currentColor; transition: transform .2s; }
+summary::after { transform: rotate(90deg); }
+details[open] summary::after { transform: none; }
+details p { padding: 0 24px 26px 0; }
+@media (min-width: 960px) { .antes { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: start; } }
+
+/* ---------- Rodapé ---------- */
+.rodape { border-top: 1px solid var(--linha); overflow: hidden; }
+.dados { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 28px 40px; padding: 48px var(--m) 64px; }
+.dados a { display: inline-flex; align-items: center; min-height: 44px; margin: -9px 0; font-weight: 600; text-underline-offset: 4px; }
+@media (max-width: 899px) { .dados { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479px) { .dados { grid-template-columns: 1fr; gap: 16px; } }
+.nomao { position: relative; height: 17vw; overflow: hidden; }
+.nomao p { position: absolute; left: 0; top: 0; width: 100%; max-width: none; text-align: center; font-size: 24vw; line-height: 1; white-space: nowrap; }
+
+.barra { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--m) max(10px, env(safe-area-inset-bottom)); background: var(--farinha); color: var(--forno); line-height: 1.25; }
+.barra b { display: block; font-weight: 600; }
+.barra a { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 99px; background: var(--forno); color: var(--farinha); font-weight: 600; text-decoration: none; }
+.barra a:focus-visible { outline-color: var(--forno); }
+@media (max-width: 767px) { html { scroll-padding-bottom: 100px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  [aria-busy="true"] { opacity: .6; }
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#pedido">Ir para o pedido</a>
+<canvas id="tela" aria-hidden="true"></canvas>
+
+<main>
+  <section class="capa" id="capa" aria-label="Escolha o sabor">
+    <h1 id="marca">Redonda<i class="base" aria-hidden="true"></i></h1>
+    <div class="forno" id="forno">
+      <svg aria-hidden="true"><circle/><circle pathLength="1"/></svg>
+      <p class="gorda">Assando</p>
+    </div>
+    <div class="reserva" id="reserva" aria-hidden="true" hidden></div>
+    <div class="alca" id="alca" aria-hidden="true"></div>
+    <button class="seta" id="anterior" type="button" aria-label="Sabor anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg></button>
+    <button class="seta" id="proximo" type="button" aria-label="Próximo sabor"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+
+    <div class="painel" id="painel">
+      <div class="ficha">
+        <h2 class="nome" id="nome"><span>Margherita</span></h2>
+        <p class="ingr" id="ingr">molho de tomate, muçarela fresca, tomate-cereja e manjericão</p>
+        <p class="frase" id="frase">A primeira que a gente acertou.</p>
+      </div>
+      <div class="compra">
+        <p class="preco gorda" id="preco">R$&nbsp;68</p>
+        <p class="nota" id="nota">Grande, 35 cm</p>
+        <a class="pilula quero" id="quero" href="#pedido">Quero esta</a>
+        <p class="horario">Terça a domingo, das 18h às 23h</p>
+      </div>
+      <div class="faixa" id="faixa">
+        <label class="chave"><input type="checkbox" role="switch" data-meio><span class="trilho"></span>Meio a meio</label>
+        <div class="sabores" id="sabores" role="radiogroup" aria-label="Sabor da pizza"></div>
+        <div class="metades" data-metades hidden>
+          <div class="metade"><label for="capa-esq">Metade esquerda</label><span class="seletor"><select id="capa-esq" data-metade="esq" autocomplete="off"></select></span></div>
+          <div class="metade"><label for="capa-dir">Metade direita</label><span class="seletor"><select id="capa-dir" data-metade="dir" autocomplete="off"></select></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="resto" id="resto">
+    <section class="massa" aria-labelledby="t-massa">
+      <h2 id="t-massa"><span>A massa descansa 48 horas.</span> <span>Nós, nem tanto.</span></h2>
+      <dl class="fatos">
+        <div><dt class="gorda">48 horas</dt><dd>de fermentação, para a massa chegar leve na mesa.</dd></div>
+        <div><dt class="gorda">90 segundos</dt><dd>de forno a lenha, porque depois disso é carvão.</dd></div>
+        <div><dt class="gorda">6 km</dt><dd>de entrega, contados a partir do nosso balcão.</dd></div>
+      </dl>
+    </section>
+
+    <section class="pedido" id="pedido" aria-labelledby="t-pedido">
+      <h2 class="titulo" id="t-pedido">Monte a sua</h2>
+      <form id="form" novalidate>
+        <div class="formulario">
+          <div class="grupo">
+            <fieldset>
+              <legend>Sabor</legend>
+              <div class="opcoes" id="f-sabores"></div>
+              <div class="metades" data-metades hidden>
+                <div class="metade"><label for="f-esq">Metade esquerda</label><span class="seletor"><select id="f-esq" data-metade="esq" autocomplete="off"></select></span></div>
+                <div class="metade"><label for="f-dir">Metade direita</label><span class="seletor"><select id="f-dir" data-metade="dir" autocomplete="off"></select></span></div>
+              </div>
+              <label class="chave"><input type="checkbox" role="switch" data-meio><span class="trilho"></span>Meio a meio</label>
+            </fieldset>
+          </div>
+
+          <div class="grupo">
+            <fieldset>
+              <legend>Tamanho</legend>
+              <div class="opcoes iguais">
+                <label class="op disco"><input type="radio" name="tamanho" value="media"><span><svg viewBox="-36 -36 72 72" aria-hidden="true"><circle r="30"/><path d="M-30 0H30M-15-25.98 15 25.98M15-25.98-15 25.98"/></svg><span><b>Média</b>30 cm, 6 fatias</span><i id="p-media">R$&nbsp;52</i></span></label>
+                <label class="op disco"><input type="radio" name="tamanho" value="grande" checked><span><svg viewBox="-36 -36 72 72" aria-hidden="true"><circle r="35"/><path d="M-35 0H35M0-35V35M-24.75-24.75 24.75 24.75M24.75-24.75-24.75 24.75"/></svg><span><b>Grande</b>35 cm, 8 fatias</span><i id="p-grande">R$&nbsp;68</i></span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="grupo">
+            <fieldset>
+              <legend>Borda</legend>
+              <div class="opcoes iguais">
+                <label class="op"><input type="radio" name="borda" value="comum" checked><span>Comum<i>sem custo</i></span></label>
+                <label class="op"><input type="radio" name="borda" value="catupiry"><span>Recheada com catupiry<i>+ R$&nbsp;12</i></span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="grupo" role="group" aria-labelledby="r-quantas">
+            <span class="rotulo" id="r-quantas">Quantidade</span>
+            <div class="conta">
+              <button type="button" id="menos" aria-label="Uma pizza a menos"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14"/></svg></button>
+              <output id="quantas" aria-live="polite">1</output>
+              <button type="button" id="mais" aria-label="Uma pizza a mais"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg></button>
+            </div>
+          </div>
+
+          <div class="grupo">
+            <fieldset>
+              <legend>Como chega até você</legend>
+              <div class="opcoes iguais">
+                <label class="op"><input type="radio" name="modo" value="entrega" checked><span>Entrega<i>+ R$&nbsp;8</i></span></label>
+                <label class="op"><input type="radio" name="modo" value="retirada"><span>Retirada no balcão<i>sem custo</i></span></label>
+              </div>
+              <div class="campos" id="endereco">
+                <div class="campo inteiro">
+                  <label for="rua">Rua e número</label>
+                  <input id="rua" name="rua" type="text" autocomplete="address-line1" required aria-describedby="e-rua">
+                  <p class="erro" id="e-rua" hidden></p>
+                </div>
+                <div class="campo">
+                  <label for="bairro">Bairro</label>
+                  <input id="bairro" name="bairro" type="text" autocomplete="address-level3" required aria-describedby="e-bairro">
+                  <p class="erro" id="e-bairro" hidden></p>
+                </div>
+                <div class="campo">
+                  <label for="complemento">Complemento (opcional)</label>
+                  <input id="complemento" name="complemento" type="text" autocomplete="address-line2">
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="grupo campo">
+            <label for="obs">Observação (opcional)</label>
+            <textarea id="obs" name="obs" rows="3" maxlength="140" autocomplete="off" aria-describedby="d-obs"></textarea>
+            <p class="dica" id="d-obs">0 de 140 caracteres</p>
+          </div>
+
+          <div class="grupo">
+            <fieldset>
+              <legend>Pagamento</legend>
+              <div class="opcoes">
+                <label class="op"><input type="radio" name="pagamento" value="Pix" checked><span>Pix</span></label>
+                <label class="op"><input type="radio" name="pagamento" value="cartão"><span>Cartão</span></label>
+                <label class="op"><input type="radio" name="pagamento" value="dinheiro"><span>Dinheiro</span></label>
+              </div>
+              <div class="campos" id="c-troco" hidden>
+                <div class="campo inteiro">
+                  <label for="troco">Troco para quanto?</label>
+                  <input id="troco" name="troco" type="text" inputmode="decimal" autocomplete="off" aria-describedby="d-troco e-troco">
+                  <p class="dica" id="d-troco">Se não precisar de troco, deixe em branco.</p>
+                  <p class="erro" id="e-troco" hidden></p>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <aside class="resumo" aria-labelledby="t-resumo">
+          <div class="mini" id="mini" aria-hidden="true"><canvas></canvas></div>
+          <h3 id="t-resumo">Seu pedido</h3>
+          <dl class="linhas">
+            <div><dt id="l-pizza">1 grande, Margherita</dt><dd id="v-pizza">R$&nbsp;68</dd></div>
+            <div><dt id="l-borda">Borda comum</dt><dd id="v-borda">R$&nbsp;0</dd></div>
+            <div><dt id="l-modo">Entrega</dt><dd id="v-modo">R$&nbsp;8</dd></div>
+            <div class="total"><dt>Total</dt><dd id="v-total">R$&nbsp;76</dd></div>
+          </dl>
+          <button class="pilula" type="submit">Mandar no WhatsApp</button>
+        </aside>
+      </form>
+    </section>
+
+    <section class="antes" aria-labelledby="t-antes">
+      <h2 class="titulo" id="t-antes">Antes de pedir</h2>
+      <div>
+        <details><summary>Até onde vocês entregam?</summary><p>Até 6 km do balcão, em Santa Tereza. Mora mais longe? Dá para pedir e vir buscar.</p></details>
+        <details><summary>Quanto demora?</summary><p>Depende da fila do forno. O prazo a gente confirma na resposta do WhatsApp.</p></details>
+        <details><summary>Dá para tirar um ingrediente?</summary><p>Dá. Escreva na observação do pedido o que não quer, e a gente deixa de fora.</p></details>
+        <details><summary>E se eu tiver alergia?</summary><p>A cozinha usa trigo, leite e ovo. É preciso avisar antes: chame no WhatsApp e conte o que você não pode comer.</p></details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="dados">
+    <p>Terça a domingo,<br>das 18h às 23h</p>
+    <p>Santa Tereza,<br>Belo Horizonte, Minas Gerais</p>
+    <p><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+    <p>© 2027 Redonda</p>
+  </div>
+  <div class="nomao" id="nomao" aria-hidden="true"><p class="gorda">Redonda<i class="base"></i></p></div>
+</footer>
+
+<div class="barra" id="barra" hidden>
+  <p><b id="b-sabor">Margherita</b><span id="b-total">R$&nbsp;76</span></p>
+  <a href="#pedido">Ver pedido</a>
+</div>
+<div class="so-leitor" id="aviso" aria-live="polite"></div>
+
+<script>
+// Pizza vista de cima. Cada sabor é assado uma vez em uma imagem e depois a pizza gira e se divide sem peso.
+// const pizza = criarPizza(canvas, { lado: 2048, aoAssar, aoAndar })   -> null se não houver WebGL
+// aoAssar(sabor) avisa que ficou pronto; aoAndar(sabor, parte) avisa o andamento, de 0 a 1
+// pizza.assar(sabor)     prepara um sabor aos poucos; devolve uma promessa
+// pizza.desenhar({ centro: [x, y], raio, giro, de: [direita, esquerda], para: [direita, esquerda], troca, abre, fundo: [r, g, b] })
+const ASSAR = `precision highp float;
+uniform vec2 R;    // tamanho da imagem em pixels
+uniform float E;   // sabor: 0 margherita, 1 calabresa, 2 quatro queijos, 3 portuguesa, 4 cogumelos
+float h(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }
+float fb(vec2 p){ float a = 0., b = .5; for (int i = 0; i < 4; i++) { a += b * n(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 3.7; b *= .5; } return a; }
+vec2 gira(vec2 p, float a){ float c = cos(a), s = sin(a); return vec2(c * p.x - s * p.y, s * p.x + c * p.y); }
+vec3 cor; float alt, bri;   // cor, altura e brilho do ponto
+void poe(float d, float topo, vec3 c, float b, float m){ // d < 0 dentro do ingrediente
+  float a = smoothstep(m, -m, d); if (a <= 0.) return; float t = alt * .55 + topo; alt = mix(alt, max(t, alt * .7), a); cor = mix(cor, c, a); bri = mix(bri, b, a);
+}
+void rodela(vec2 q, float r, float k){        // calabresa
+  float l = length(q) * (1. + .05 * (n(q * 30. + k * 9.) - .5)), u = l / r; vec3 c = mix(vec3(.70, .17, .07), vec3(.52, .085, .035), smoothstep(.3, .95, u));
+  c = mix(c, vec3(.93, .62, .42), smoothstep(.66, .78, n(q * 85. + k * 31.)) * .75); c = mix(c, vec3(.33, .05, .025), smoothstep(.55, .85, fb(q * 26. + k * 7.)) * .6); c = mix(c, vec3(.26, .045, .02), smoothstep(.86, .99, u));
+  poe(l - r, .040 + .030 * u * u * u - .012 * n(q * 40. + k), c, 1., .004);
+}
+void anel(vec2 q, float r, float k){          // cebola
+  float a = atan(q.y, q.x), l = length(q * vec2(1., 1.22)) + .007 * sin(a * 2. + k * 20.) + .003 * sin(a * 3. + k * 9.);
+  poe(abs(l - r) - .0085, .030, mix(vec3(.95, .90, .82), vec3(.62, .25, .42), smoothstep(-.002, .009, l - r)), .8, .003);
+}
+void azeitona(vec2 q, float r){ float l = length(q); poe(abs(l - r * .70) - r * .32, .036 * sqrt(max(1. - pow(abs(l / r - .70) / .34, 2.), 0.)) + .012, vec3(.055, .035, .05), 1.5, .003); }
+void folha(vec2 q, float t, float k){         // manjericão
+  q.y += .22 * q.x * q.x / t; float x = q.x / t, w = t * .50 * pow(max(1. - x * x, 0.), .62) * (1. - .28 * x); float y = q.y / max(w, .001);
+  float v = smoothstep(.10, .0, abs(y)) , s = .5 + .5 * sin((x * 1.0 - abs(y) * .55) * 24.); vec3 c = mix(vec3(.075, .235, .035), vec3(.19, .40, .07), .35 * s + .5 * n(q * 22. + k)); c = mix(c, vec3(.36, .52, .17), v * .7); c = mix(c, vec3(.10, .07, .02), smoothstep(.72, 1., abs(y)) * smoothstep(.5, .8, n(q * 20. + k * 5.)) * .8);
+  poe(abs(x) < 1. ? abs(q.y) - w : 1., .038 + .022 * (1. - pow(abs(abs(y) - .5) * 1.8, 2.)) + .012 * x, c, .9, .003);
+}
+void tomate(vec2 q, float r, float k){        // tomate-cereja cortado ao meio
+  float l = length(q) / r, a = atan(q.y, q.x) + k * 6., g = smoothstep(.25, .6, abs(sin(a * 1.5))) * smoothstep(.80, .66, l) * smoothstep(.12, .3, l); vec3 c = mix(vec3(.80, .13, .045), vec3(.90, .36, .10), g); c = mix(c, vec3(.96, .78, .42), g * smoothstep(.70, .8, n(q * 120. + k))); c = mix(c, vec3(.55, .05, .02), smoothstep(.84, 1., l));
+  poe(l * r - r, .040 + .018 * sqrt(max(1. - l * l, 0.)) - .010 * g, c, 1.4, .003);
+}
+void ovo(vec2 q, float r, float k){
+  float l = length(q * vec2(1., 1.18)), y = length(q * vec2(1., 1.1) - r * .10 * vec2(sin(k * 9.), cos(k * 9.))) - r * .54; vec3 c = mix(vec3(.97, .94, .87), vec3(.90, .84, .72), smoothstep(.6, 1., l / r)); c = mix(c, mix(vec3(.97, .68, .12), vec3(.93, .54, .07), n(q * 60. + k)), smoothstep(.004, -.004, y));
+  poe(l - r, .034 + .010 * smoothstep(1., .8, l / r) + .010 * smoothstep(.01, -.03, y), c, .7, .004);
+}
+void presunto(vec2 q, float t, float k){
+  q += .010 * vec2(sin(q.y * 40. + k * 9.), cos(q.x * 38.)); vec2 b = abs(q) - vec2(t, t * .62); float d = max(b.x, b.y) + .012 * n(q * 30. + k); vec3 c = mix(vec3(.90, .52, .47), vec3(.80, .36, .33), fb(q * 24. + k)); c = mix(c, vec3(.60, .20, .13), smoothstep(-.014, .0, d) * .7);
+  poe(d, .028 + .014 * sin(q.x * 32. + k * 7.) * sin(q.y * 20. + k), c, .8, .004);
+}
+void cogumelo(vec2 q, float t, float k){      // fatia: chapéu e pé
+  float x = q.x / t, y = q.y / t, c1 = max(length(vec2(x, (y - .02) * 1.15)) - 1., -y - .10 + .28 * x * x), pe = max(abs(x) - .25 - .10 * y * y, max(y - .15, -y - .95)), d = min(c1, pe) * t;
+  vec3 c = mix(vec3(.88, .77, .60), vec3(.74, .55, .35), smoothstep(.3, .7, fb(q * 18. + k))); c = mix(c, vec3(.36, .21, .11), smoothstep(.20, .02, abs(y + .02 - .26 * x * x)) * step(.20, abs(x)) * step(c1, 0.) * .8); c = mix(c, vec3(.46, .27, .14), smoothstep(-.028, .0, d) * .95); c *= .82 + .3 * n(q * 14. + k * 3.);
+  poe(d, .036 + .010 * n(q * 20. + k), c, .55, .004);
+}
+// espalha um ingrediente em uma grade irregular; t escolhe qual
+void espalha(vec2 p, float g, float t, float s, float falta, float lim){
+  vec2 b = floor(p / g);
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    vec2 c = b + vec2(float(i), float(j)); float k = h(c + s * 7.31), k2 = h(c * 1.7 + s * 3.1); if (k2 < falta) continue;
+    vec2 o = (c + .5 + (vec2(h(c + s), h(c + s + 19.)) - .5) * .62) * g; if (length(o) > lim) continue; vec2 q = gira(p - o, k * 6.283);
+    if (t < .5) rodela(q, .088 + .012 * k2, k); else if (t < 1.5) anel(q, .062 + .045 * k2, k); else if (t < 2.5) azeitona(q, .034); else if (t < 3.5) folha(q, .105 + .035 * k2, k);
+    else if (t < 4.5) tomate(q, .058 + .012 * k2, k); else if (t < 5.5) ovo(q, .112, k); else if (t < 6.5) presunto(q, .085 + .02 * k2, k); else if (t < 7.5) cogumelo(q, .105 + .03 * k2, k);
+    else if (t < 8.5) { float d = length(q * vec2(1., 1.15)) - .115 * (.8 + .4 * n(q * 9. + k * 9.)); poe(d + .02, .030 * smoothstep(.02, -.07, d), mix(vec3(.985, .955, .87), vec3(.93, .70, .36), smoothstep(.62, .85, fb(q * 15. + k * 5.)) * .7), .8, .030); }   // muçarela fresca
+    else if (t < 9.5) { float d = length(q) - .021 * (.7 + .6 * k2); poe(d, .030 * sqrt(max(1. - pow(length(q) / .024, 2.), 0.)) + .01, vec3(.36, .55, .12), .8, .003); }   // ervilha
+    else if (t < 10.5) { float d = length(q * vec2(.55, 1.)) - .0085 * (.6 + .9 * n(q * 130. + k * 40.)); poe(d, .010, mix(vec3(.12, .30, .05), vec3(.25, .42, .10), k), .3, .003); }   // salsinha
+    else { float d = length(q * vec2(1., 1.5)) - .05 * (.6 + .8 * n(q * 24. + k * 9.)); poe(d, .026, mix(vec3(.93, .91, .82), vec3(.22, .34, .42), smoothstep(.50, .66, fb(q * 38. + k * 4.))), .5, .006); }   // gorgonzola
+  }
+}
+float aro(vec2 p){ p = normalize(p + 1e-5); return .99 + .035 * n(p * 2.4 + 9.) + .012 * n(p * 6. + 3.); }   // a borda não é um círculo perfeito
+float fs(vec2 p){ return .5 + .25 * (sin(p.x * 1.7 + 2.1 * sin(p.y * 1.1 + 1.)) + sin(p.y * 1.9 + 1.8 * sin(p.x * 1.3 + 4.))); }   // ondulação lisa, do queijo derretido
+void sabor(vec2 p, float s){
+  float r = length(p), e = aro(p); r /= e;
+  // massa e borda
+  float x = (r - .912) / .100, b = pow(max(1. - x * x, 0.), .72), bolha = fb(p * 7.), bol2 = n(p * 17. + 4.);
+  vec3 c = mix(vec3(.90, .71, .46), vec3(.78, .49, .23), smoothstep(.30, .66, bolha) * .8); c = mix(c, vec3(.94, .84, .68), smoothstep(.48, .72, fb(p * 9. + 7.)) * .65); c = mix(c, vec3(.70, .40, .17), smoothstep(.5, .1, abs(x + .35)) * .35); c = mix(c, vec3(.36, .15, .05), smoothstep(.62, .78, bol2 * .6 + bolha * .55) * .9); c = mix(c, vec3(.10, .045, .025), smoothstep(.78, .90, bol2 * .62 + bolha * .55) * .85); c = mix(c, vec3(.62, .30, .09), smoothstep(.45, 1., x) * .6);
+  alt = .02 + b * (.072 + .040 * bolha + .014 * bol2); cor = c; bri = .25;
+  float dentro = smoothstep(.875, .835, r + .05 * (n(p * 9.) - .5)); if (dentro <= 0.) return;
+  // molho e queijo
+  float qj = s == 2. ? 1. : smoothstep(.835, .775, r + .10 * (fb(p * 6. + s * 5.) - .5)) * mix(1., smoothstep(.36, .46, fb(p * 5.5 + s * 11.) + .02), s == 0. ? .95 : .55);
+  vec3 mo = mix(vec3(.72, .13, .035), vec3(.50, .06, .015), fb(p * 16.)); float f1 = fb(p * 8. + 20. + s), f2 = n(p * 21. + s * 3.);
+  vec3 qc = mix(vec3(.975, .86, .63), vec3(.945, .76, .45), smoothstep(.3, .7, f1)); if (s == 2.) qc = mix(vec3(.95, .82, .60), vec3(.93, .68, .34), smoothstep(.35, .62, fb(p * 3.2 + 2.)));
+  if (s < 2.) qc = mix(qc, vec3(.92, .54, .25), smoothstep(.45, .75, fb(p * 6. + 31.)) * .6);
+  float tosta = smoothstep(.56, .70, f1 * .72 + f2 * .36); qc = mix(qc, vec3(.80, .42, .12), tosta * .75); qc = mix(qc, vec3(.48, .19, .05), smoothstep(.70, .80, f1 * .72 + f2 * .36) * .8);
+  float hq = .034 + .016 * fs(p * 5. + s) + .009 * smoothstep(.45, .85, fs(p * 11. + s * 3.)) + .0012 * n(p * 70.);
+  cor = mix(cor, mix(mo, qc, qj), dentro); alt = mix(alt, mix(.018 + .006 * n(p * 40.), hq, qj), dentro); bri = mix(bri, mix(1., .75, qj), dentro);
+  if (s == 0.) { espalha(p, .29, 8., 2., .08, .70); espalha(p, .33, 4., 5., .32, .72); espalha(p, .31, 3., 9., .20, .70); }
+  else if (s == 1.) { espalha(p, .215, 0., 3., .05, .755); espalha(p, .27, 1., 6., .18, .68); espalha(p, .36, 2., 8., .35, .70); }
+  else if (s == 2.) { espalha(p, .30, 8., 4., .25, .68); espalha(p, .19, 11., 7., .42, .74); espalha(p, .13, 10., 3., .72, .74); }
+  else if (s == 3.) { espalha(p, .23, 6., 2., .12, .74); espalha(p, .33, 5., 12., .10, .70); espalha(p, .27, 1., 4., .30, .68); espalha(p, .21, 2., 8., .40, .72); espalha(p, .15, 9., 6., .45, .74); }
+  else { espalha(p, .235, 7., 5., .05, .74); espalha(p, .25, 7., 14., .55, .72); espalha(p, .075, 10., 3., .45, .78); }
+}
+vec4 pizza(vec2 p){
+  if (length(p) > 1.05) return vec4(0.);
+  float e = 2.4 / R.x; vec2 lz = normalize(vec2(-.62, .78));
+  sabor(p + vec2(e, 0.), E); float hx = alt; sabor(p + vec2(0., e), E); float hy = alt, so = 0., z;
+  for (int i = 0; i < 10; i++) { float d = (float(i) + .3 + .9 * h(gl_FragCoord.xy)) * .0068; sabor(p + lz * d, E); so = max(so, alt - d * .62); } z = so;
+  sabor(p, E); float borda = aro(p);
+  vec2 g = vec2(alt - hx, alt - hy) / e; g *= 1. / (1. + .55 * length(g));                       // amacia as quinas
+  vec3 nn = normalize(vec3(g, 1.05)), L = normalize(vec3(-.62, .78, 1.35)), H = normalize(L + vec3(0., 0., 1.));
+  float dl = max(dot(nn, L), 0.), sm = 1. - .62 * smoothstep(.0, .026, z - alt);
+  vec3 o = cor * (vec3(1.12, 1.03, .92) * dl * sm + vec3(.36, .33, .34) * (.75 + .25 * nn.y)); float s = max(dot(nn, H), 0.);
+  o += vec3(1., .95, .86) * bri * sm * (.34 * pow(s, 90.) + .09 * pow(s, 14.));
+  o = mix(vec3(dot(o, vec3(.3, .59, .11))), o, 1.06);
+  return vec4(clamp(o, 0., 1.), 1.) * smoothstep(borda, borda - 2.5 / R.x, length(p));
+}
+void main(){
+  vec4 c = vec4(0.); for (int i = 0; i < 4; i++) { float k = float(i); c += pizza(((gl_FragCoord.xy + vec2(mod(k, 2.), floor(k * .5)) * .5 - .25) * 2. / R - 1.) * 1.06); }
+  gl_FragColor = c * .25;
+}
+`
+const MONTAR = `
+precision highp float;
+uniform vec2 R, C;             // tamanho do canvas e centro da pizza, em pixels
+uniform float Z, G, K, S;      // raio em pixels, giro, troca de sabor e fatias separadas
+uniform sampler2D P0, P1, N0, N1;  // sabores de agora e os próximos: metade direita e metade esquerda
+uniform vec3 W;                // cor do fundo da página
+const float FAT = .7853982;
+vec2 gira(vec2 p, float a){ float c = cos(a), s = sin(a); return vec2(c * p.x - s * p.y, s * p.x + c * p.y); }
+void main(){
+  vec2 u = (gl_FragCoord.xy - C) / Z; float l = length(u - vec2(.03, -.05)), ab = S * .075;
+  vec3 c = W * (1. - .42 * smoothstep(1.10 + ab, .90, l) - .16 * smoothstep(1.55, .9, l));
+  vec2 p = gira(u, -G); float a = mod(atan(p.y, p.x) + 1.5707963, 6.2831853), i = floor(a / FAT), k = clamp(K * 8. - i, 0., 1.);
+  float sobe = sin(k * 3.14159), m = (i + .5) * FAT - 1.5707963; vec2 d = vec2(cos(m), sin(m));
+  p -= d * (ab + .11 * sobe); p /= 1. + .05 * sobe;
+  float reto = dot(p, d), corte = (reto * .41421356 - abs(dot(p, vec2(-d.y, d.x)))) * .92388, px = 1.5 / Z;
+  vec2 t = p / 1.06 * .5 + .5; vec4 q0 = texture2D(P0, t), q1 = texture2D(P1, t), q2 = texture2D(N0, t), q3 = texture2D(N1, t);
+  vec4 q = i < 4. ? (k < .5 ? q0 : q2) : (k < .5 ? q1 : q3);
+  q *= smoothstep(0., px, corte + px * .5) * step(0., reto) * step(length(p), 1.05); q.rgb *= .70 + .30 * smoothstep(0., .007, corte);
+  gl_FragColor = vec4(q.rgb + c * (1. - q.a), 1.);
+}`
+function criarPizza(canvas, { lado = 2048, aoAssar = () => {}, aoAndar = () => {} } = {}) {
+  const g = canvas.getContext('webgl', { antialias: false, preserveDrawingBuffer: true }); if (!g) return null
+  lado = 2 ** Math.floor(Math.log2(Math.min(lado, g.getParameter(g.MAX_TEXTURE_SIZE)))) // potência de 2, senão a imagem fica preta
+  const programa = fs => {
+    const p = g.createProgram()
+    for (const [t, s] of [[g.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'], [g.FRAGMENT_SHADER, fs]]) {
+      const x = g.createShader(t); g.shaderSource(x, s.trim()); g.compileShader(x); g.attachShader(p, x)
+    }
+    g.bindAttribLocation(p, 0, 'a'); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(p) || 'a imagem não compilou')
+    const u = {}; return { p, u: n => u[n] ??= g.getUniformLocation(p, n) }
+  }
+  let assar, montar; try { assar = programa(ASSAR); montar = programa(MONTAR) } catch (e) { return null }
+  g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW)
+  g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0)
+  const pronta = [], fila = {}, buffer = g.createFramebuffer(); let vez = Promise.resolve()
+  const forno = async s => {
+    const t = g.createTexture(), n = 8, b = lado / n; g.activeTexture(g.TEXTURE4); g.bindTexture(g.TEXTURE_2D, t)
+    g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, lado, lado, 0, g.RGBA, g.UNSIGNED_BYTE, null)
+    for (const [k, v] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_MIN_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, v)
+    for (let i = 0; i < n * n; i++) { // um pedaço por vez, para não travar a página
+      g.bindFramebuffer(g.FRAMEBUFFER, buffer); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t, 0)
+      g.viewport(0, 0, lado, lado); g.enable(g.SCISSOR_TEST); g.scissor(i % n * b, Math.floor(i / n) * b, b, b)
+      g.useProgram(assar.p); g.uniform2f(assar.u('R'), lado, lado); g.uniform1f(assar.u('E'), s); g.drawArrays(g.TRIANGLES, 0, 3)
+      g.disable(g.SCISSOR_TEST); g.bindFramebuffer(g.FRAMEBUFFER, null)
+      aoAndar(s, (i + 1) / (n * n)); if (i % 2) await new Promise(r => setTimeout(r, 4))
+    }
+    g.activeTexture(g.TEXTURE4); g.bindTexture(g.TEXTURE_2D, t); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.bindTexture(g.TEXTURE_2D, null)
+    pronta[s] = t; aoAssar(s)
+  }
+  return {
+    pronto: s => !!pronta[s],
+    assar: s => fila[s] ??= vez = vez.then(() => forno(s)),
+    desenhar({ centro, raio, giro = 0, de, para = de, troca = 0, abre = 0, fundo }) {
+      if (![...de, ...para].every(s => pronta[s])) return false
+      g.viewport(0, 0, canvas.width, canvas.height); g.useProgram(montar.p)
+      g.uniform2f(montar.u('R'), canvas.width, canvas.height); g.uniform2f(montar.u('C'), centro[0], canvas.height - centro[1])
+      for (const [k, v] of [['Z', raio], ['G', giro], ['K', troca], ['S', abre]]) g.uniform1f(montar.u(k), v)
+      g.uniform3fv(montar.u('W'), fundo);
+      [['P0', de[0]], ['P1', de[1]], ['N0', para[0]], ['N1', para[1]]].forEach(([k, s], i) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, pronta[s]); g.uniform1i(montar.u(k), i) })
+      g.drawArrays(g.TRIANGLES, 0, 3); return true
+    },
+  }
+}
+</script>
+<script>
+(() => {
+'use strict'
+
+/* ---------- Dados ---------- */
+const SABORES = [
+  { nome: 'Margherita', cor: '#1d4a2e', ingr: 'molho de tomate, muçarela fresca, tomate-cereja e manjericão', frase: 'A primeira que a gente acertou.', media: 52, grande: 68 },
+  { nome: 'Calabresa', cor: '#7a1712', ingr: 'calabresa fatiada, muçarela, cebola e azeitona', frase: 'Com cebola. Sem cebola, é só pedir.', media: 49, grande: 64 },
+  { nome: 'Quatro queijos', cor: '#23427a', ingr: 'muçarela, gorgonzola, catupiry e parmesão', frase: 'Quatro mesmo. Pode contar.', media: 58, grande: 76 },
+  { nome: 'Portuguesa', cor: '#a03a4e', ingr: 'presunto, ovo, cebola, azeitona e ervilha', frase: 'A que divide a mesa e sempre acaba.', media: 56, grande: 72 },
+  { nome: 'Cogumelos', cor: '#4b3a2b', ingr: 'cogumelo fresco, muçarela e salsinha', frase: 'Para quem jura que não gosta.', media: 59, grande: 78 },
+]
+const TOTAL = SABORES.length, BORDA = 12, ENTREGA = 8, ZAP = 'https://wa.me/5500000000000'
+
+const $ = id => document.getElementById(id)
+const todos = s => [...document.querySelectorAll(s)]
+const lim = v => Math.min(1, Math.max(0, v))
+const liso = v => v * v * (3 - 2 * v)
+const suave = v => v < .5 ? 4 * v ** 3 : 1 - (2 - 2 * v) ** 3 / 2
+const cores = SABORES.map(s => [1, 3, 5].map(i => parseInt(s.cor.slice(i, i + 2), 16)))
+const reais = v => 'R$\u00a0' + (Number.isInteger(v) ? v : v.toFixed(2).replace('.', ','))
+const igual = (a, b) => a.every((v, i) => v === b[i])
+const agora = () => performance.now()
+
+const raiz = document.documentElement, tela = $('tela'), capa = $('capa'), marca = $('marca'), painel = $('painel'), resto = $('resto')
+const alca = $('alca'), forno = $('forno'), reserva = $('reserva'), form = $('form'), mini = $('mini'), listaSabores = $('sabores')
+const mqLargo = matchMedia('(min-width: 1100px) and (orientation: landscape)'), mqCelular = matchMedia('(max-width: 599px)')
+const mqBarra = matchMedia('(max-width: 767px)'), mqCalmo = matchMedia('(prefers-reduced-motion: reduce)'), mqToque = matchMedia('(pointer: coarse)')
+
+/* ---------- Estado ---------- */
+const pedido = { esq: 0, dir: 0, meio: false, ultima: 'dir', quantas: 1 }
+let pizza = null, semWebgl = false, geracao = 0, turno = Promise.resolve(), assando = false
+let visivel = false, entrada = null, anim = null, atual = [0, 0], cor = cores[0], sentidoSeguinte = 1
+let geo = { cx: 0, cy: 0, r: 260 }, vista = null, atras = false, marcaY = 0
+let arraste = null, arr = 0, sobre = false, hover = 0, miniSujo = true, raf = 0, tAntes = 0
+
+const alvo = () => pedido.meio ? [pedido.dir, pedido.esq] : [pedido.esq, pedido.esq]
+const corAlvo = () => cores[pedido.meio ? pedido[pedido.ultima] : pedido.esq]
+const pronto = s => semWebgl || !!pizza?.pronto(s)
+const nomes = () => pedido.meio ? [SABORES[pedido.esq].nome + ' e', SABORES[pedido.dir].nome] : [SABORES[pedido.esq].nome]
+const preco = tam => pedido.meio ? Math.max(SABORES[pedido.esq][tam], SABORES[pedido.dir][tam]) : SABORES[pedido.esq][tam]
+
+/* ---------- Contorno exato da borda ----------
+   A mesma conta da imagem, para o título ser recortado pela casca de verdade, fatia por fatia. */
+const PASSOS = 16, FAT = Math.PI / 4
+const ARO = (() => {
+  const fr = v => v - Math.floor(v)
+  const h = (x, y) => { let a = fr(x * .1031), b = fr(y * .1031), c = a; const d = a * (b + 33.33) + b * (c + 33.33) + c * (a + 33.33); a += d; b += d; c += d; return fr((a + b) * c) }
+  const n = (x, y) => {
+    const i = Math.floor(x), j = Math.floor(y), u = liso(x - i), v = liso(y - j), mix = (a, b, t) => a + (b - a) * t
+    return mix(mix(h(i, j), h(i + 1, j), u), mix(h(i, j + 1), h(i + 1, j + 1), u), v)
+  }
+  return Array.from({ length: 8 * PASSOS + 1 }, (_, k) => {
+    const a = k / PASSOS * FAT - Math.PI / 2, x = Math.cos(a), y = Math.sin(a)
+    return .99 + .035 * n(x * 2.4 + 9, y * 2.4 + 9) + .012 * n(x * 6 + 3, y * 6 + 3)
+  })
+})()
+const subida = (K, i) => Math.sin(lim(K * 8 - i) * Math.PI)
+const eixo = i => (i + .5) * FAT - Math.PI / 2
+function contorno(cx, cy, Z, G = 0, K = 0, S = 0) {
+  const c = Math.cos(G), s = Math.sin(G), ab = S * .075
+  const pt = (x, y) => (cx + Z * (c * x - s * y)).toFixed(1) + ' ' + (cy - Z * (s * x + c * y)).toFixed(1)
+  const arco = (i, dx, dy, sc) => Array.from({ length: PASSOS + 1 }, (_, j) => {
+    const a = i * FAT - Math.PI / 2 + j / PASSOS * FAT, r = ARO[i * PASSOS + j] * sc * .997
+    return pt(r * Math.cos(a) + dx, r * Math.sin(a) + dy)
+  })
+  if (ab < 5e-4 && (K <= 0 || K >= 1)) return 'M' + [0, 1, 2, 3, 4, 5, 6, 7].flatMap(i => arco(i, 0, 0, 1)).join('L') + 'Z'
+  let d = '', junto = []
+  const fecha = () => { if (junto.length) d += 'M' + pt(0, 0) + 'L' + junto.join('L') + 'Z'; junto = [] }
+  for (let k = 1; k <= 8; k++) {
+    const i = (Math.floor(K * 8) + k) % 8, sobe = subida(K, i), o = ab + .11 * sobe
+    if (o < 5e-4) { junto.push(...arco(i, 0, 0, 1)); continue }
+    fecha()
+    const dx = Math.cos(eixo(i)) * o, dy = Math.sin(eixo(i)) * o
+    d += 'M' + pt(dx, dy) + 'L' + arco(i, dx, dy, 1 + .05 * sobe).join('L') + 'Z'
+  }
+  fecha()
+  return d
+}
+
+/* ---------- Medidas ---------- */
+const regua = document.createElement('canvas').getContext('2d')
+const medeTexto = t => { regua.font = '400 100px "Bagel Fat One", system-ui, sans-serif'; return regua.measureText(t) }
+const em = t => medeTexto(t).width / 100 - .02 * t.length
+const alturaDe = t => medeTexto(t).actualBoundingBoxAscent / 100
+function linhasDe(texto, tam, larg) { // quantas linhas o texto ocupa; Infinity se uma palavra não couber
+  let n = 1, linha = ''
+  for (const p of texto.split(' ')) {
+    if (em(p) * tam > larg) return Infinity
+    const junto = linha ? linha + ' ' + p : p
+    if (em(junto) * tam > larg) { n++; linha = p } else linha = junto
+  }
+  return n
+}
+
+function medir(ja) {
+  const W = capa.clientWidth, H = capa.offsetHeight, m = Math.min(64, Math.max(20, W * .04)), cx = W / 2
+  const largo = mqLargo.matches, celular = mqCelular.matches, paisagem = W > H
+  const nome = $('nome'), elPreco = $('preco'), partes = nomes(), txPreco = reais(preco('grande'))
+  painel.classList.toggle('sobre', paisagem)
+
+  // nome e preço em linha: o corpo da letra se ajusta à largura que sobra
+  if (!largo) {
+    const pp = celular ? 32 : 44, maior = Math.max(...partes.map(em))
+    const sobra = W - 2 * m - em(txPreco) * pp - (celular ? 16 : $('quero').offsetWidth + 60)
+    nome.style.fontSize = Math.min(celular ? (pedido.meio ? 28 : 40) : (pedido.meio ? 36 : 56), sobra * .98 / maior) + 'px'
+    elPreco.style.fontSize = pp + 'px'
+  }
+  if (celular) { // o sabor seguinte aparece pela metade na beira da tela
+    const w = SABORES.map(s => em(s.nome) * 18 + 2)
+    let melhor = 14, erro = Infinity
+    for (let k = 1, antes = m; k < TOTAL; k++) {
+      antes += w[k - 1] + 8
+      const p = (W - antes - w[k] / 2) / (2 * k + 1), fora = Math.max(0, 8 - p, p - 24)
+      if (fora < erro) { erro = fora; melhor = Math.min(32, Math.max(8, p)) }
+    }
+    listaSabores.style.setProperty('--pad', melhor + 'px')
+  } else listaSabores.style.removeProperty('--pad')
+
+  // título e pizza
+  const alto = alturaDe('Redonda'), x = alturaDe('o'), topo = celular ? 16 : Math.max(16, H * .022)
+  let corpo = Math.min(Math.max(72, W * .19), 330, (W - 2 * m) / em('Redonda')), cy, r, base
+  const fundoY = largo ? $('faixa').offsetTop : painel.offsetTop
+  if (paisagem) {
+    r = Math.min(Math.max(260, Math.min(560, H * .44)), W * .26)
+    cy = H * .62
+    if (!largo) cy = Math.min(cy, fundoY - r * .45)
+    const casca = cy - r * 1.03
+    corpo = Math.min(corpo, (casca - topo) / (alto - .24 * x))
+    base = casca + .24 * x * corpo
+  } else {
+    base = topo + alto * corpo
+    r = Math.max(60, Math.min(W * .47, (fundoY - base - 18) / 2 / 1.06))
+    cy = (base + fundoY) / 2
+  }
+  marca.style.fontSize = corpo + 'px'
+  marcaY = base - marca.querySelector('.base').offsetTop
+  marca.style.top = marcaY + 'px'
+  atras = paisagem
+  geo = { cx, cy, r }
+
+  // colunas ao lado da pizza
+  if (largo) {
+    const y0 = base + H * .075, rr = r * 1.075
+    const cabe = (a, b) => { const dy = a > cy ? a - cy : b < cy ? cy - b : 0; return cx - Math.sqrt(Math.max(0, rr * rr - dy * dy)) - m - 18 }
+    const ajusta = (texto, max, linhas) => {
+      for (let t = max; t > 28; t--) for (let n = 1; n <= linhas; n++) {
+        const l = cabe(y0, y0 + n * t * .98)
+        if (linhasDe(texto, t * 1.01, l) <= n) return [t, l]
+      }
+      return [28, cabe(0, H)]
+    }
+    const [tn, ln] = ajusta(partes.join(' '), 72, pedido.meio ? 3 : 2), [tp] = ajusta(txPreco, 96, 1)
+    nome.style.fontSize = tn + 'px'
+    elPreco.style.fontSize = tp + 'px'
+    capa.style.setProperty('--nome-l', ln + 'px')
+    capa.style.setProperty('--lado-y', y0 + 'px')
+    capa.style.setProperty('--col', cabe(0, H) + 'px')
+  }
+
+  // setas, encostadas na pizza sem tocar nela
+  let sx, sy
+  if (paisagem) {
+    sy = fundoY - 42
+    sx = Math.sqrt(Math.max(3600, (r * 1.07 + 34) ** 2 - (sy - cy) ** 2))
+    sx = Math.min(sx, cx - m - 24)
+  } else {
+    sx = Math.min(cx - m - 20, r * 1.07 + 34)
+    sy = cy + Math.sqrt(Math.max(0, (r * 1.07 + 27) ** 2 - sx * sx))
+  }
+  for (const [id, lado] of [['anterior', -1], ['proximo', 1]]) { $(id).style.left = cx + lado * sx + 'px'; $(id).style.top = sy + 'px' }
+
+  for (const [k, v] of [['--cx', cx], ['--cy', cy], ['--r', r]]) capa.style.setProperty(k, v + 'px')
+  forno.querySelector('svg').setAttribute('viewBox', `0 0 ${2 * r} ${2 * r}`)
+  for (const c of forno.querySelectorAll('circle')) for (const k of ['cx', 'cy', 'r']) c.setAttribute(k, r)
+  if (ja || !vista || mqCalmo.matches) vista = { ...geo }
+
+  // nome gigante do rodapé, na largura da tela e cortado embaixo
+  const caixa = $('nomao'), p = caixa.firstElementChild, tam = caixa.clientWidth * .985 / em('Redonda')
+  p.style.fontSize = tam + 'px'
+  p.style.top = alto * tam - p.querySelector('.base').offsetTop + 'px'
+  caixa.style.height = alto * tam * .8 + 'px'
+  pedir()
+}
+
+/* ---------- Pizza de reserva, em SVG ---------- */
+const bola = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const aroSvg = (x, y, r, c, w) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}"/>`
+const folhaSvg = (x, y, a) => `<ellipse cx="${x}" cy="${y}" rx=".09" ry=".045" fill="#3f7a2a" transform="rotate(${a} ${x} ${y})"/>`
+const cogSvg = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})" fill="#a97b50"><rect x="-.03" y="-.02" width=".06" height=".12" fill="#e3cba6"/><path d="M-.1 0A.1 .1 0 0 1 .1 0Z"/></g>`
+const COBERTURA = [
+  ['#c8321c', bola(.64, -.12, .1, '#fdf1d3') + bola(.42, .06, .085, '#fdf1d3') + bola(.68, .16, .06, '#e8563a') + bola(.5, -.12, .05, '#e8563a') + folhaSvg(.56, .05, 30) + folhaSvg(.28, -.02, -20)],
+  ['#f0c56a', bola(.68, -.14, .095, '#a3281a') + bola(.66, .13, .095, '#a3281a') + bola(.4, .01, .09, '#a3281a') + aroSvg(.53, -.08, .06, '#f7eadb', .018) + aroSvg(.52, .13, .025, '#2a1a1e', .022)],
+  ['#f3cf7c', bola(.66, -.12, .1, '#fff3d6') + bola(.42, .04, .08, '#fff3d6') + bola(.68, .14, .06, '#dd9b3c') + bola(.54, -.05, .03, '#6d8794') + bola(.56, .14, .028, '#6d8794') + bola(.3, -.03, .025, '#6d8794')],
+  ['#f0c56a', '<rect x=".56" y="-.23" width=".18" height=".12" fill="#e08a80"/><rect x=".3" y="-.06" width=".15" height=".1" fill="#e08a80"/>' + bola(.65, .1, .11, '#fff6e3') + bola(.65, .1, .055, '#f2a51f') + bola(.52, -.06, .022, '#5f8a26') + bola(.78, -.05, .022, '#5f8a26') + bola(.46, .12, .022, '#5f8a26') + aroSvg(.76, .23, .024, '#2a1a1e', .02)],
+  ['#eec878', cogSvg(.68, -.12, 60) + cogSvg(.64, .14, 130) + cogSvg(.38, 0, 95) + bola(.54, -.02, .014, '#3f7a2a') + bola(.76, .03, .014, '#3f7a2a') + bola(.5, .13, .014, '#3f7a2a')],
+]
+const fatiaSvg = s => `<path d="M0 0L.924-.383A1 1 0 0 1 .924 .383Z" fill="#d98f45" stroke="#7a3f17" stroke-width=".012"/><path d="M0 0L.785-.325A.85 .85 0 0 1 .785 .325Z" fill="${COBERTURA[s][0]}"/><path d="M0 0L.924-.383M0 0L.924 .383" stroke="#7a3f17" stroke-width=".012"/>${COBERTURA[s][1]}`
+let fatiasNaTela = ''
+function pizzaSvg(caixa, sabores) {
+  caixa.innerHTML = `<svg viewBox="-1 -1 2 2"><g>${sabores.map((s, i) => `<g><g transform="rotate(${-(i * 45 + 22.5 - 90)})">${fatiaSvg(s)}</g></g>`).join('')}</g></svg>`
+}
+function desenharReserva({ raio, giro, de, para, troca, abre }) {
+  const s = Array.from({ length: 8 }, (_, i) => (lim(troca * 8 - i) < .5 ? de : para)[i < 4 ? 0 : 1])
+  if (s.join() !== fatiasNaTela) { fatiasNaTela = s.join(); pizzaSvg(reserva, s) }
+  const g = reserva.firstElementChild.firstElementChild
+  g.setAttribute('transform', `rotate(${-giro * 180 / Math.PI}) scale(${raio / geo.r})`)
+  ;[...g.children].forEach((f, i) => {
+    const o = abre * .075 + .11 * subida(troca, i), a = eixo(i)
+    f.setAttribute('transform', `translate(${(Math.cos(a) * o).toFixed(4)} ${(-Math.sin(a) * o).toFixed(4)})`)
+  })
+}
+
+/* ---------- Desenho ---------- */
+const pedir = () => { if (!raf) raf = requestAnimationFrame(quadro) }
+let corNaTela = ''
+function pintarFundo() {
+  const c = `rgb(${cor.join(' ')})`
+  if (c !== corNaTela) { corNaTela = c; raiz.style.setProperty('--fundo', c) }
+}
+
+function copiarMini(dpr) {
+  miniSujo = false
+  if (semWebgl) { pizzaSvg(mini, Array.from({ length: 8 }, (_, i) => atual[i < 4 ? 0 : 1])); return }
+  const c = mini.firstElementChild, lado = Math.min(Math.round(mini.clientWidth * dpr), tela.width, tela.height), r = lado / 2 / 1.045
+  if (!lado || !pizza.desenhar({ centro: [lado / 2, lado / 2], raio: r, de: atual, fundo: cor.map(v => v / 255) })) return
+  c.width = c.height = lado
+  const g = c.getContext('2d')
+  g.clip(new Path2D(contorno(lado / 2, lado / 2, r)))
+  g.drawImage(tela, 0, 0, lado, lado, 0, 0, lado, lado)
+}
+
+function quadro(t) {
+  raf = 0
+  const dt = Math.min(50, Math.max(0, t - tAntes)), calmo = mqCalmo.matches
+  tAntes = t
+  let mais = false, K = 0, giro = 0, escala = 1
+
+  if (entrada !== null) {
+    const u = lim((t - entrada) / 700), e = 1 - (1 - u) ** 3
+    giro -= (1 - e) * Math.PI / 3
+    escala = .9 + .1 * e
+    if (u >= 1) { entrada = null; tentar() } else mais = true
+  }
+  if (anim && t - anim.ini >= anim.dur) terminar()
+  let de = atual, para = atual
+  if (anim) {
+    const u = lim((t - anim.ini) / anim.dur)
+    K = anim.k = anim.k0 + (1 - anim.k0) * (anim.pressa ? 1 - (1 - u) ** 2 : suave(u))
+    cor = anim.corDe.map((v, i) => Math.round(v + (anim.corPara[i] - v) * K))
+    if (anim.seco) { if (u >= .5) de = para = anim.para; K = 0 }
+    else { para = anim.para; giro += anim.sentido * 2 * Math.PI * K + anim.arr * (1 - K) }
+    mais = true
+  }
+  pintarFundo()
+
+  // o quanto a próxima seção já subiu
+  const topoResto = resto.getBoundingClientRect().top, topoCapa = capa.getBoundingClientRect().top
+  const p = calmo ? 0 : lim(1 - topoResto / Math.min(capa.offsetHeight, innerHeight)), coberta = topoResto <= 0
+  const perto = (v, alvo, ms) => { const n = v + (alvo - v) * (1 - Math.exp(-dt / ms)); if (Math.abs(n - alvo) < 1e-3) return alvo; mais = true; return n }
+  hover = calmo ? 0 : perto(hover, sobre && !arraste ? .35 : 0, 90)
+  if (!arraste && arr) arr = calmo ? 0 : perto(arr, 0, 110)
+  giro += arr + p * Math.PI / 6
+  if (Math.abs(vista.r - geo.r) + Math.abs(vista.cy - geo.cy) + Math.abs(vista.cx - geo.cx) > .3) {
+    const f = 1 - Math.exp(-dt / 80)
+    for (const k of ['cx', 'cy', 'r']) vista[k] += (geo[k] - vista[k]) * f
+    mais = true
+  } else vista = { ...geo }
+
+  // na troca a pizza encolhe, para a fatia que sobe não invadir o texto
+  const cheio = liso(lim(K / .05)) * liso(lim((1 - K) / .05))
+  const abre = Math.max(hover, p) * (1 - cheio)
+  escala *= (1 - .12 * cheio) * Math.min(1, 1.065 / (1.037 + .075 * abre))
+  const raio = vista.r * escala
+
+  if (visivel && (!coberta || (miniSujo && !anim))) {
+    const dpr = Math.min(2, devicePixelRatio || 1)
+    if (!semWebgl) {
+      const w = Math.round(tela.clientWidth * dpr), h = Math.round(tela.clientHeight * dpr)
+      if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h }
+    }
+    if (miniSujo && !anim) copiarMini(dpr)
+    const cena = { centro: [vista.cx * dpr, (vista.cy + topoCapa) * dpr], raio: raio * dpr, giro, de, para, troca: K, abre, fundo: cor.map(v => v / 255) }
+    if (semWebgl) desenharReserva({ ...cena, raio }); else pizza.desenhar(cena)
+  }
+  if (!coberta) {
+    const c = atras ? `path(evenodd, "M-9 -400H${capa.clientWidth + 9}V2000H-9Z${contorno(vista.cx, vista.cy - marcaY, raio, giro, K, abre)}")` : 'none'
+    marca.style.clipPath = c
+  }
+
+  // barra do pedido, no celular
+  const f = form.getBoundingClientRect(), fim = $('nomao').getBoundingClientRect().top < innerHeight
+  $('barra').hidden = !(mqBarra.matches && topoResto <= topoCapa + geo.cy - geo.r && !(f.top < innerHeight && f.bottom > 0) && !fim)
+  if (mais) pedir()
+}
+
+/* ---------- Troca de sabor ---------- */
+function terminar() {
+  atual = anim.para; cor = anim.corPara; anim = null; miniSujo = true
+  tentar()
+}
+function tentar() {
+  marcarOcupados()
+  if (!visivel || entrada !== null) return
+  const para = alvo(), corPara = corAlvo(), t = agora()
+  if (anim) {
+    const mudou = !igual(para, anim.para) || !igual(corPara, anim.corPara)
+    if (mudou && !anim.pressa && !anim.seco && anim.ini + anim.dur - t > 300) Object.assign(anim, { pressa: true, k0: anim.k, ini: t, dur: 300 })
+    return
+  }
+  if (igual(para, atual) && igual(corPara, cor)) return
+  if (!para.every(pronto)) { cozinhar(); return }
+  const calmo = mqCalmo.matches
+  anim = { para, corDe: cor, corPara, sentido: sentidoSeguinte, arr, ini: t, dur: calmo ? 200 : 1500, k0: 0, k: 0, pressa: false, seco: calmo }
+  arr = 0
+  document.querySelector('meta[name="theme-color"]').content = '#' + corPara.map(v => v.toString(16).padStart(2, '0')).join('')
+  pedir()
+}
+function mudou(sentido) {
+  sentidoSeguinte = sentido
+  atualizar()
+  rolarSabores()
+  $('aviso').textContent = `${nomes().join(' ')}, grande, ${reais(preco('grande'))}`
+  tentar()
+}
+function escolher(s, qual, sentido) {
+  const antes = pedido.meio ? pedido[qual] : pedido.esq
+  if (s === antes) return
+  if (pedido.meio) {
+    if (s === pedido[qual === 'esq' ? 'dir' : 'esq']) return
+    pedido[qual] = s; pedido.ultima = qual
+  } else pedido.esq = s
+  mudou(sentido ?? (s > antes ? 1 : -1))
+}
+function passar(passo, qual = pedido.ultima, sentido = passo) {
+  let s = pedido.meio ? pedido[qual] : pedido.esq
+  const outro = pedido.meio ? pedido[qual === 'esq' ? 'dir' : 'esq'] : -1
+  do s = (s + passo + TOTAL) % TOTAL; while (s === outro)
+  escolher(s, qual, sentido)
+}
+function meioAMeio(ligado) {
+  if (ligado === pedido.meio) return
+  pedido.meio = ligado
+  if (ligado) { pedido.dir = (pedido.esq + 1) % TOTAL; pedido.ultima = 'dir' }
+  mudou(1)
+}
+
+/* ---------- Forno ---------- */
+function marcarOcupados() {
+  const a = alvo()
+  const ocupado = s => a.includes(s) && !pronto(s)
+  const marca = (el, v) => v ? el.setAttribute('aria-busy', 'true') : el.removeAttribute('aria-busy')
+  ;[...listaSabores.children].forEach((b, s) => marca(b, ocupado(s)))
+  ;[...$('f-sabores').children].forEach((b, s) => marca(b, ocupado(s)))
+  todos('[data-metade]').forEach(e => marca(e, ocupado(pedido[e.dataset.metade])))
+}
+function cozinhar() { // um sabor por vez; o que a pessoa pediu passa na frente
+  if (assando || !pizza) return
+  assando = true
+  const minha = geracao
+  turno = (async () => {
+    while (minha === geracao) {
+      const s = [...atual, ...alvo(), ...SABORES.keys()].find(s => !pizza.pronto(s))
+      if (s === undefined) break
+      await pizza.assar(s)
+      while (minha === geracao && (anim || entrada !== null)) await new Promise(r => setTimeout(r, 80))
+    }
+    assando = false
+  })()
+}
+function ficouPronto() {
+  if (!visivel && atual.every(pronto)) {
+    visivel = true; miniSujo = true
+    forno.hidden = true
+    entrada = mqCalmo.matches ? null : agora()
+  }
+  tentar()
+  pedir()
+}
+function criar() {
+  const minha = ++geracao
+  pizza = criarPizza(tela, {
+    lado: mqToque.matches ? 1024 : 2048,
+    aoAssar: () => { if (minha === geracao) ficouPronto() },
+    aoAndar: (s, parte) => { if (minha === geracao && !visivel) forno.querySelector('circle + circle').style.strokeDashoffset = 1 - parte },
+  })
+  if (pizza) { cozinhar(); return }
+  semWebgl = true
+  tela.hidden = true
+  reserva.hidden = false
+  ficouPronto()
+}
+tela.addEventListener('webglcontextlost', e => {
+  e.preventDefault()
+  geracao++
+  if (anim) { atual = anim.para; cor = anim.corPara; anim = null }
+  pizza = null; visivel = false; entrada = null
+  forno.querySelector('circle + circle').style.strokeDashoffset = 1
+  forno.hidden = false
+  marcarOcupados()
+  pedir()
+})
+tela.addEventListener('webglcontextrestored', async () => { await turno; if (!pizza && !semWebgl) criar() })
+
+/* ---------- Página ---------- */
+listaSabores.innerHTML = SABORES.map((s, i) => `<button type="button" role="radio" data-sabor="${i}">${s.nome}</button>`).join('')
+$('f-sabores').innerHTML = SABORES.map((s, i) => `<label class="op"><input type="radio" name="sabor" value="${i}"><span>${s.nome}</span></label>`).join('')
+todos('[data-metade]').forEach(e => { e.innerHTML = SABORES.map((s, i) => `<option value="${i}">${s.nome}</option>`).join('') })
+
+function conta() {
+  const d = new FormData(form), tam = d.get('tamanho') || 'grande', q = pedido.quantas
+  const borda = d.get('borda') === 'catupiry', entrega = d.get('modo') !== 'retirada', pag = d.get('pagamento') || 'Pix'
+  const vPizza = preco(tam) * q, vBorda = borda ? BORDA * q : 0, vModo = entrega ? ENTREGA : 0
+  return { d, tam, q, borda, entrega, pag, vPizza, vBorda, vModo, total: vPizza + vBorda + vModo }
+}
+function atualizar() {
+  const { tam, q, borda, entrega, pag, vPizza, vBorda, vModo, total } = conta(), s = SABORES[pedido.esq], nome = nomes().join(' ')
+  capa.classList.toggle('meio', pedido.meio)
+  $('nome').innerHTML = nomes().map(n => `<span>${n}</span>`).join(' ')
+  $('ingr').textContent = pedido.meio ? 'Os ingredientes das duas, cada um no seu lado.' : s.ingr
+  $('frase').textContent = pedido.meio ? 'Ninguém precisa ceder.' : s.frase
+  $('preco').textContent = reais(preco('grande'))
+  $('nota').textContent = pedido.meio ? 'Grande, pela metade mais cara' : 'Grande, 35 cm'
+
+  ;[...listaSabores.children].forEach((b, i) => { b.setAttribute('aria-checked', i === pedido.esq); b.tabIndex = i === pedido.esq ? 0 : -1 })
+  ;[...form.elements.sabor].forEach((r, i) => { r.checked = i === pedido.esq })
+  listaSabores.hidden = $('f-sabores').hidden = pedido.meio
+  todos('[data-metades]').forEach(e => { e.hidden = !pedido.meio })
+  todos('[data-meio]').forEach(e => { e.checked = pedido.meio })
+  if (pedido.meio) todos('[data-metade]').forEach(e => {
+    const outra = pedido[e.dataset.metade === 'esq' ? 'dir' : 'esq']
+    ;[...e.options].forEach((o, i) => { o.disabled = i === outra })
+    e.value = pedido[e.dataset.metade]
+  })
+
+  $('p-media').textContent = reais(preco('media'))
+  $('p-grande').textContent = reais(preco('grande'))
+  $('quantas').textContent = q
+  $('menos').setAttribute('aria-disabled', q <= 1)
+  $('mais').setAttribute('aria-disabled', q >= 9)
+  $('endereco').hidden = !entrega
+  $('c-troco').hidden = pag !== 'dinheiro'
+  $('d-obs').textContent = `${$('obs').value.length} de 140 caracteres`
+  mini.classList.toggle('media', tam === 'media')
+
+  const tamNome = tam === 'media' ? (q > 1 ? 'médias' : 'média') : (q > 1 ? 'grandes' : 'grande')
+  $('l-pizza').textContent = `${q} ${tamNome}, ${nome}` + (pedido.meio ? ' (vale a metade mais cara)' : '')
+  $('v-pizza').textContent = reais(vPizza)
+  $('l-borda').textContent = borda ? 'Borda recheada com catupiry' : 'Borda comum'
+  $('v-borda').textContent = borda ? reais(vBorda) : 'sem custo'
+  $('l-modo').textContent = entrega ? 'Entrega' : 'Retirada no balcão'
+  $('v-modo').textContent = entrega ? reais(vModo) : 'sem custo'
+  $('v-total').textContent = $('b-total').textContent = reais(total)
+  $('b-sabor').textContent = nome
+  medir()
+}
+function rolarSabores() { // deixa o sabor seguinte pela metade na beira
+  if (listaSabores.hidden || listaSabores.scrollWidth <= listaSabores.clientWidth) return
+  const b = listaSabores.children[pedido.esq + 1], v = listaSabores.clientWidth
+  listaSabores.scrollTo({ left: b ? Math.max(0, b.offsetLeft + b.offsetWidth / 2 - v) : listaSabores.scrollWidth, behavior: mqCalmo.matches ? 'auto' : 'smooth' })
+}
+
+listaSabores.addEventListener('click', e => { const b = e.target.closest('button'); if (b) escolher(+b.dataset.sabor) })
+listaSabores.addEventListener('keydown', e => {
+  const i = pedido.esq, para = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: TOTAL - 1 }[e.key]
+  if (para === undefined) return
+  e.preventDefault()
+  const s = (para + TOTAL) % TOTAL
+  escolher(s, 'esq', para < i ? -1 : 1)
+  listaSabores.children[s].focus({ preventScroll: true })
+})
+$('anterior').addEventListener('click', () => passar(-1))
+$('proximo').addEventListener('click', () => passar(1))
+todos('[data-meio]').forEach(e => e.addEventListener('change', () => meioAMeio(e.checked)))
+todos('[data-metade]').forEach(e => e.addEventListener('change', () => escolher(+e.value, e.dataset.metade)))
+
+// arrastar a pizza
+alca.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { sobre = true; pedir() } })
+alca.addEventListener('pointerleave', () => { sobre = false; pedir() })
+alca.addEventListener('pointerdown', e => {
+  if (e.button || arraste) return
+  const c = alca.getBoundingClientRect()
+  arraste = { id: e.pointerId, x: e.clientX, dx: 0, qual: e.clientX < c.left + c.width / 2 ? 'esq' : 'dir', lado: e.clientY < c.top + c.height / 2 ? 1 : -1 }
+  alca.setPointerCapture(e.pointerId)
+  alca.classList.add('pegou')
+})
+alca.addEventListener('pointermove', e => {
+  if (!arraste || e.pointerId !== arraste.id) return
+  arraste.dx = e.clientX - arraste.x
+  if (!mqCalmo.matches) arr = -arraste.dx / geo.r * .9 * arraste.lado
+  pedir()
+})
+const soltar = e => {
+  if (!arraste || e.pointerId !== arraste.id) return
+  const { dx, qual, lado } = arraste
+  arraste = null
+  alca.classList.remove('pegou')
+  if (e.type === 'pointerup' && Math.abs(dx) > 36) { const passo = dx < 0 ? 1 : -1; passar(passo, qual, passo * lado) }
+  pedir()
+}
+for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) alca.addEventListener(t, soltar)
+
+// o foco nunca fica escondido atrás da seção que cobriu a capa
+capa.addEventListener('focusin', e => {
+  if (e.target.matches(':focus-visible') && resto.getBoundingClientRect().top < e.target.getBoundingClientRect().bottom) scrollTo({ top: Math.max(0, capa.offsetHeight - innerHeight) })
+})
+
+/* ---------- Formulário ---------- */
+const quantas = n => { pedido.quantas = Math.min(9, Math.max(1, pedido.quantas + n)); atualizar() }
+$('menos').addEventListener('click', () => quantas(-1))
+$('mais').addEventListener('click', () => quantas(1))
+form.addEventListener('change', e => {
+  if (e.target.name === 'sabor') escolher(+e.target.value)
+  else if (e.target.type === 'radio') { if (e.target.name === 'pagamento' || e.target.name === 'modo') limparErros(); atualizar() }
+})
+form.addEventListener('input', e => {
+  if (e.target.id === 'obs') $('d-obs').textContent = `${e.target.value.length} de 140 caracteres`
+  if (e.target.getAttribute('aria-invalid')) erro(e.target.id, '')
+})
+function erro(id, texto) {
+  const p = $('e-' + id)
+  p.textContent = texto
+  p.hidden = !texto
+  if (texto) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid')
+}
+const limparErros = () => ['rua', 'bairro', 'troco'].forEach(id => erro(id, ''))
+function lerValor(t) { // aceita 100, 100,50, R$ 100 e 1.000,00
+  let v = t.replace(/r\$|\s/gi, '')
+  if (!/^\d[\d.,]*$/.test(v)) return NaN
+  if (v.includes(',')) v = v.replace(/\./g, '').replace(',', '.')
+  else v = v.replace(/\.(?=\d{3}(\D|$))/g, '')
+  return Number(v)
+}
+form.addEventListener('submit', e => {
+  e.preventDefault()
+  limparErros()
+  const c = conta(), campo = k => (c.d.get(k) || '').toString().replace(/\s+/g, ' ').trim()
+  const faltas = []
+  const falta = (id, texto) => { erro(id, texto); faltas.push(id) }
+  if (c.entrega) {
+    if (!campo('rua')) falta('rua', 'Falta a rua e o número.')
+    else if (!/\d|\bs\/?n\b/i.test(campo('rua'))) falta('rua', 'Falta o número. Se não tiver, escreva s/n.')
+    if (!campo('bairro')) falta('bairro', 'Falta o bairro.')
+  }
+  const troco = c.pag === 'dinheiro' && campo('troco') ? lerValor(campo('troco')) : 0
+  if (Number.isNaN(troco)) falta('troco', 'Escreva só o valor, como 100.')
+  else if (troco && troco < c.total) falta('troco', `O pedido deu ${reais(c.total)}. O valor precisa cobrir isso.`)
+  if (faltas.length) { $(faltas[0]).focus(); return }
+
+  const linhas = ['Pedido para a Redonda', '', `Quantidade: ${c.q}`, `Tamanho: ${c.tam === 'media' ? 'média, 30 cm, 6 fatias' : 'grande, 35 cm, 8 fatias'}`]
+  if (pedido.meio) linhas.push('Sabor: meio a meio', `Metade esquerda: ${SABORES[pedido.esq].nome}`, `Metade direita: ${SABORES[pedido.dir].nome}`)
+  else linhas.push(`Sabor: ${SABORES[pedido.esq].nome}`)
+  linhas.push(`Borda: ${c.borda ? 'recheada com catupiry' : 'comum'}`)
+  if (campo('obs')) linhas.push(`Observação: ${campo('obs')}`)
+  linhas.push('')
+  if (c.entrega) {
+    linhas.push('Entrega', `Rua e número: ${campo('rua')}`, `Bairro: ${campo('bairro')}`)
+    if (campo('complemento')) linhas.push(`Complemento: ${campo('complemento')}`)
+  } else linhas.push('Retirada no balcão')
+  linhas.push('', `Pagamento: ${c.pag}`)
+  if (c.pag === 'dinheiro') linhas.push(troco ? `Troco para: ${reais(troco)}` : 'Troco: não precisa')
+  linhas.push(`Total: ${reais(c.total)}`)
+  open(`${ZAP}?text=${encodeURIComponent(linhas.join('\n').replace(/\u00a0/g, ' '))}`, '_blank', 'noopener')
+})
+
+/* ---------- Começo ---------- */
+addEventListener('scroll', pedir, { passive: true })
+const redimensionar = () => { miniSujo = true; medir(true) }
+addEventListener('resize', redimensionar)
+new ResizeObserver(pedir).observe(tela)
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pedir() })
+addEventListener('pageshow', e => { if (e.persisted) miniSujo = true; atualizar() })
+mqCalmo.addEventListener('change', pedir)
+atualizar()
+medir(true)
+if (document.fonts) {
+  document.fonts.load('400 100px "Bagel Fat One"').then(() => medir(true), () => {})
+  document.fonts.ready.then(() => medir(true))
+}
+criar()
+})()
+</script>
+</body>
+</html>
